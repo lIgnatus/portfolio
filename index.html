@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Кирилл Игнатьев — менеджер проекта, менеджер продукта, бизнес-ассистент</title>
-<meta name="description" content="Кирилл Игнатьев, 21 год, Уфа. Три роли: менеджер проекта, менеджер продукта, бизнес-ассистент. Опыт и кейсы с цифрами по каждой." />
+<title>Кирилл Игнатьев — ищу работу: гранты, тендеры, бизнес-анализ, AI</title>
+<meta name="description" content="Кирилл Игнатьев, 21 год, Уфа. Ищу работу: грантовые заявки и конкурсная документация, анализ бизнес-процессов, инструменты на языковых моделях." />
 <meta property="og:title" content="Кирилл Игнатьев — ищу работу" />
-<meta property="og:description" content="Менеджер проекта, менеджер продукта, бизнес-ассистент. Опыт и кейсы с цифрами." />
+<meta property="og:description" content="Гранты и тендеры, бизнес-анализ, AI-инструменты. Открыт к предложениям." />
 <meta property="og:type" content="profile" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23FCFAF6'/%3E%3Cpath d='M8 74 A54 54 0 0 1 92 34' fill='none' stroke='%2316428A' stroke-width='7'/%3E%3Ccircle cx='50' cy='44' r='15' fill='%23B8342B'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -178,64 +178,67 @@
   .btn-line{border-color:var(--line-2);color:var(--ink);}
   .btn-line:hover{border-color:var(--ink);background:var(--white);}
 
-  /* ---------- role tabs ---------- */
-  .rtabs{
-    display:flex;gap:10px;margin-bottom:14px;
-    overflow-x:auto;padding-bottom:6px;
-    scrollbar-width:none;-ms-overflow-style:none;
+  /* ---------- looking for ---------- */
+  .seek{display:grid;grid-template-columns:1fr;gap:18px;}
+  @media(min-width:760px){.seek{grid-template-columns:1.1fr .9fr;}}
+  .seek-card{
+    background:var(--white);border:1.5px solid var(--line);
+    border-radius:var(--r-l);padding:30px 28px;
   }
-  .rtabs::-webkit-scrollbar{display:none;}
-  @media(min-width:760px){.rtabs{flex-wrap:wrap;overflow:visible;}}
-  .rtab{
-    font-size:.98rem;font-weight:500;white-space:nowrap;flex-shrink:0;
-    padding:14px 24px;border-radius:100px;
-    border:1.5px solid var(--line-2);color:var(--ink-2);background:var(--white);
-    display:inline-flex;align-items:center;gap:11px;
-    transition:background .22s ease,color .22s ease,border-color .22s ease;
-  }
-  .rtab:hover{border-color:var(--ink);color:var(--ink);}
-  .rtab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);}
-  .rtab svg{width:24px;height:12px;flex-shrink:0;}
-  .rtab svg path{fill:none;stroke-width:3;stroke-linecap:round;}
-  .rtab[aria-selected="true"] svg path{stroke:var(--ochre);}
-
-  .rhint{font-family:var(--f-mono);font-size:.76rem;color:var(--ink-3);margin-bottom:40px;}
-
-  .rpane[hidden]{display:none;}
-  .rlead{
-    font-size:1.08rem;line-height:1.7;color:var(--ink-2);
-    max-width:760px;margin-bottom:16px;
-  }
-  .rlead b{color:var(--ink);font-weight:600;}
-  .rtags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px;}
-  .rtag{
-    font-family:var(--f-mono);font-size:.76rem;padding:8px 14px;border-radius:100px;
+  .seek-card h3{font-size:1.16rem;margin-bottom:16px;}
+  .roles{display:flex;flex-wrap:wrap;gap:9px;}
+  .role{
+    font-size:.93rem;padding:10px 17px;border-radius:100px;
     border:1.5px solid var(--sea);color:var(--sea);background:var(--sea-wash);
   }
-
-  .pane-h{
-    font-family:var(--f-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--ink-3);margin-bottom:20px;
-    display:flex;align-items:center;gap:12px;
+  .terms{display:flex;flex-direction:column;gap:14px;}
+  .term{display:flex;gap:13px;align-items:flex-start;}
+  .term svg{width:19px;height:19px;color:var(--ochre);flex-shrink:0;margin-top:2px;}
+  .term b{display:block;font-size:.95rem;font-weight:600;}
+  .term span{display:block;font-size:.89rem;color:var(--ink-2);margin-top:1px;line-height:1.5;}
+  .seek-wide{
+    grid-column:1/-1;background:var(--white);border:1.5px solid var(--line);
+    border-radius:var(--r-l);padding:30px 28px;
   }
-  .pane-h::after{content:"";flex:1;height:1px;background:var(--line);}
-
-  /* ---------- jobs ---------- */
-  .jobs{margin-bottom:56px;}
-  .job{
-    display:grid;grid-template-columns:1fr;gap:10px;
-    padding:26px 0;border-top:1px solid var(--line);
+  .seek-wide h3{font-size:1.16rem;margin-bottom:14px;}
+  .day1{display:grid;grid-template-columns:1fr;gap:11px;}
+  @media(min-width:700px){.day1{grid-template-columns:1fr 1fr;gap:12px 34px;}}
+  .day1 li{position:relative;padding-left:26px;font-size:.96rem;color:var(--ink-2);line-height:1.55;}
+  .day1 li::before{
+    content:"";position:absolute;left:0;top:6px;width:13px;height:7px;
+    border:2px solid var(--red);border-bottom:none;border-radius:13px 13px 0 0;
   }
-  .job:last-child{border-bottom:1px solid var(--line);}
-  @media(min-width:820px){.job{grid-template-columns:200px 1fr;gap:44px;}}
-  .job-when{font-family:var(--f-mono);font-size:.82rem;color:var(--sea);padding-top:4px;}
-  .job-org{font-family:var(--f-display);font-weight:700;font-size:1.1rem;line-height:1.25;}
-  .job-role{font-family:var(--f-mono);font-size:.79rem;color:var(--ink-3);margin-top:5px;}
-  .job ul{margin-top:14px;display:flex;flex-direction:column;gap:8px;}
-  .job li{font-size:.96rem;color:var(--ink-2);padding-left:18px;position:relative;line-height:1.58;}
-  .job li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--ochre);}
 
-  /* ---------- cases ---------- */
+  /* ---------- what i can do ---------- */
+  .dirs{display:grid;grid-template-columns:1fr;gap:18px;}
+  @media(min-width:760px){.dirs{grid-template-columns:repeat(3,1fr);}}
+  .dir{
+    background:var(--white);border:1.5px solid var(--line);
+    border-radius:var(--r-l);padding:30px 28px 32px;
+    display:flex;flex-direction:column;
+    transition:border-color .25s ease,transform .25s ease;
+  }
+  .dir:hover{border-color:var(--line-2);transform:translateY(-3px);}
+  .dir-arc{width:52px;height:26px;margin-bottom:20px;}
+  .dir-arc path{fill:none;stroke-width:3;stroke-linecap:round;}
+  .dir h3{font-size:1.2rem;margin-bottom:11px;}
+  .dir p{color:var(--ink-2);font-size:.95rem;line-height:1.6;}
+  .dir ul{margin-top:16px;display:flex;flex-direction:column;gap:7px;}
+  .dir li{font-size:.89rem;color:var(--ink-2);padding-left:17px;position:relative;line-height:1.5;}
+  .dir li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--ochre);}
+
+  /* ---------- filters + cases ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:32px;}
+  .chip{
+    font-family:var(--f-mono);font-size:.79rem;
+    padding:9px 17px;border-radius:100px;
+    border:1.5px solid var(--line-2);color:var(--ink-2);
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .chip:hover{border-color:var(--ink);color:var(--ink);}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+  .chip .n{opacity:.55;margin-left:6px;}
+
   .cases{display:flex;flex-direction:column;gap:16px;}
   .case{
     background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-l);
@@ -244,6 +247,7 @@
   }
   .case:hover{border-color:var(--line-2);box-shadow:0 10px 30px -18px rgba(30,27,24,.4);}
   @media(min-width:900px){.case{grid-template-columns:290px 1fr;gap:46px;padding:40px 44px;}}
+  .case[hidden]{display:none;}
   .case-l{display:flex;flex-direction:column;gap:11px;}
   .case-kind{
     font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
@@ -258,32 +262,11 @@
   .case-url{font-family:var(--f-mono);font-size:.8rem;color:var(--red);display:inline-flex;align-items:center;gap:6px;}
   .case-url svg{width:13px;height:13px;}
   .case-r p{color:var(--ink-2);font-size:1rem;line-height:1.68;}
-  .case-r p+p{margin-top:12px;}
   .facts{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);}
   .fact{display:flex;flex-direction:column;gap:2px;}
   .fact b{font-family:var(--f-display);font-weight:700;font-size:1.12rem;color:var(--red);letter-spacing:-0.01em;}
   .fact span{font-size:.77rem;color:var(--ink-3);}
   .cases-note{margin-top:22px;font-size:.85rem;color:var(--ink-3);max-width:660px;line-height:1.55;}
-
-  /* ---------- looking for ---------- */
-  .seek{display:grid;grid-template-columns:1fr;gap:18px;}
-  @media(min-width:760px){.seek{grid-template-columns:1fr 1fr;}}
-  .seek-card{
-    background:var(--white);border:1.5px solid var(--line);
-    border-radius:var(--r-l);padding:30px 28px;
-  }
-  .seek-card h3{font-size:1.16rem;margin-bottom:16px;}
-  .terms{display:flex;flex-direction:column;gap:14px;}
-  .term{display:flex;gap:13px;align-items:flex-start;}
-  .term svg{width:19px;height:19px;color:var(--ochre);flex-shrink:0;margin-top:2px;}
-  .term b{display:block;font-size:.95rem;font-weight:600;}
-  .term span{display:block;font-size:.89rem;color:var(--ink-2);margin-top:1px;line-height:1.5;}
-  .day1{display:flex;flex-direction:column;gap:11px;}
-  .day1 li{position:relative;padding-left:26px;font-size:.96rem;color:var(--ink-2);line-height:1.55;}
-  .day1 li::before{
-    content:"";position:absolute;left:0;top:6px;width:13px;height:7px;
-    border:2px solid var(--red);border-bottom:none;border-radius:13px 13px 0 0;
-  }
 
   /* ---------- skills ---------- */
   .skgrid{display:grid;grid-template-columns:1fr;gap:36px;}
@@ -297,7 +280,6 @@
   }
   .pill:hover{border-color:var(--red);color:var(--red);background:var(--red-wash);}
   .pill.mono{font-family:var(--f-mono);font-size:.81rem;}
-  .cloud+.sk-h{margin-top:34px;}
 
   /* ---------- awards / education ---------- */
   .two{display:grid;grid-template-columns:1fr;gap:52px;}
@@ -354,9 +336,10 @@
       Кирилл Игнатьев
     </a>
     <nav class="menu" id="menu">
-      <a href="#roles">Роли и опыт</a>
+      <a href="#seek">Что ищу</a>
+      <a href="#can">Что умею</a>
+      <a href="#projects">Проекты</a>
       <a href="#skills">Навыки</a>
-      <a href="#seek">Условия</a>
       <a href="#awards">Награды</a>
       <a href="#contact" class="write">Написать</a>
     </nav>
@@ -391,11 +374,11 @@
 
       <div class="reveal" style="transition-delay:.09s">
         <span class="status"><i aria-hidden="true"></i>Открыт к предложениям</span>
-        <h1>Меня зовут Кирилл, и я могу быть <em>тремя разными людьми</em> в вашей команде.</h1>
-        <p class="hero-lead">Мне 21 год, живу в Уфе. За четыре года прошёл путь от первой грантовой заявки для маленького экологического проекта до продуктов на языковых моделях для заводов, вузов и госсектора.</p>
-        <p class="hero-lead">Ниже — три роли, на которые я откликаюсь. У каждой <b>свой опыт и свои кейсы</b>: выберите ту, под которую ищете человека, и смотрите только её.</p>
+        <h1>Меня зовут Кирилл, и я ищу работу, где нужно <em>собирать заявки, разбирать процессы и приручать AI</em>.</h1>
+        <p class="hero-lead">Мне 21 год, живу в Уфе. За четыре года прошёл путь от первой грантовой заявки для маленького экологического проекта до работы в командах, которые строят AI-решения для заводов, университетов и сервисных компаний.</p>
+        <p class="hero-lead">Ищу место, где эти навыки нужны <b>вместе</b> — или хотя бы два из трёх. Готов начинать с junior-позиции, если в команде есть у кого учиться.</p>
         <div class="acts">
-          <a href="#roles" class="btn btn-fill">Выбрать роль
+          <a href="#projects" class="btn btn-fill">Смотреть проекты
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
           <a href="#contact" class="btn btn-line">Связаться</a>
@@ -408,571 +391,29 @@
     <path d="M0 46 Q600 -8 1200 46"/>
   </svg>
 
-  <!-- ROLES -->
-  <section class="band" id="roles">
-    <div class="wrap">
-      <div class="band-head reveal">
-        <p class="label">Кем я могу быть</p>
-        <h2>Три роли, три набора опыта</h2>
-        <p class="sub">Опыт у меня один, но под разные вакансии он разворачивается по-разному. Выберите вкладку — увидите места работы и кейсы, которые относятся именно к этой роли.</p>
-      </div>
-
-      <div class="rtabs reveal" role="tablist" aria-label="Роли">
-        <button class="rtab" id="tab-pm" role="tab" aria-selected="true" aria-controls="pane-pm" data-pane="pane-pm">
-          <svg viewBox="0 0 52 26" aria-hidden="true"><path d="M2 24 A24 24 0 0 1 50 24" stroke="#B8342B"/></svg>
-          Менеджер проекта
-        </button>
-        <button class="rtab" id="tab-prod" role="tab" aria-selected="false" aria-controls="pane-prod" data-pane="pane-prod">
-          <svg viewBox="0 0 52 26" aria-hidden="true"><path d="M2 24 A24 24 0 0 1 50 24" stroke="#16428A"/></svg>
-          Менеджер продукта
-        </button>
-        <button class="rtab" id="tab-ba" role="tab" aria-selected="false" aria-controls="pane-ba" data-pane="pane-ba">
-          <svg viewBox="0 0 52 26" aria-hidden="true"><path d="M2 24 A24 24 0 0 1 50 24" stroke="#C9902F"/></svg>
-          Бизнес-ассистент
-        </button>
-      </div>
-      <p class="rhint reveal">↔ вкладки листаются вбок на телефоне</p>
-
-      <!-- ===== PANE: PROJECT MANAGER ===== -->
-      <div class="rpane" id="pane-pm" role="tabpanel" aria-labelledby="tab-pm" tabindex="0">
-
-        <p class="rlead reveal">Веду проект от первого контакта с заказчиком до сдачи и отчётности. Работал с командами до 10 человек, бюджетами в несколько миллионов рублей и заказчиками уровня республиканского министерства. <b>Умею заходить в незнакомую предметную область</b> и доводить до результата: собрать заявку так, чтобы она прошла отбор, разобрать процесс до схемы, дожать подрядчика до сдачи.</p>
-        <div class="rtags reveal">
-          <span class="rtag">Управление проектами</span>
-          <span class="rtag">Грантовые заявки</span>
-          <span class="rtag">Тендерная документация</span>
-          <span class="rtag">Работа с госзаказчиком</span>
-          <span class="rtag">Бюджеты и сметы</span>
-          <span class="rtag">Команда до 10 человек</span>
-        </div>
-
-        <p class="pane-h reveal">Опыт работы</p>
-        <div class="jobs">
-          <article class="job reveal">
-            <div class="job-when">Дек. 2024 — май 2026</div>
-            <div>
-              <div class="job-org">НПП «САТЭК» · Бюро Диалектика</div>
-              <div class="job-role">Проджект-менеджер · удалённо</div>
-              <ul>
-                <li>Совмещал управление проектами и продажи: выстроил цикл привлечения клиентов от поиска ЛПР до подписания договора</li>
-                <li>Управлял проектами по разработке AI-инструментов для бизнеса, вузов и госсектора</li>
-                <li>Координировал команду, контролировал сроки и результаты, вёл переговоры с заказчиками из госсектора и коммерческих структур</li>
-                <li>Разрабатывал продукты для Министерства туризма Республики Башкортостан и Фонда грантов «Грантай»</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="job reveal">
-            <!-- ПРОВЕРЬ ПЕРИОД -->
-            <div class="job-when">2026 — н. в.</div>
-            <div>
-              <div class="job-org">АНО РСЗИ «Триумф»</div>
-              <div class="job-role">Менеджер проектов · Альшеевский район, РБ</div>
-              <ul>
-                <li>Веду портфель проектов по развитию туризма и креативных индустрий района</li>
-                <li>Собрал и подал заявку проекта «Кинофестиваль Земля Альшея» на конкурс Фонда Главы Республики Башкортостан: команда, оргархитектура, бюджет, письма поддержки, презентация, видеозащита</li>
-                <li>Разработал концепцию туристического портала района: структура, логика бренда территории, план наполнения</li>
-                <li>Организую событийные проекты: «Раевские встречи», «Креативные дни» для предпринимателей и креативных индустрий</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="job reveal">
-            <div class="job-when">Май 2022 — сент. 2025</div>
-            <div>
-              <div class="job-org">АНО «Зелёное Давлеканово»</div>
-              <div class="job-role">Учредитель, директор · г. Давлеканово</div>
-              <ul>
-                <li>Основал организацию и отвечал за стратегию, команду, финансирование и отчётность</li>
-                <li>Реализовал 5 проектов, привлёк более 2,5 млн ₽ грантового и партнёрского финансирования</li>
-                <li>Управлял командой до 10 человек: найм, распределение задач, вывод людей на проекты</li>
-                <li>Консультировал НКО и муниципальные учреждения по грантовым заявкам и бизнес-планам под социальные контракты</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-
-        <p class="pane-h reveal">Кейсы</p>
-        <div class="cases">
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Гранты · НКО</span>
-              <h3>«Зелёный старт Давлеканово»</h3>
-              <span class="case-role">мой проект, 2023</span>
-            </div>
-            <div class="case-r">
-              <p>Разработал и подал грантовую заявку на экологический проект. Заявка вошла в число 1640 победителей из 10 882 поданных на конкурс Фонда президентских грантов, плюс отдельно получила поддержку по программе «Росмолодёжь.Микрогранты». Дальше — реализация и отчётность, а параллельно консультировал другие НКО и муниципальные учреждения по заявкам и бизнес-планам под социальные контракты.</p>
-              <div class="facts">
-                <div class="fact"><b>650 000 ₽</b><span>Фонд президентских грантов</span></div>
-                <div class="fact"><b>100 000 ₽</b><span>Росмолодёжь.Микрогранты</span></div>
-                <div class="fact"><b>1640 из 10 882</b><span>заявок прошло отбор</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Гранты · Территория</span>
-              <h3>Кинофестиваль «Земля Альшея»</h3>
-              <span class="case-role">мой проект, 2026</span>
-            </div>
-            <div class="case-r">
-              <p>Собрал заявку на конкурс Фонда Главы Республики Башкортостан целиком: описание проекта, команда, организационная архитектура, бюджет с подтверждающими документами, письма поддержки, презентация и видеозащита. Под обоснование провёл опрос на 101 респондента и разобрал результаты — чтобы потребность в проекте была не декларацией, а цифрой в заявке.</p>
-              <div class="facts">
-                <div class="fact"><b>101</b><span>респондент в исследовании</span></div>
-                <div class="fact"><b>Заявка целиком</b><span>от концепции до видеозащиты</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Тендеры · Конкурсная документация</span>
-              <h3>Анализ лотов и подготовка коммерческих предложений</h3>
-              <span class="case-role">работа в команде</span>
-            </div>
-            <div class="case-r">
-              <p>Завод трубопроводной арматуры тратил на разбор одного лота крупного госзаказчика от 80 до 160 человеко-часов, а ошибка в оценке сроков доходила до 30% — конкуренты выигрывали просто за счёт скорости. Команда собрала систему разбора исходно-технических требований с языковым интерфейсом, базу выполненных проектов, модуль оценки трудоёмкости по CAD-моделям и параметрическую ценовую модель.</p>
-              <div class="facts">
-                <div class="fact"><b>80–160 ч</b><span>уходило на один лот до внедрения</span></div>
-                <div class="fact"><b>20–30%</b><span>составляла ошибка в оценке сроков</span></div>
-                <div class="fact"><b>Кратно быстрее</b><span>подготовка коммерческих предложений</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Оргструктура · Процессы</span>
-              <h3>Перестройка компании, выросшей с 20 до 200 человек</h3>
-              <span class="case-role">работа в команде</span>
-            </div>
-            <div class="case-r">
-              <p>Компания в сфере сертификации выросла в десять раз, а структура и процессы остались прежними: договорённости не фиксировались, информация терялась. Команда разработала целевую оргструктуру, описала ключевые процессы регламентами и BPMN-диаграммами, спроектировала корпоративную информационную архитектуру и подобрала под неё инструменты — трекеры задач, базы знаний, языковые модели.</p>
-              <div class="facts">
-                <div class="fact"><b>20 → 200</b><span>сотрудников за период роста</span></div>
-                <div class="fact"><b>Дорожная карта</b><span>развития вместо ручного управления</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Процессы · Бизнес-требования</span>
-              <h3>16 бизнес-процессов завода за два месяца</h3>
-              <span class="case-role">работа в команде</span>
-            </div>
-            <div class="case-r">
-              <p>Заводу металлоконструкций нужны были бизнес-требования под внедрение 1С:ДО и 1С:ERP. Обычно такой объём проработки закрывают два-три аналитика за два-три месяца. Команда собрала конвейер из четырёх шагов — разбор техзадания, выделение ролей, интеграций и отчётов, словарь терминов, сверка со схемами процессов — и прошла весь объём силами одного аналитика.</p>
-              <div class="facts">
-                <div class="fact"><b>16 БП</b><span>за два месяца одним аналитиком</span></div>
-                <div class="fact"><b>в 2–4,5 раза</b><span>меньше трудозатрат</span></div>
-                <div class="fact"><b>4–11×</b><span>возврат вложений</span></div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-        <p class="cases-note reveal">Проекты, отмеченные как командные, я делал вместе с проектными командами — здесь описан общий результат, а не только моя часть. На собеседовании расскажу подробно, за что отвечал в каждом.</p>
-      </div>
-
-      <!-- ===== PANE: PRODUCT MANAGER ===== -->
-      <div class="rpane" id="pane-prod" role="tabpanel" aria-labelledby="tab-prod" tabindex="0" hidden>
-
-        <p class="rlead reveal">Веду продукты на языковых моделях: от гипотезы и анализа спроса до архитектуры данных и метрик эффекта. Свой продукт довёл от идеи до MVP и стратегии запуска — и <b>развернул модель монетизации, когда расчёт показал, что первая гипотеза не сходится</b>, вместо того чтобы её защищать. Код сам не пишу: формулирую задачу, пишу промпты и довожу решение до рабочего состояния вместе с разработчиками.</p>
-        <div class="rtags reveal">
-          <span class="rtag">Продуктовая стратегия</span>
-          <span class="rtag">Анализ рынка и спроса</span>
-          <span class="rtag">Юнит-экономика</span>
-          <span class="rtag">JTBD и сегментация</span>
-          <span class="rtag">RAG и LLM-продукты</span>
-          <span class="rtag">Архитектура данных</span>
-          <span class="rtag">Требования к разработке</span>
-        </div>
-
-        <p class="pane-h reveal">Опыт работы</p>
-        <div class="jobs">
-          <article class="job reveal">
-            <!-- ПРОВЕРЬ ПЕРИОД -->
-            <div class="job-when">2026 — н. в.</div>
-            <div>
-              <div class="job-org">«Гуляка»</div>
-              <div class="job-role">Основатель, руководитель продукта · собственный проект</div>
-              <ul>
-                <li>Веду продукт полным циклом: стратегия, сегментация, анализ рынка, юнит-экономика, архитектура данных, декомпозиция и запуск MVP</li>
-                <li>Снял поисковый спрос по Wordstat и посчитал экономику; расчёт развернул модель в гибрид B2C + B2B/B2G</li>
-                <li>Спроектировал контентный пайплайн: двухпроходная привязка краеведческих материалов к объектам с критериями приёмки качества</li>
-                <li>Подготовил и подал проект на конкурс ПОРА</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="job reveal">
-            <div class="job-when">Дек. 2024 — май 2026</div>
-            <div>
-              <div class="job-org">НПП «САТЭК» · Бюро Диалектика</div>
-              <div class="job-role">Проджект-менеджер, продуктовое направление · удалённо</div>
-              <ul>
-                <li>Отвечал за продуктовую часть AI-решений: формулировал задачу, писал промпты, ставил требования разработке, снимал метрики эффекта</li>
-                <li>Вёл продукты для внешних заказчиков — Министерство туризма Республики Башкортостан, Фонд грантов «Грантай» — от постановки задачи до запуска</li>
-                <li>Проектировал архитектуру данных отдельного приложения: офлайн-конвейер обработки текста, векторный поиск, генерация через API</li>
-                <li>Выстроил воронку от поиска ЛПР до договора: сегментация, скрипты первого контакта, аналитика этапов</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="job reveal">
-            <!-- ПРОВЕРЬ ПЕРИОД -->
-            <div class="job-when">период уточняется</div>
-            <div>
-              <div class="job-org">«Цифровой двойник» · ЦД.Белорецк</div>
-              <div class="job-role">Аналитик-исследователь · проектная занятость</div>
-              <ul>
-                <li>Отвечаю за содержательный слой продукта: сбор и верификация краеведческих и архивных источников</li>
-                <li>Пишу промпты для структурирования данных, наполняю граф знаний объектами, атрибутами и связями</li>
-                <li>Участвую в проработке пользовательских сценариев</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-
-        <p class="pane-h reveal">Продукты</p>
-        <div class="cases">
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Свой продукт · Travel tech</span>
-              <h3>«Гуляка» — персональные маршруты на ИИ</h3>
-              <span class="case-role">основатель, 2026</span>
-            </div>
-            <div class="case-r">
-              <p>Сервис превращает город в персональную экскурсию без гида: пользователь отмечает на карте интересные ему объекты, задаёт акцент рассказа, бюджет, состав компании и темп — и получает готовую экскурсию текстом, аудио и PDF плюс маршрут в Яндекс.Картах. Генерация идёт через RAG по курируемой базе краеведческих материалов, привязанных к конкретным объектам, поэтому опирается на проверенные источники, а легенды помечаются как легенды.</p>
-              <p>Разобрал конкурентное поле по четырём способам, которыми пользователь закрывает задачу сегодня, снял спрос по Уфе через Wordstat и посчитал юнит-экономику. Расчёт показал, что органический трафик одного города не окупает операционку — и на этом основании я развернул модель в гибрид: B2C как источник данных и подтверждение спроса, B2B и B2G как источник выручки. Отдельное направление — «Наследие Башкортостана»: масштабирование на малотуристические территории республики и цифровизацию объектов культурного наследия.</p>
-              <div class="facts">
-                <div class="fact"><b>78 801 / 141 054</b><span>показов в год: коммерч. и информ. спрос</span></div>
-                <div class="fact"><b>299 ₽ / 22 ₽</b><span>чек и себестоимость генерации</span></div>
-                <div class="fact"><b>×3,5</b><span>сезонность июль к декабрю</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Продукт · Управление задачами</span>
-              <h3>АтласТрекер — таск-трекер с ИИ-контуром</h3>
-              <span class="case-role">работа в команде</span>
-              <a class="case-url" href="https://beta.app.redforester.com/mindmaplist" target="_blank" rel="noopener">beta.app.redforester.com
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
-            </div>
-            <div class="case-r">
-              <p>Дедлайны ставились на глаз, загрузка команды была непрозрачной, сроки регулярно срывались. Участвовал в разработке ассистента, интегрированного с трекером: он смотрит текущую загрузку исполнителя и сложность новой задачи, предлагает реалистичный срок и объясняет расчёт — заодно мотивируя команду вести задачи в системе.</p>
-              <p>Второй контур продукта — разбор оперативок: система берёт транскрипт встречи и фотографии заметок, извлекает и категоризирует вопросы, находит дубликаты и строит граф связанных задач с ответственными.</p>
-              <div class="facts">
-                <div class="fact"><b>до 90%</b><span>задач с адекватными сроками</span></div>
-                <div class="fact"><b>−30–40%</b><span>сорванных дедлайнов</span></div>
-                <div class="fact"><b>−20–30%</b><span>времени на встречи</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Продукт · Цифровое наследие</span>
-              <h3>ЦД.Белорецк — граф знаний города</h3>
-              <span class="case-role">аналитик-исследователь</span>
-              <a class="case-url" href="https://beloretsk.dtwin.ru" target="_blank" rel="noopener">beloretsk.dtwin.ru
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
-            </div>
-            <div class="case-r">
-              <p>Открытый граф знаний о Белорецке, Белорецком районе и Южноуральской тропе. Собираю и проверяю источники, пишу промпты для структурирования архивных данных, помогаю улучшать пользовательские сценарии. Проект связан с персонализированными туристическими маршрутами и цифровизацией объектов культурного наследия Башкортостана.</p>
-              <div class="facts">
-                <div class="fact"><b>366</b><span>узлов в графе знаний</span></div>
-                <div class="fact"><b>1065</b><span>связей между ними</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">AI · Бизнес-анализ</span>
-              <h3>Генератор BPMN-диаграмм по интервью</h3>
-              <span class="case-role">работа в команде</span>
-            </div>
-            <div class="case-r">
-              <p>Классический анализ бизнес-процессов на проекте съедал 50 человеко-часов: интервью, расшифровки, ручная отрисовка схем. Команда сделала генератор, который берёт транскрибацию интервью, сам выделяет процессы, роли и действия и строит по ним готовые BPMN-диаграммы. Схемы стали не только быстрее, но и аккуратнее — за счёт единого подхода к разбору.</p>
-              <div class="facts">
-                <div class="fact"><b>50 → 20 ч</b><span>на этап анализа процессов</span></div>
-                <div class="fact"><b>BPMN</b><span>диаграммы из расшифровок</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">AI · Работа с документами</span>
-              <h3>Конвертор резюме в единый формат</h3>
-              <span class="case-role">работа в команде</span>
-            </div>
-            <div class="case-r">
-              <p>В аутстаффинговую компанию приходили резюме в десятках форматов и произвольной структуре, а заказчику нужно было отдавать их единообразно. Команда сделала бота, который принимает файл или ссылку, вытаскивает содержание, раскладывает его по заданным стандартам и собирает готовый документ — без ручного перепечатывания.</p>
-              <div class="facts">
-                <div class="fact"><b>PDF · DOC · RTF</b><span>любой формат на входе</span></div>
-                <div class="fact"><b>Единый шаблон</b><span>на выходе</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Аналитика · Дашборды</span>
-              <h3>Управленческий дашборд для контроля бизнеса</h3>
-              <span class="case-role">работа в команде</span>
-            </div>
-            <div class="case-r">
-              <p>Данные лежали в разных системах, отчёт для руководства сводили руками — долго и с ошибками. Команда спроектировала управленческий дашборд в DataLens, подтянула в него данные из трекера задач, финансовых систем и HR-платформ и собрала панели по выручке, производительности, загрузке команды и план-факту с автоматическим обновлением.</p>
-              <div class="facts">
-                <div class="fact"><b>Часы → минуты</b><span>на подготовку отчётности</span></div>
-                <div class="fact"><b>Одна точка входа</b><span>вместо сведения из разных систем</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">AI · Обучение</span>
-              <h3>Интенсивы по AI для руководителей</h3>
-              <span class="case-role">работа в команде</span>
-            </div>
-            <div class="case-r">
-              <p>Топ-менеджеры хотели не «послушать про нейросети», а встроить их в свою работу с измеримым эффектом. Команда собрала десятинедельную программу из трёх интенсивов: настройка рабочего окружения, разбор базовых и отраслевых сценариев — анализ документов, автоматизация коммуникации — и индивидуальные планы развития для каждого участника.</p>
-              <div class="facts">
-                <div class="fact"><b>ROI &gt; 500%</b><span>за первый год программы</span></div>
-                <div class="fact"><b>до 3 ч в неделю</b><span>высвобождено у участника</span></div>
-                <div class="fact"><b>−40%</b><span>времени на подготовку к совещаниям</span></div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-        <p class="cases-note reveal">Проекты, отмеченные как командные, я делал вместе с проектными командами — здесь описан общий результат, а не только моя часть. «Гуляка» — мой собственный продукт, за него отвечаю целиком.</p>
-      </div>
-
-      <!-- ===== PANE: BUSINESS ASSISTANT ===== -->
-      <div class="rpane" id="pane-ba" role="tabpanel" aria-labelledby="tab-ba" tabindex="0" hidden>
-
-        <p class="rlead reveal">Четыре года рядом с первыми лицами: личный ассистент руководителя НКО, бизнес-ассистент в онлайн-школе и в бюро международной релокации стартапов. Беру на себя операционку целиком — календарь, документооборот, отчётность включая налоговую, визы и поездки, контроль поручений. <b>Не жду напоминания от руководителя</b>: у каждой задачи фиксирую ответственного, срок и статус и сам возвращаюсь к тем, кто не ответил.</p>
-        <div class="rtags reveal">
-          <span class="rtag">Документооборот</span>
-          <span class="rtag">Календарь руководителя</span>
-          <span class="rtag">Визы и международные документы</span>
-          <span class="rtag">Налоговая отчётность</span>
-          <span class="rtag">Контроль поручений</span>
-          <span class="rtag">AmoCRM</span>
-          <span class="rtag">Деловая переписка</span>
-        </div>
-
-        <p class="pane-h reveal">Опыт работы</p>
-        <div class="jobs">
-          <article class="job reveal">
-            <div class="job-when">Июль — дек. 2024</div>
-            <div>
-              <div class="job-org">Бюро по релокации стартапов «R.Buddy»</div>
-              <div class="job-role">Бизнес-ассистент · удалённо</div>
-              <ul>
-                <li>Сопровождал международную релокацию клиентов полным циклом: документы, сроки, коммуникация между сторонами, резервные сценарии</li>
-                <li>Оформлял визы и международные документы, вёл travel-сопровождение и маршруты поездок</li>
-                <li>Контролировал задачи и статусы команды через AmoCRM, вёл follow-up по поручениям, считал эффективность сотрудников</li>
-                <li>Вёл налоговую отчётность по проектам в Грузии</li>
-                <li>Готовил инвестиционную аналитику по проектам стартапов</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="job reveal">
-            <div class="job-when">Фев. — апр. 2024</div>
-            <div>
-              <div class="job-org">Онлайн-школа «IT GIRL»</div>
-              <div class="job-role">Бизнес-ассистент · удалённо</div>
-              <ul>
-                <li>Разбирал грантовые программы Европейского союза для женского предпринимательства: условия, критерии, сроки, отбор проходных</li>
-                <li>Проводил скрининг инвестиционных возможностей, готовил справки для основателя</li>
-                <li>Собирал сводные таблицы и выжимки так, чтобы решение принималось по одной странице</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="job reveal">
-            <div class="job-when">Фев. — нояб. 2023</div>
-            <div>
-              <div class="job-org">МОО «Чистые Игры»</div>
-              <div class="job-role">Личный ассистент руководителя · Санкт-Петербург, удалённо</div>
-              <ul>
-                <li>Вёл календарь руководителя, назначал встречи и готовил материалы к ним заранее</li>
-                <li>Отвечал за документооборот: договоры, счета, акты, закрывающие документы</li>
-                <li>Вёл налоговую отчётность организации и следил за календарём отчётных дат</li>
-                <li>Оформлял визы и международные документы, организовывал поездки с резервными вариантами</li>
-                <li>Настраивал рабочие процессы полностью удалённой команды</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-
-        <p class="pane-h reveal">Что закрываю</p>
-        <div class="cases">
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Операционка · Релокация</span>
-              <h3>Сопровождение международных кейсов</h3>
-              <span class="case-role">R.Buddy, 2024</span>
-            </div>
-            <div class="case-r">
-              <p>При релокации срыв одного документа сдвигает всю цепочку, поэтому у каждого этапа был срок, ответственный и резервный сценарий. Собирал и проверял пакеты документов, координировал коммуникацию между клиентом, юристами и подрядчиками в стране назначения, вёл налоговую отчётность в Грузии и держал календарь отчётных дат.</p>
-              <div class="facts">
-                <div class="fact"><b>Полный цикл</b><span>от первой встречи до налогового контура</span></div>
-                <div class="fact"><b>AmoCRM</b><span>задачи, сроки, follow-up</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Ресёрч для руководителя</span>
-              <h3>Отбор грантовых программ ЕС</h3>
-              <span class="case-role">IT GIRL, 2024</span>
-            </div>
-            <div class="case-r">
-              <p>Основателю нужны были источники финансирования, а не список ссылок. Разобрал программы поддержки женского предпринимательства и образовательных проектов по условиям, требованиям к заявителю, срокам и объёмам, свёл в сравнительную таблицу и отобрал те, под которые школа реально проходила по критериям — чтобы не тратить время на заведомо непроходные конкурсы.</p>
-              <div class="facts">
-                <div class="fact"><b>Сравнительная таблица</b><span>вместо списка ссылок</span></div>
-                <div class="fact"><b>Отбор по критериям</b><span>только проходные конкурсы</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">Документооборот · НКО</span>
-              <h3>Отчётность организации без просрочек</h3>
-              <span class="case-role">«Чистые Игры», 2023</span>
-            </div>
-            <div class="case-r">
-              <p>Для НКО просроченная отчётность — риск для статуса организации, поэтому дедлайны здесь держатся жёстко. Вёл декларации и налоговую отчётность, договоры, счета и закрывающие документы, держал их в порядке, при котором нужный файл находится за минуту, а не за полдня переписки. Параллельно как учредитель собственного НКО отчитывался перед фондами — понимаю задачи руководителя не только со стороны ассистента.</p>
-              <div class="facts">
-                <div class="fact"><b>Календарь отчётных дат</b><span>вместо разбора по факту</span></div>
-                <div class="fact"><b>Удалённо</b><span>организация в Петербурге, я в Уфе</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="case reveal">
-            <div class="case-l">
-              <span class="case-kind">AI · Встречи и договорённости</span>
-              <h3>Разбор оперативок и трекинг вопросов</h3>
-              <span class="case-role">работа в команде</span>
-            </div>
-            <div class="case-r">
-              <p>Часть работы ассистента — следить, чтобы договорённости не оставались только в чате. На одной оперативке обсуждалось от 12 до 40 вопросов, часть зависала без решения, а ручная обработка протоколов занимала часы. Команда собрала систему, которая берёт транскрипт встречи и фотографии заметок, извлекает и категоризирует вопросы, находит дубликаты и строит граф задач с ответственными.</p>
-              <div class="facts">
-                <div class="fact"><b>−20–30%</b><span>времени на встречи</span></div>
-                <div class="fact"><b>12–40</b><span>вопросов с одной оперативки</span></div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-        <p class="cases-note reveal">С декабря 2024 по май 2026 работал проджект-менеджером — это видно во вкладках «Менеджер проекта» и «Менеджер продукта». Ассистентская работа была до этого, но навыки никуда не делись.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="band band-paper" id="skills">
-    <div class="wrap">
-      <div class="band-head reveal">
-        <p class="label">Навыки</p>
-        <h2>Компетенции и инструменты</h2>
-      </div>
-      <div class="skgrid">
-        <div class="reveal">
-          <p class="sk-h">Управление и процессы</p>
-          <div class="cloud">
-            <span class="pill">Управление проектами</span>
-            <span class="pill">Грантовые заявки</span>
-            <span class="pill">Тендерная документация</span>
-            <span class="pill">Финансовое планирование и сметы</span>
-            <span class="pill">Описание бизнес-процессов, BPMN</span>
-            <span class="pill">Стратегическое развитие</span>
-            <span class="pill">Командообразование до 10 человек</span>
-            <span class="pill">Работа с госзаказчиком</span>
-          </div>
-
-          <p class="sk-h">Продукт и аналитика</p>
-          <div class="cloud">
-            <span class="pill">Продуктовая стратегия</span>
-            <span class="pill">Анализ рынка и конкурентов</span>
-            <span class="pill">Юнит-экономика</span>
-            <span class="pill">JTBD и сегментация</span>
-            <span class="pill">Анализ поискового спроса</span>
-            <span class="pill">Проектирование архитектуры данных</span>
-            <span class="pill">Промпт-инжиниринг</span>
-            <span class="pill">Постановка требований разработке</span>
-          </div>
-
-          <p class="sk-h">Операционка</p>
-          <div class="cloud">
-            <span class="pill">Документооборот</span>
-            <span class="pill">Налоговая и грантовая отчётность</span>
-            <span class="pill">Визы и международные документы</span>
-            <span class="pill">Контроль поручений и follow-up</span>
-            <span class="pill">Деловая переписка</span>
-          </div>
-        </div>
-
-        <div class="reveal" style="transition-delay:.08s">
-          <p class="sk-h">Инструменты</p>
-          <div class="cloud">
-            <span class="pill mono">AmoCRM</span>
-            <span class="pill mono">Trello</span>
-            <span class="pill mono">Notion</span>
-            <span class="pill mono">Obsidian</span>
-            <span class="pill mono">Google Docs</span>
-            <span class="pill mono">Excel</span>
-            <span class="pill mono">DataLens</span>
-            <span class="pill mono">Figma</span>
-            <span class="pill mono">Claude</span>
-            <span class="pill mono">Cursor</span>
-            <span class="pill mono">n8n</span>
-            <span class="pill mono">Git / GitHub</span>
-            <span class="pill mono">PostgreSQL / pgvector</span>
-            <span class="pill mono">Wordstat</span>
-          </div>
-
-          <p class="sk-h">Языки</p>
-          <div class="cloud">
-            <span class="pill">Русский — родной</span>
-            <span class="pill">Английский — B1–B2</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- WHAT I'M LOOKING FOR -->
   <section class="band" id="seek">
     <div class="wrap">
       <div class="band-head reveal">
         <p class="label">Что ищу</p>
-        <h2>Условия и первые недели</h2>
+        <h2>Какая работа мне подходит</h2>
         <p class="sub">Чтобы не тратить ваше время на созвон, если мы друг другу не подходим — вот сразу главное.</p>
       </div>
 
       <div class="seek">
         <div class="seek-card reveal">
+          <h3>Позиции, на которые откликаюсь</h3>
+          <div class="roles">
+            <span class="role">Специалист по грантам</span>
+            <span class="role">Тендерный специалист</span>
+            <span class="role">Проектный менеджер</span>
+            <span class="role">Бизнес-аналитик</span>
+            <span class="role">AI-ассистент</span>
+            <span class="role">Бизнес-ассистент</span>
+          </div>
+        </div>
+
+        <div class="seek-card reveal" style="transition-delay:.07s">
           <h3>Условия</h3>
           <div class="terms">
             <div class="term">
@@ -990,7 +431,7 @@
           </div>
         </div>
 
-        <div class="seek-card reveal" style="transition-delay:.07s">
+        <div class="seek-wide reveal" style="transition-delay:.12s">
           <h3>Чем буду полезен с первой недели</h3>
           <ul class="day1">
             <li>Соберу и подам заявку на грантовый конкурс или тендер — без «а как тут заполнять»</li>
@@ -1005,8 +446,294 @@
     </div>
   </section>
 
+  <!-- WHAT I CAN DO -->
+  <section class="band band-paper" id="can">
+    <div class="wrap">
+      <div class="band-head reveal">
+        <p class="label">Что умею</p>
+        <h2>Три навыка, которые обычно ищут по отдельности</h2>
+        <p class="sub">Они связаны сильнее, чем кажется: заявка выигрывает, когда за ней стоит понятный процесс, а процесс не разваливается, когда рутину забирает на себя машина.</p>
+      </div>
+
+      <div class="dirs">
+        <article class="dir reveal">
+          <svg class="dir-arc" viewBox="0 0 52 26" aria-hidden="true"><path d="M2 24 A24 24 0 0 1 50 24" stroke="#B8342B"/></svg>
+          <h3>Гранты и конкурсы</h3>
+          <p>Собираю заявку от идеи до подачи — так, чтобы эксперт увидел логику, а бухгалтерия не спорила со сметой.</p>
+          <ul>
+            <li>Заявки в федеральные и региональные фонды</li>
+            <li>Тендерная и конкурсная документация</li>
+            <li>Бизнес-планы под социальные контракты</li>
+            <li>Отчётность по выигранным проектам</li>
+          </ul>
+        </article>
+
+        <article class="dir reveal" style="transition-delay:.07s">
+          <svg class="dir-arc" viewBox="0 0 52 26" aria-hidden="true"><path d="M2 24 A24 24 0 0 1 50 24" stroke="#16428A"/></svg>
+          <h3>Бизнес-анализ</h3>
+          <p>Разбираю, как на самом деле устроена работа, и превращаю это в схемы, регламенты и дашборды, которыми пользуются.</p>
+          <ul>
+            <li>Описание процессов, BPMN-диаграммы</li>
+            <li>Оргструктура и информационная архитектура</li>
+            <li>Управленческие дашборды и отчётность</li>
+            <li>Анализ рынка и конкурентов</li>
+          </ul>
+        </article>
+
+        <article class="dir reveal" style="transition-delay:.14s">
+          <svg class="dir-arc" viewBox="0 0 52 26" aria-hidden="true"><path d="M2 24 A24 24 0 0 1 50 24" stroke="#C9902F"/></svg>
+          <h3>AI-инструменты</h3>
+          <p>Собираю решения на языковых моделях под конкретную рутину — и довожу их до рабочего состояния, а не до демо.</p>
+          <ul>
+            <li>Промпт-инжиниринг под задачу</li>
+            <li>Базы знаний и графы связей</li>
+            <li>Телеграм-боты и ассистенты</li>
+            <li>Обработка документов и транскриптов</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="band" id="projects">
+    <div class="wrap">
+      <div class="band-head reveal">
+        <p class="label">Проекты</p>
+        <h2>Над чем я работал</h2>
+        <p class="sub">Личные проекты и работа в командах — с цифрами, которые можно проверить на собеседовании. Выберите направление, чтобы отфильтровать.</p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Фильтр проектов">
+        <button class="chip" data-f="all" aria-pressed="true">Все<span class="n">11</span></button>
+        <button class="chip" data-f="grants" aria-pressed="false">Гранты и тендеры<span class="n">2</span></button>
+        <button class="chip" data-f="ba" aria-pressed="false">Бизнес-анализ<span class="n">4</span></button>
+        <button class="chip" data-f="ai" aria-pressed="false">AI-инструменты<span class="n">5</span></button>
+      </div>
+
+      <div class="cases" id="cases">
+
+        <article class="case reveal" data-cat="grants">
+          <div class="case-l">
+            <span class="case-kind">Гранты · НКО</span>
+            <h3>«Зелёный старт Давлеканово»</h3>
+            <span class="case-role">мой проект, 2023</span>
+          </div>
+          <div class="case-r">
+            <p>Разработал и подал грантовую заявку на экологический проект. Заявка вошла в число 1640 победителей из 10 882 поданных на конкурс Фонда президентских грантов, плюс отдельно получила поддержку по программе «Росмолодёжь.Микрогранты». Дальше — реализация и отчётность, а параллельно консультировал другие НКО и муниципальные учреждения по заявкам и бизнес-планам под социальные контракты.</p>
+            <div class="facts">
+              <div class="fact"><b>650 000 ₽</b><span>Фонд президентских грантов</span></div>
+              <div class="fact"><b>100 000 ₽</b><span>Росмолодёжь.Микрогранты</span></div>
+              <div class="fact"><b>1640 из 10 882</b><span>заявок прошло отбор</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-cat="grants">
+          <div class="case-l">
+            <span class="case-kind">Тендеры · Конкурсная документация</span>
+            <h3>Анализ лотов и подготовка коммерческих предложений</h3>
+            <span class="case-role">работа в команде</span>
+          </div>
+          <div class="case-r">
+            <p>Завод трубопроводной арматуры тратил на разбор одного лота крупного госзаказчика от 80 до 160 человеко-часов, а ошибка в оценке сроков доходила до 30% — конкуренты выигрывали просто за счёт скорости. Команда собрала систему разбора исходно-технических требований с языковым интерфейсом, базу выполненных проектов, модуль оценки трудоёмкости по CAD-моделям и параметрическую ценовую модель.</p>
+            <div class="facts">
+              <div class="fact"><b>80–160 ч</b><span>уходило на один лот до внедрения</span></div>
+              <div class="fact"><b>20–30%</b><span>составляла ошибка в оценке сроков</span></div>
+              <div class="fact"><b>Кратно быстрее</b><span>подготовка коммерческих предложений</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-cat="ba">
+          <div class="case-l">
+            <span class="case-kind">Бизнес-анализ · AI</span>
+            <h3>Генератор BPMN-диаграмм по интервью</h3>
+            <span class="case-role">работа в команде</span>
+          </div>
+          <div class="case-r">
+            <p>Классический анализ бизнес-процессов на проекте съедал 50 человеко-часов: интервью, расшифровки, ручная отрисовка схем. Команда сделала генератор, который берёт транскрибацию интервью, сам выделяет процессы, роли и действия и строит по ним готовые BPMN-диаграммы. Схемы стали не только быстрее, но и аккуратнее — за счёт единого подхода к разбору.</p>
+            <div class="facts">
+              <div class="fact"><b>50 → 20 ч</b><span>на этап анализа процессов</span></div>
+              <div class="fact"><b>BPMN</b><span>диаграммы из расшифровок</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-cat="ba">
+          <div class="case-l">
+            <span class="case-kind">Бизнес-анализ · Оргструктура</span>
+            <h3>Перестройка компании, выросшей с 20 до 200 человек</h3>
+            <span class="case-role">работа в команде</span>
+          </div>
+          <div class="case-r">
+            <p>Компания в сфере сертификации выросла в десять раз, а структура и процессы остались прежними: договорённости не фиксировались, информация терялась. Команда разработала целевую оргструктуру, описала ключевые процессы регламентами и BPMN-диаграммами, спроектировала корпоративную информационную архитектуру и подобрала под неё инструменты — трекеры задач, базы знаний, языковые модели.</p>
+            <div class="facts">
+              <div class="fact"><b>20 → 200</b><span>сотрудников за период роста</span></div>
+              <div class="fact"><b>Дорожная карта</b><span>развития вместо ручного управления</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-cat="ba">
+          <div class="case-l">
+            <span class="case-kind">Аналитика · Дашборды</span>
+            <h3>Управленческий дашборд для контроля бизнеса</h3>
+            <span class="case-role">работа в команде</span>
+          </div>
+          <div class="case-r">
+            <p>Данные лежали в разных системах, отчёт для руководства сводили руками — долго и с ошибками. Команда спроектировала управленческий дашборд в DataLens, подтянула в него данные из трекера задач, финансовых систем и HR-платформ и собрала панели по выручке, производительности, загрузке команды и план-факту с автоматическим обновлением.</p>
+            <div class="facts">
+              <div class="fact"><b>Часы → минуты</b><span>на подготовку отчётности</span></div>
+              <div class="fact"><b>Одна точка входа</b><span>вместо сведения из разных систем</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-cat="ba">
+          <div class="case-l">
+            <span class="case-kind">Аналитика рынка</span>
+            <h3>Система анализа конкурентов для производства</h3>
+            <span class="case-role">работа в команде</span>
+          </div>
+          <div class="case-r">
+            <p>У завода не было системного понимания, как действуют конкуренты, — рыночные возможности замечали задним числом. Команда собрала систему сбора информации о коммерческой деятельности конкурентов из открытых источников, построила модели их рыночных стратегий с учётом техпроцессов и внедрила интеллектуального ассистента для руководителя и отдела продаж.</p>
+            <div class="facts">
+              <div class="fact"><b>Открытые источники</b><span>как основа для стратегии</span></div>
+              <div class="fact"><b>Ассистент</b><span>для руководителя и продаж</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-cat="ai">
+          <div class="case-l">
+            <span class="case-kind">AI · Цифровое наследие</span>
+            <h3>ЦД.Белорецк — граф знаний города</h3>
+            <span class="case-role">исследователь-волонтёр</span>
+            <a class="case-url" href="https://beloretsk.dtwin.ru" target="_blank" rel="noopener">beloretsk.dtwin.ru
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+          <div class="case-r">
+            <p>Открытый граф знаний о Белорецке, Белорецком районе и Южноуральской тропе. Собираю и проверяю источники, пишу промпты для структурирования архивных данных, помогаю улучшать пользовательские сценарии. Проект связан с персонализированными туристическими маршрутами и цифровизацией объектов культурного наследия Башкортостана.</p>
+            <div class="facts">
+              <div class="fact"><b>366</b><span>узлов в графе знаний</span></div>
+              <div class="fact"><b>1065</b><span>связей между ними</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-cat="ai">
+          <div class="case-l">
+            <span class="case-kind">AI · Управление задачами</span>
+            <h3>Ассистент, который считает реальные сроки</h3>
+            <span class="case-role">работа в команде</span>
+          </div>
+          <div class="case-r">
+            <p>Дедлайны ставились на глаз, загрузка команды была непрозрачной, сроки регулярно срывались. Команда сделала бота на языковой модели, интегрированного с трекером: он смотрит текущую загрузку исполнителя и сложность новой задачи, предлагает реалистичный срок и объясняет расчёт — заодно мотивируя команду вести задачи в системе.</p>
+            <div class="facts">
+              <div class="fact"><b>до 90%</b><span>задач с оптимальными сроками</span></div>
+              <div class="fact"><b>−30–40%</b><span>сорванных дедлайнов</span></div>
+              <div class="fact"><b>до 20%</b><span>времени руководителя высвобождено</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-cat="ai">
+          <div class="case-l">
+            <span class="case-kind">AI · Знания и совещания</span>
+            <h3>Разбор оперативок и трекинг вопросов</h3>
+            <span class="case-role">работа в команде</span>
+          </div>
+          <div class="case-r">
+            <p>На одной оперативке обсуждалось от 12 до 40 вопросов, часть из них зависала без решения, а ручная обработка протоколов занимала часы. Команда собрала систему, которая берёт транскрипт встречи и фотографии заметок, извлекает и категоризирует вопросы, находит дубликаты и связи и автоматически строит граф взаимосвязанных задач с ответственными.</p>
+            <div class="facts">
+              <div class="fact"><b>−20–30%</b><span>времени на встречи</span></div>
+              <div class="fact"><b>12–40</b><span>вопросов с одной оперативки</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-cat="ai">
+          <div class="case-l">
+            <span class="case-kind">AI · Работа с документами</span>
+            <h3>Конвертор резюме в единый формат</h3>
+            <span class="case-role">работа в команде</span>
+          </div>
+          <div class="case-r">
+            <p>В аутстаффинговую компанию приходили резюме в десятках форматов и произвольной структуре, а заказчику нужно было отдавать их единообразно. Команда сделала бота, который принимает файл или ссылку, вытаскивает содержание, раскладывает его по заданным стандартам и собирает готовый документ — без ручного перепечатывания.</p>
+            <div class="facts">
+              <div class="fact"><b>PDF · DOC · RTF</b><span>любой формат на входе</span></div>
+              <div class="fact"><b>Единый шаблон</b><span>на выходе</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-cat="ai">
+          <div class="case-l">
+            <span class="case-kind">AI · Обучение</span>
+            <h3>Интенсивы по AI для руководителей</h3>
+            <span class="case-role">работа в команде</span>
+          </div>
+          <div class="case-r">
+            <p>Топ-менеджеры хотели не «послушать про нейросети», а встроить их в свою работу с измеримым эффектом. Команда собрала десятинедельную программу из трёх интенсивов: настройка рабочего окружения, разбор базовых и отраслевых сценариев — анализ документов, автоматизация коммуникации — и индивидуальные планы развития для каждого участника.</p>
+            <div class="facts">
+              <div class="fact"><b>ROI &gt; 500%</b><span>за первый год программы</span></div>
+              <div class="fact"><b>до 3 ч в неделю</b><span>высвобождено у участника</span></div>
+              <div class="fact"><b>−40%</b><span>времени на подготовку к совещаниям</span></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="cases-note reveal">Проекты, отмеченные как командные, я делал вместе с проектными командами — здесь описан общий результат работы, а не только моя часть. На собеседовании расскажу подробно, за что отвечал в каждом.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="band band-paper" id="skills">
+    <div class="wrap">
+      <div class="band-head reveal">
+        <p class="label">Навыки</p>
+        <h2>Компетенции и инструменты</h2>
+      </div>
+      <div class="skgrid">
+        <div class="reveal">
+          <p class="sk-h">Компетенции</p>
+          <div class="cloud">
+            <span class="pill">Грантовые заявки</span>
+            <span class="pill">Тендерная документация</span>
+            <span class="pill">Управление проектами</span>
+            <span class="pill">Финансовое планирование</span>
+            <span class="pill">Описание бизнес-процессов</span>
+            <span class="pill">Стратегическое развитие</span>
+            <span class="pill">Командообразование до 10 человек</span>
+            <span class="pill">Аналитика и AmoCRM</span>
+            <span class="pill">Промпт-инжиниринг</span>
+            <span class="pill">Структурирование данных</span>
+          </div>
+        </div>
+        <div class="reveal" style="transition-delay:.08s">
+          <p class="sk-h">Инструменты</p>
+          <div class="cloud">
+            <span class="pill mono">AmoCRM</span>
+            <span class="pill mono">Trello</span>
+            <span class="pill mono">Google Docs</span>
+            <span class="pill mono">Excel</span>
+            <span class="pill mono">Cursor</span>
+            <span class="pill mono">Claude</span>
+            <span class="pill mono">Telegram</span>
+            <span class="pill mono">Git / GitHub</span>
+            <span class="pill mono">Obsidian</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- AWARDS -->
-  <section class="band band-paper" id="awards">
+  <section class="band" id="awards">
     <div class="wrap">
       <div class="band-head reveal">
         <p class="label">Награды и образование</p>
@@ -1041,7 +768,7 @@
             </div>
           </div>
 
-          <a class="deep-link" href="https://disk.yandex.ru/d/RVYTWHM1wLM4JQ" target="_blank" rel="noopener">
+          <a class="deep-link" href="https://disk.yandex.ru/d/-OWxMrktDjeT7w" target="_blank" rel="noopener">
             Грамоты, дипломы и награды целиком
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
@@ -1085,7 +812,7 @@
   <div class="wrap talk-in reveal">
     <p class="label">Контакты</p>
     <h2>Если вам нужен такой человек в команду — напишите</h2>
-    <p class="talk-sub">Отвечаю быстро, удобнее всего в Telegram. Пришлю резюме под нужную роль и отвечу на любые вопросы по проектам.</p>
+    <p class="talk-sub">Отвечаю быстро, удобнее всего в Telegram. Пришлю резюме и отвечу на любые вопросы по проектам.</p>
 
     <div class="ways">
       <a class="way" href="https://t.me/Ignat_ki" target="_blank" rel="noopener">
@@ -1096,9 +823,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
         <div><div class="way-k">Почта</div><div class="way-v">kiroi-io1@yandex.com</div></div>
       </a>
-      <a class="way" href="tel:+79968837963">
+      <a class="way" href="tel:+79968837063">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <div><div class="way-k">Телефон</div><div class="way-v">+7 996 883-79-63</div></div>
+        <div><div class="way-k">Телефон</div><div class="way-v">+7 996 883-70-63</div></div>
       </a>
       <a class="way" href="https://vk.com/ignat_k" target="_blank" rel="noopener">
         <span class="vk">VK</span>
@@ -1145,37 +872,19 @@
     });
   });
 
-  // --- role tabs ---
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.rtab'));
+  // --- project filter ---
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#cases .case');
 
-  function showPane(tab){
-    tabs.forEach(function(t){
-      var selected = (t === tab);
-      t.setAttribute('aria-selected', String(selected));
-      t.tabIndex = selected ? 0 : -1;
-      var pane = document.getElementById(t.getAttribute('data-pane'));
-      if (!pane) return;
-      pane.hidden = !selected;
-      if (selected) {
-        // элементы внутри скрытой панели не попадают в observer — показываем их сразу
-        pane.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('seen'); });
-      }
-    });
-  }
-
-  tabs.forEach(function(tab, i){
-    tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
-    tab.addEventListener('click', function(){ showPane(tab); });
-    tab.addEventListener('keydown', function(e){
-      var next = null;
-      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
-      if (e.key === 'ArrowLeft')  next = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (e.key === 'Home')       next = tabs[0];
-      if (e.key === 'End')        next = tabs[tabs.length - 1];
-      if (!next) return;
-      e.preventDefault();
-      showPane(next);
-      next.focus();
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var f = chip.getAttribute('data-f');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c === chip)); });
+      cards.forEach(function(card){
+        var match = (f === 'all') || (card.getAttribute('data-cat') === f);
+        card.hidden = !match;
+        if (match) card.classList.add('seen');
+      });
     });
   });
 
