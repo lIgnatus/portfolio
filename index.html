@@ -19,7 +19,7 @@
     --white:#FFFFFF;
     --ink:#1E1B18;
     --ink-2:#57504A;
-    --ink-3:#8E867D;
+    --ink-3:#6F675F;
     --line:rgba(30,27,24,0.12);
     --line-2:rgba(30,27,24,0.26);
     --red:#B8342B;
@@ -34,7 +34,7 @@
     --f-body:'Golos Text','Helvetica Neue',Arial,sans-serif;
     --f-mono:'JetBrains Mono',ui-monospace,monospace;
     --wrap:1180px;
-    --r-l:24px;
+    --r-l:15px;
     --r-m:14px;
     --r-s:8px;
   }
@@ -84,37 +84,28 @@
   }
   .band-head{max-width:680px;margin-bottom:48px;}
   .band-head h2{font-size:clamp(1.75rem,3.4vw,2.5rem);}
-  .band-head .sub{color:var(--ink-2);margin-top:14px;font-size:1.05rem;}
-
-  .horizon{display:block;width:100%;height:54px;overflow:hidden;}
-  .horizon path{fill:none;stroke:var(--line-2);stroke-width:1.5;}
-
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.16,.8,.24,1),transform .75s cubic-bezier(.16,.8,.24,1);}
-  .reveal.seen{opacity:1;transform:none;}
-  @media(prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none;}
-    html{scroll-behavior:auto;}
-  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+  ::selection{color:var(--ink);background:#f5d6ac;}
+  html{scrollbar-color:#908476 var(--paper);}
 
   /* ---------- nav ---------- */
   .top{
     position:sticky;top:0;z-index:120;
-    background:rgba(252,250,246,.88);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:var(--paper);
     border-bottom:1px solid var(--line);
   }
   .top-in{display:flex;align-items:center;justify-content:space-between;height:70px;}
-  .mark{display:flex;align-items:center;gap:11px;font-family:var(--f-display);font-weight:700;font-size:1.02rem;}
+  .mark{display:flex;align-items:center;gap:11px;font-family:var(--f-display);font-weight:700;font-size:1.085rem;}
   .mark svg{width:26px;height:26px;flex-shrink:0;}
   .menu{display:flex;align-items:center;gap:30px;}
   .menu a{font-size:.93rem;color:var(--ink-2);transition:color .2s ease;}
   .menu a:hover{color:var(--red);}
   .menu .write{
-    font-family:var(--f-mono);font-size:.79rem;letter-spacing:.02em;
-    border:1.5px solid var(--ink);border-radius:var(--r-s);padding:9px 17px;
-    color:var(--ink);transition:background .2s ease,color .2s ease;
+    font-weight:500;font-size:.9rem;
+    background:var(--ink);border-radius:var(--r-s);padding:9px 19px;
+    color:var(--paper);transition:background .2s ease;
   }
-  .menu .write:hover{background:var(--ink);color:var(--paper);}
+  .menu .write:hover{background:var(--red);color:var(--paper);}
   .burger{display:none;padding:8px;}
   .burger svg{width:24px;height:24px;}
   @media(max-width:899px){
@@ -128,84 +119,18 @@
     }
     .menu.open{opacity:1;transform:none;pointer-events:auto;}
     .menu a{width:100%;padding:15px 0;border-bottom:1px solid var(--line);font-size:1.02rem;}
-    .menu .write{border:none;padding:15px 0;}
+    .menu .write{border:none;padding:15px 0;background:none;color:var(--ink);}
     .menu .write:hover{background:none;color:var(--red);}
     .burger{display:block;}
   }
 
   /* ---------- hero ---------- */
-  .hero{position:relative;padding:46px 0 66px;overflow:hidden;}
-  @media(min-width:900px){.hero{padding:76px 0 92px;}}
-  .hero-sky{position:absolute;left:50%;top:-6%;transform:translateX(-50%);width:min(1500px,168%);height:auto;z-index:0;pointer-events:none;}
-  .hero-sky circle{fill:none;}
-  .hero-sky .ring{stroke:var(--line);stroke-width:1.2;}
-  .hero-sky .ring-2{stroke:var(--sea);stroke-width:1.2;opacity:.16;}
-  .hero-sky .ring-3{stroke:var(--red);stroke-width:1.4;opacity:.14;}
-  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:38px;align-items:center;}
-  @media(min-width:900px){.hero-in{grid-template-columns:300px 1fr;gap:68px;}}
-
-  .por{position:relative;width:clamp(190px,52vw,290px);margin:0 auto;}
-  @media(min-width:900px){.por{margin:0;width:100%;}}
-  .por-disc{position:relative;border-radius:50%;overflow:hidden;aspect-ratio:1;border:3px solid var(--ink);background:var(--paper-2);}
-  .por-disc img{width:100%;height:100%;object-fit:cover;}
-  .por-orbit{position:absolute;inset:-13px;border-radius:50%;border:1.5px solid var(--ochre);opacity:.55;pointer-events:none;}
-  .por-orbit-2{position:absolute;inset:-26px;border-radius:50%;border:1.5px dashed var(--sea);opacity:.28;pointer-events:none;}
-
-  .status{
-    display:inline-flex;align-items:center;gap:9px;
-    font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--green);background:rgba(47,125,82,.09);
-    border:1.5px solid rgba(47,125,82,.28);border-radius:100px;
-    padding:7px 15px;margin-bottom:22px;
-  }
-  .status i{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;}
-
-  .hero h1{font-size:clamp(2rem,5.2vw,3.4rem);}
-  .hero h1 em{font-style:italic;color:var(--red);}
-  .hero-lead{margin-top:22px;font-size:1.09rem;line-height:1.68;color:var(--ink-2);max-width:620px;}
-  .hero-lead+.hero-lead{margin-top:13px;}
-  .hero-lead b{color:var(--ink);font-weight:600;}
-
-  /* ---------- filters + cases ---------- */
-  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:32px;}
-  .chip{
-    font-family:var(--f-mono);font-size:.79rem;
-    padding:9px 17px;border-radius:100px;
-    border:1.5px solid var(--line-2);color:var(--ink-2);
-    transition:background .2s ease,color .2s ease,border-color .2s ease;
-  }
-  .chip:hover{border-color:var(--ink);color:var(--ink);}
-  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);}
-  .chip .n{opacity:.55;margin-left:6px;}
-
-  .cases{display:flex;flex-direction:column;gap:16px;}
-  .case{
-    background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-l);
-    padding:28px 26px;display:grid;grid-template-columns:1fr;gap:20px;
-    transition:border-color .25s ease,box-shadow .25s ease;
-  }
-  .case:hover{border-color:var(--line-2);box-shadow:0 10px 30px -18px rgba(30,27,24,.4);}
-  @media(min-width:900px){.case{grid-template-columns:290px 1fr;gap:46px;padding:40px 44px;}}
-  .case[hidden]{display:none;}
-  .case-l{display:flex;flex-direction:column;gap:11px;}
-  .case-kind{
-    font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
-    font-weight:600;color:var(--sea);
-  }
-  .case-l h3{font-size:1.2rem;line-height:1.25;}
-  .case-role{
-    font-size:.78rem;color:var(--ink-3);font-family:var(--f-mono);
-    display:inline-flex;align-items:center;gap:7px;
-  }
-  .case-role::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-3);flex-shrink:0;}
-  .case-url{font-family:var(--f-mono);font-size:.8rem;color:var(--red);display:inline-flex;align-items:center;gap:6px;}
-  .case-url svg{width:13px;height:13px;}
-  .case-r p{color:var(--ink-2);font-size:1rem;line-height:1.68;}
+  .hero{position:relative;overflow:hidden;}
   .facts{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);}
   .fact{display:flex;flex-direction:column;gap:2px;}
   .fact b{font-family:var(--f-display);font-weight:700;font-size:1.12rem;color:var(--red);letter-spacing:-0.01em;}
   .fact span{font-size:.77rem;color:var(--ink-3);}
-  .cases-note{margin-top:22px;font-size:.85rem;color:var(--ink-3);max-width:660px;line-height:1.55;}
+
 
   .sk-h{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px;}
 
@@ -216,9 +141,9 @@
   .row:last-of-type{border-bottom:1px solid var(--line);}
   .row-ic{width:34px;height:34px;border-radius:50%;background:var(--ochre-wash);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
   .row-ic svg{width:16px;height:16px;color:var(--ochre);}
-  .row-t{font-family:var(--f-display);font-weight:700;font-size:1rem;line-height:1.3;}
+  .row-t{font-family:var(--f-display);font-weight:700;font-size:1.12rem;line-height:1.32;}
   .row-d{color:var(--ink-2);font-size:.89rem;margin-top:4px;line-height:1.5;}
-  .row-y{font-family:var(--f-mono);font-size:.83rem;color:var(--sea);min-width:88px;flex-shrink:0;padding-top:2px;}
+  .row-y{font-family:var(--f-mono);font-size:.86rem;color:var(--sea);min-width:49px;flex-shrink:0;padding-top:2px;}
   .deep-link{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.84rem;color:var(--red);}
   .deep-link svg{width:13px;height:13px;}
 
@@ -244,8 +169,8 @@
   .way:hover{border-color:var(--ochre);background:rgba(252,250,246,.05);}
   .way svg{width:21px;height:21px;color:var(--ochre);flex-shrink:0;}
   .way .vk{font-family:var(--f-mono);font-weight:600;font-size:.83rem;color:var(--ochre);border:1.5px solid var(--ochre);border-radius:6px;padding:3px 6px;flex-shrink:0;}
-  .way-k{font-family:var(--f-mono);font-size:.72rem;color:rgba(252,250,246,.55);}
-  .way-v{font-family:var(--f-display);font-weight:700;font-size:.98rem;margin-top:2px;word-break:break-word;}
+  .way-k{font-family:var(--f-mono);font-size:.72rem;color:rgba(252,250,246,.78);}
+  .way-v{font-family:var(--f-display);font-weight:700;font-size:1.12rem;margin-top:2px;word-break:break-word;}
 
   .foot{padding:32px 0;}
   .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;}
@@ -253,10 +178,10 @@
   .up{font-family:var(--f-mono);font-size:.81rem;color:var(--ink-2);}
   .up:hover{color:var(--red);}
 </style>
-<link rel="stylesheet" href="assets/experience.css?v=career1" />
-<script src="assets/experience.js?v=career1" defer></script>
+<link rel="stylesheet" href="assets/experience.css?v=slash1" />
+<script src="assets/experience.js?v=slash1" defer></script>
 <script src="assets/career.js?v=career1" defer></script>
-<noscript><style>.reveal{opacity:1;transform:none}#graph,.filters,#more,#back,.career-controls,.open-work,.menu a[href="#graph"]{display:none}</style></noscript>
+<noscript><style>#graph,.filters,#more,#back,.career-controls,.open-work,.menu a[href="#graph"]{display:none}</style></noscript>
 </head>
 <body>
 <a href="#main" class="skip">Перейти к содержанию</a>
@@ -285,15 +210,8 @@
 
   <!-- HERO -->
   <section class="hero" id="about">
-    <svg class="hero-sky" viewBox="0 0 1400 700" aria-hidden="true">
-      <circle class="ring" cx="700" cy="700" r="640"/>
-      <circle class="ring-2" cx="700" cy="700" r="520"/>
-      <circle class="ring-3" cx="700" cy="700" r="400"/>
-      <circle class="ring" cx="700" cy="700" r="285"/>
-    </svg>
-
     <div class="wrap hero-in">
-      <div class="reveal">
+      <div class="portrait">
         <div class="por">
           <span class="por-orbit-2" aria-hidden="true"></span>
           <span class="por-orbit" aria-hidden="true"></span>
@@ -303,10 +221,10 @@
         </div>
       </div>
 
-      <div class="reveal" style="transition-delay:.09s">
-        <span class="status"><i aria-hidden="true"></i>Уфа или удалённо · Полная занятость</span>
-        <h1>Привет, я Кирилл<em><span id="typed" aria-hidden="true">Бизнес-аналитик</span><span class="sr" id="professions"></span></em></h1>
+      <div class="intro">
+        <h1>Привет, я Кирилл<em><span id="typed" aria-hidden="true">Бизнес-аналитик</span><span class="slash" aria-hidden="true">/</span><span class="sr" id="professions"></span></em></h1>
         <p class="hero-lead">Открыт к предложениям, где нужно автоматизировать процессы, настраивать рабочую среду и приручать ИИ.</p>
+        <span class="status"><i aria-hidden="true"></i>Уфа или удалённо · Полная занятость</span>
       </div>
     </div>
   </section>
@@ -663,42 +581,42 @@
             <h3>НПП «САТЭК» и ФПГИ Южного Урала</h3>
             <p class="job-role">Совместный пилот</p>
             <p class="job-text">Организовал встречи с кураторами фонда и описал порядок проверки отчётов для разработчиков.</p>
-            <div class="job-link"><button class="open-work" data-work="fpgi" aria-haspopup="dialog" aria-label="Открыть проект. Проверка грантовых отчётов">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+            <div class="job-link"><button class="open-work" data-work="fpgi" aria-haspopup="dialog" aria-label="Открыть проект. Проверка грантовых отчётов">Смотреть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
           </li>
           <li class="job">
             <p class="period">2026</p>
             <h3>My10xSales</h3>
             <p class="job-role">Автоматизация продаж</p>
             <p class="job-text">Настроил выставление счетов из amoCRM и напоминания о продлении подписок в Telegram.</p>
-            <div class="job-link"><button class="open-work" data-work="my" aria-haspopup="dialog" aria-label="Открыть проект. Счета и продление подписок в amoCRM">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+            <div class="job-link"><button class="open-work" data-work="my" aria-haspopup="dialog" aria-label="Открыть проект. Счета и продление подписок в amoCRM">Смотреть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
           </li>
           <li class="job">
             <p class="period">2026</p>
             <h3>BPD Express Italia</h3>
             <p class="job-role">Автоматизация поддержки</p>
             <p class="job-text">Связал почту с Telegram. Настроил сбор данных о посылке и согласование ответов с менеджером.</p>
-            <div class="job-link"><button class="open-work" data-work="bpd" aria-haspopup="dialog" aria-label="Открыть проект. Почтовый бот для службы доставки">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+            <div class="job-link"><button class="open-work" data-work="bpd" aria-haspopup="dialog" aria-label="Открыть проект. Почтовый бот для службы доставки">Смотреть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
           </li>
           <li class="job">
             <p class="period">2026</p>
             <h3>ООО «Альта-Ремкон»</h3>
             <p class="job-role">Операционный менеджер</p>
             <p class="job-text">Переработал три страницы сайта и подготовил документы для сертификации «Сделано в России».</p>
-            <div class="job-link"><button class="open-work" data-work="alta" aria-haspopup="dialog" aria-label="Открыть проект. Подбор и расчёт ПВХ-завес">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+            <div class="job-link"><button class="open-work" data-work="alta" aria-haspopup="dialog" aria-label="Открыть проект. Подбор и расчёт ПВХ-завес">Смотреть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
           </li>
           <li class="job">
             <p class="period">С июня 2026</p>
             <h3>Гуляка</h3>
             <p class="job-role">Основатель и разработчик</p>
             <p class="job-text">Изучил спрос на экскурсии по Уфе, рассчитал стоимость одной прогулки и собрал прототип.</p>
-            <div class="job-link"><button class="open-work" data-work="walk" aria-haspopup="dialog" aria-label="Открыть проект. «Гуляка». Прогулки по Уфе">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+            <div class="job-link"><button class="open-work" data-work="walk" aria-haspopup="dialog" aria-label="Открыть проект. «Гуляка». Прогулки по Уфе">Смотреть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
           </li>
           <li class="job">
             <p class="period">2026</p>
             <h3>ЦД.Белорецк</h3>
             <p class="job-role">Аналитик-исследователь, волонтёр</p>
             <p class="job-text">Собирал материалы об истории города, проверял источники и связывал записи в графе знаний.</p>
-            <div class="job-link"><button class="open-work" data-work="bel" aria-haspopup="dialog" aria-label="Открыть проект. Граф знаний Белорецка">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+            <div class="job-link"><button class="open-work" data-work="bel" aria-haspopup="dialog" aria-label="Открыть проект. Граф знаний Белорецка">Смотреть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
           </li>
           <li class="job">
             <p class="period">2026</p>
@@ -712,14 +630,14 @@
             <h3>АНО РСЗИ Триумф</h3>
             <p class="job-role">Ментор и менеджер проектов</p>
             <p class="job-text">Подготовил заявку на кинофестиваль, разработал сайт организации и планировщик поездки по Альшеевскому району.</p>
-            <div class="job-link"><button class="open-work" data-work="triumph" aria-haspopup="dialog" aria-label="Открыть проект. Кинофестиваль «Земля Альшея»">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+            <div class="job-link"><button class="open-work" data-work="triumph" aria-haspopup="dialog" aria-label="Открыть проект. Кинофестиваль «Земля Альшея»">Смотреть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
           </li>
           <li class="job">
             <p class="period">Апрель – ноябрь 2025</p>
             <h3>АтласТрекер</h3>
             <p class="job-role">Менеджер продукта</p>
             <p class="job-text">Работал над разбором совещаний и расчётом сроков задач с учётом загрузки команды.</p>
-            <div class="job-link"><button class="open-work" data-work="atlas" aria-haspopup="dialog" aria-label="Открыть проект. Задачи и сроки по итогам совещаний">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+            <div class="job-link"><button class="open-work" data-work="atlas" aria-haspopup="dialog" aria-label="Открыть проект. Задачи и сроки по итогам совещаний">Смотреть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
           </li>
           <li class="job">
             <p class="period">Июль 2024 – январь 2025</p>
@@ -733,7 +651,7 @@
             <h3>НПП «САТЭК»</h3>
             <p class="job-role">Менеджер проектов</p>
             <p class="job-text">Собирал требования заказчиков, ставил задачи разработчикам и проверял результаты вместе с командой.</p>
-            <div class="job-link"><button class="open-work" data-work="sat" aria-haspopup="dialog" aria-label="Открыть проект. BPMN-схемы по интервью">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+            <div class="job-link"><button class="open-work" data-work="sat" aria-haspopup="dialog" aria-label="Открыть проект. BPMN-схемы по интервью">Смотреть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
           </li>
           <li class="job">
             <p class="period">Февраль – май 2024</p>
@@ -747,14 +665,14 @@
             <h3>МОО «Чистые игры»</h3>
             <p class="job-role">Личный ассистент руководителя</p>
             <p class="job-text">Вёл календарь руководителя, следил за поручениями после встреч и собирал документы для отчётности.</p>
-            <div class="job-link"><button class="open-work" data-work="clean" aria-haspopup="dialog" aria-label="Открыть проект. Общий архив договоров и отчётности">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+            <div class="job-link"><button class="open-work" data-work="clean" aria-haspopup="dialog" aria-label="Открыть проект. Общий архив договоров и отчётности">Смотреть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
           </li>
           <li class="job">
             <p class="period">С июня 2022</p>
             <h3>Зелёное Давлеканово</h3>
             <p class="job-role">Основатель сообщества и директор АНО</p>
             <p class="job-text">Собрал команду и договорился о совместной работе со школами. В феврале 2024 года мы зарегистрировали АНО.</p>
-            <div class="job-link"><button class="open-work" data-work="green" aria-haspopup="dialog" aria-label="Открыть проект. «Зелёный старт Давлеканово»">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+            <div class="job-link"><button class="open-work" data-work="green" aria-haspopup="dialog" aria-label="Открыть проект. «Зелёный старт Давлеканово»">Смотреть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
           </li>
       </ol>
     </div>
@@ -763,13 +681,13 @@
   <!-- AWARDS -->
   <section class="band" id="awards">
     <div class="wrap">
-      <div class="band-head reveal">
+      <div class="band-head">
         <p class="label">Обо мне</p>
         <h2>Награды и образование</h2>
       </div>
 
       <div class="two">
-        <div class="reveal">
+        <div>
           <p class="sk-h">Награды и признание</p>
 
           <div class="row">
@@ -801,7 +719,7 @@
           </a>
         </div>
 
-        <div class="reveal" style="transition-delay:.08s">
+        <div>
           <p class="sk-h">Образование</p>
 
           <div class="row">
@@ -836,7 +754,7 @@
 
 <!-- CONTACT -->
 <section class="band talk" id="contact">
-  <div class="wrap talk-in reveal">
+  <div class="wrap talk-in">
     <h2>Как со мной связаться</h2>
     <p class="talk-sub">Пришлите ссылку на вакансию или напишите, кого ищете в команду. Я расскажу, какие похожие задачи уже решал.</p>
 
@@ -864,7 +782,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <p>© 2026 Кирилл Игнатьев</p>
-    <a href="#main" class="up">Наверх ↑</a>
+    <a href="#main" class="up">Наверх <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
   </div>
 </footer>
 
@@ -911,21 +829,6 @@
     }
   });
 
-  // --- scroll reveal ---
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) {
-          e.target.classList.add('seen');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('seen'); });
-  }
 </script>
 </body>
 </html>

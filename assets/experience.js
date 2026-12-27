@@ -51,35 +51,51 @@ const roles = ['Бизнес-аналитик','Системный аналит�
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const typed = $('#typed');
 $('#professions').textContent = roles.join(', ');
-let role = 0, timer;
+// Слеш живёт рядом с текстом и остаётся на месте, когда строка пуста.
+let role = 0, timer, onscreen = true;
 function typeRoles() {
   clearTimeout(timer);
-  typed.textContent = roles[role];
+  const title = roles[role];
+  typed.textContent = title;
   typed.classList.remove('typing');
-  if (document.hidden) return;
+  if (document.hidden || !onscreen) return;
+
   if (motion.matches) {
-    // Без мигающего курсора и движения букв, но все четыре профессии остаются видны по очереди.
-    timer = setTimeout(()=>{role=(role+1)%roles.length;typeRoles();}, 5000);
+    timer = setTimeout(() => {
+      role = (role + 1) % roles.length;
+      typeRoles();
+    }, 5000);
     return;
   }
-  function tick(erasing) {
-    const n = typed.textContent.length;
+  function erase() {
     typed.classList.add('typing');
-    if (erasing && n) {
-      typed.textContent = roles[role].slice(0, n - 1);
-      timer = setTimeout(()=>tick(true), 52);
-    } else if (erasing) {
+    typed.textContent = typed.textContent.slice(0, -1);
+    if (typed.textContent.length) {
+      timer = setTimeout(erase, 48);
+    } else {
       role = (role + 1) % roles.length;
-      timer = setTimeout(()=>tick(false), 210);
-    } else if (n < roles[role].length) {
-      typed.textContent = roles[role].slice(0,n+1);
-      timer = setTimeout(()=>tick(false), 82);
-    } else typeRoles();
+      timer = setTimeout(writeLetter, 330);
+    }
   }
-  timer = setTimeout(()=>tick(true), 2000);
+  function writeLetter() {
+    const next = roles[role];
+    const n = typed.textContent.length + 1;
+    typed.textContent = next.slice(0, n);
+    if (n === next.length) typeRoles();
+    else timer = setTimeout(writeLetter, next[n - 1] === ' ' ? 123 : 79);
+  }
+  timer = setTimeout(erase, 1960);
 }
 motion.addEventListener('change',typeRoles);
 document.addEventListener('visibilitychange',typeRoles);
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    if (onscreen === entry.isIntersecting) return;
+    onscreen = entry.isIntersecting;
+    if (onscreen) typeRoles();
+    else clearTimeout(timer);
+  }).observe(typed.parentElement);
+}
 typeRoles();
 
 const items = [...projects,...topics];
