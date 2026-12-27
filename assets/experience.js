@@ -41,7 +41,7 @@ const projects = [...document.querySelectorAll('#cases .case')].map(card=>{
     role:card.querySelector('.case-role').textContent,
     summary:card.querySelector('.brief').textContent,
     lead:lead.textContent,result:result.textContent,terms,
-    x:Number(x),y:Number(y),related:related.split(' '),categories:cat.split(' '),
+    x:Number(x),y:Number(y),related:related.split(' '),direction:cat,
     links:[...card.querySelectorAll('.links a')].map(a=>[a.textContent,a.href]),card
   };
 });
@@ -238,7 +238,7 @@ function bringGraphIntoView(){
 }
 function drawList(){
   const searching=!!normalize(query.value);
-  const hits=results.filter(p=>direction==='all'||p.categories.includes(direction));
+  const hits=results.filter(p=>direction==='all'||p.direction===direction);
   for (const chip of chips) chip.setAttribute('aria-pressed',String(!searching && direction===chip.dataset.f));
   $('#selection').hidden=!searching;
   const n=hits.length;

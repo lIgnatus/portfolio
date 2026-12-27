@@ -239,7 +239,7 @@ input{caret-color:var(--red)}
   .case-l h3{font-size:1.25rem}
   .case-r p{font-size:.96rem}
   .filters{gap:7px}
-  .chip{min-height:40px;padding:7px 12px;font-size:13px}
+  .chip{min-height:40px;padding:7px 9px;font-size:13px}
   .case-r summary,.case-r .links a{min-height:42px}
 }
 

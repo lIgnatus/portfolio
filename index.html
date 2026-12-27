@@ -160,7 +160,7 @@
   .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:32px;}
   .chip{
     font-family:var(--f-mono);font-size:.79rem;
-    padding:9px 17px;border-radius:100px;
+    padding:9px 14px;border-radius:100px;
     border:1.5px solid var(--line-2);color:var(--ink-2);
     transition:background .2s ease,color .2s ease,border-color .2s ease;
   }
@@ -240,8 +240,8 @@
   .up{font-family:var(--f-mono);font-size:.81rem;color:var(--ink-2);}
   .up:hover{color:var(--red);}
 </style>
-<link rel="stylesheet" href="assets/experience.css?v=cards3" />
-<script src="assets/experience.js?v=typing4" defer></script>
+<link rel="stylesheet" href="assets/experience.css?v=directions1" />
+<script src="assets/experience.js?v=directions1" defer></script>
 <script src="assets/career.js?v=career1" defer></script>
 <noscript><style>#graph,.filters,#more,#back,.career-controls,.open-work,.menu a[href="#graph"]{display:none}</style></noscript>
 </head>
@@ -341,15 +341,15 @@
       <a href="#graph" id="back">К графу<svg viewBox="0 0 24 24"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a>
       <div class="filters" role="group" aria-label="Направление работы">
         <button class="chip" data-f="all" aria-pressed="true">Все</button>
-        <button class="chip" data-f="ba" aria-pressed="false">Бизнес-анализ</button>
+        <button class="chip" data-f="analysis" aria-pressed="false">Аналитика и исследования</button>
         <button class="chip" data-f="ai" aria-pressed="false">Автоматизация и ИИ</button>
-        <button class="chip" data-f="team" aria-pressed="false">Работа с командой</button>
-        <button class="chip" data-f="web" aria-pressed="false">Сайты и туризм</button>
+        <button class="chip" data-f="product" aria-pressed="false">Разработка продуктов</button>
+        <button class="chip" data-f="assist" aria-pressed="false">Работа с руководителями</button>
         <button class="chip" data-f="grants" aria-pressed="false">Гранты и управление НКО</button>
       </div>
       <div id="selection" hidden><span></span><button id="reset">Сбросить поиск</button></div>
       <div class="cases" id="cases">
-        <article class="case" id="work-fpgi" data-node="ФПГИ Южного Урала" data-cat="ba ai grants" data-x="688" data-y="375" data-related="ai analysis grant manage analyst pm" data-terms="фонд южного урала сатэк отчёт проверка документов пилот нко">
+        <article class="case" id="work-fpgi" data-node="ФПГИ Южного Урала" data-cat="ai" data-x="688" data-y="375" data-related="ai analysis grant manage analyst pm" data-terms="фонд южного урала сатэк отчёт проверка документов пилот нко">
           <div class="case-l">
             <span class="case-kind">ФПГИ Южного Урала · НПП «САТЭК»</span>
             <h3>Проверка грантовых отчётов</h3>
@@ -366,7 +366,7 @@
             <div class="links"><a href="https://lignatus.github.io/proverka-24-5-000110/" target="_blank" rel="noopener noreferrer">Открыть прототип<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/lIgnatus/proverka-24-5-000110" target="_blank" rel="noopener noreferrer">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-portal" data-node="Турпортал Альшея" data-cat="web" data-x="273" data-y="475" data-related="web tour maps codex" data-terms="путешествия альшеевский район альшей турпортал">
+        <article class="case" id="work-portal" data-node="Турпортал Альшея" data-cat="product" data-x="273" data-y="475" data-related="web tour maps codex" data-terms="путешествия альшеевский район альшей турпортал">
           <div class="case-l">
             <span class="case-kind">АНО РСЗИ Триумф</span>
             <h3>Планировщик поездки по Альшеевскому району</h3>
@@ -382,7 +382,7 @@
             <div class="links"><a href="https://lignatus.github.io/Alsheevsky_Tourist_Portal/" target="_blank" rel="noopener noreferrer">Составить маршрут<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-bel" data-node="ЦД.Белорецк" data-cat="web ai" data-x="53" data-y="245" data-related="ai research researcher" data-terms="архивы граф знаний белорецк цифровой двойник волонтёр">
+        <article class="case" id="work-bel" data-node="ЦД.Белорецк" data-cat="analysis" data-x="53" data-y="245" data-related="ai research researcher" data-terms="архивы граф знаний белорецк цифровой двойник волонтёр">
           <div class="case-l">
             <span class="case-kind">ЦД.Белорецк</span>
             <h3>Граф знаний Белорецка</h3>
@@ -399,7 +399,7 @@
             <div class="links"><a href="https://beloretsk.dtwin.ru/" target="_blank" rel="noopener noreferrer">Открыть граф<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/St-Digital-Twin/278.DT.Belor_ironworks" target="_blank" rel="noopener noreferrer">Материалы на GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-walk" data-node="Гуляка" data-cat="web ai" data-x="244" data-y="270" data-related="tour maps ai research product researcher claude" data-terms="гуляка продукт прототип стартап экономика уфа экскурсия">
+        <article class="case" id="work-walk" data-node="Гуляка" data-cat="product" data-x="244" data-y="270" data-related="tour maps ai research product researcher claude" data-terms="гуляка продукт прототип стартап экономика уфа экскурсия">
           <div class="case-l">
             <span class="case-kind">Собственный проект</span>
             <h3>«Гуляка». Прогулки по Уфе</h3>
@@ -415,7 +415,7 @@
             <div class="links"><a href="https://drive.google.com/file/d/1_aa4rzO2ZyFsslC0qQW5vS7pQ7UvNaUB/view" target="_blank" rel="noopener noreferrer">Видео о проекте<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-sat" data-node="НПП «САТЭК»" data-cat="ba ai" data-x="186" data-y="112" data-related="analysis bpmn data tenders ai manage analyst pm" data-terms="сатэк сатек завод производство 1с диалектика лоты технические требования коммерческие предложения дашборд bpmn интервью сроки">
+        <article class="case" id="work-sat" data-node="НПП «САТЭК»" data-cat="analysis" data-x="186" data-y="112" data-related="analysis bpmn data tenders ai manage analyst pm" data-terms="сатэк сатек завод производство 1с диалектика лоты технические требования коммерческие предложения дашборд bpmn интервью сроки">
           <div class="case-l">
             <span class="case-kind">НПП «САТЭК»</span>
             <h3>BPMN-схемы по интервью</h3>
@@ -464,7 +464,7 @@
             <div class="links"><a href="https://bpd-express.it/#hero-calculator" target="_blank" rel="noopener noreferrer">Калькулятор доставки BPD<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-atlas" data-node="АтласТрекер" data-cat="ba ai team" data-x="502" data-y="99" data-related="analysis ai meet auto analyst product" data-terms="атлас трекер планирование сроки ассистент продукт">
+        <article class="case" id="work-atlas" data-node="АтласТрекер" data-cat="product" data-x="502" data-y="99" data-related="analysis ai meet auto analyst product" data-terms="атлас трекер планирование сроки ассистент продукт">
           <div class="case-l">
             <span class="case-kind">АтласТрекер</span>
             <h3>Задачи и сроки по итогам совещаний</h3>
@@ -480,7 +480,7 @@
             </details>
           </div>
         </article>
-        <article class="case" id="work-alta" data-node="Альта-Ремкон" data-cat="web team" data-x="18" data-y="361" data-related="web tilda ops" data-terms="производство сертификация документы двери">
+        <article class="case" id="work-alta" data-node="Альта-Ремкон" data-cat="product" data-x="18" data-y="361" data-related="web tilda ops" data-terms="производство сертификация документы двери">
           <div class="case-l">
             <span class="case-kind">ООО «Альта-Ремкон»</span>
             <h3>Подбор и расчёт ПВХ-завес</h3>
@@ -496,7 +496,7 @@
             <div class="links"><a href="https://alta-remcon.ru/pvh-zavesa" target="_blank" rel="noopener noreferrer">ПВХ-завесы<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://alta-remcon.ru/svarochnye-ekrany-i-shtory" target="_blank" rel="noopener noreferrer">Сварочные экраны<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-triumph" data-node="АНО РСЗИ Триумф" data-cat="grants web" data-x="381" data-y="361" data-related="web grant manage tour research pm author" data-terms="туризм фестиваль управление нко альшеевский район кино">
+        <article class="case" id="work-triumph" data-node="АНО РСЗИ Триумф" data-cat="grants" data-x="381" data-y="361" data-related="web grant manage tour research pm author" data-terms="туризм фестиваль управление нко альшеевский район кино">
           <div class="case-l">
             <span class="case-kind">АНО РСЗИ Триумф</span>
             <h3>Кинофестиваль «Земля Альшея»</h3>
@@ -530,7 +530,7 @@
             <div class="links"><a href="https://asilikul.ru/articles/obshchestvo/2026-08-10/zelyonyy-start-davlekanovo-otkryvaet-dorogu-v-buduschee-4776990" target="_blank" rel="noopener noreferrer">Репортаж о проекте<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-buddy" data-node="R.Buddy" data-cat="team" data-x="1162" data-y="279" data-related="crm assist helper" data-terms="релокация переезд стартапы rbuddy">
+        <article class="case" id="work-buddy" data-node="R.Buddy" data-cat="assist" data-x="1162" data-y="279" data-related="crm assist helper" data-terms="релокация переезд стартапы rbuddy">
           <div class="case-l">
             <span class="case-kind">R.Buddy</span>
             <h3>Учёт переезда стартапов в amoCRM</h3>
@@ -545,7 +545,7 @@
             </details>
           </div>
         </article>
-        <article class="case" id="work-clean" data-node="Чистые игры" data-cat="team" data-x="993" data-y="341" data-related="assist meet helper" data-terms="удалённо отчётность документы визы поездки экология нко">
+        <article class="case" id="work-clean" data-node="Чистые игры" data-cat="assist" data-x="993" data-y="341" data-related="assist meet helper" data-terms="удалённо отчётность документы визы поездки экология нко">
           <div class="case-l">
             <span class="case-kind">МОО «Чистые игры»</span>
             <h3>Общий архив договоров и отчётности</h3>
@@ -561,7 +561,7 @@
             <div class="links"><a href="https://www.cleangames.org/games" target="_blank" rel="noopener noreferrer">Каталог игр<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-it" data-node="IT.GIRL" data-cat="team grants" data-x="1058" data-y="517" data-related="assist grant helper" data-terms="инвестиции конкурсы школа образование itgirl">
+        <article class="case" id="work-it" data-node="IT.GIRL" data-cat="assist" data-x="1058" data-y="517" data-related="assist grant helper" data-terms="инвестиции конкурсы школа образование itgirl">
           <div class="case-l">
             <span class="case-kind">IT.GIRL</span>
             <h3>Поиск финансирования для онлайн-школы</h3>
@@ -576,7 +576,7 @@
             </details>
           </div>
         </article>
-        <article class="case" id="work-org" data-node="Оргструктура" data-cat="ba team" data-x="612" data-y="40" data-related="analysis bpmn" data-terms="организационная структура рост регламенты процессы сертификация">
+        <article class="case" id="work-org" data-node="Оргструктура" data-cat="analysis" data-x="612" data-y="40" data-related="analysis bpmn" data-terms="организационная структура рост регламенты процессы сертификация">
           <div class="case-l">
             <span class="case-kind">Компания в сфере сертификации</span>
             <h3>Распределение работы между отделами</h3>
@@ -591,7 +591,7 @@
             </details>
           </div>
         </article>
-        <article class="case" id="work-market" data-node="Анализ конкурентов" data-cat="ba ai" data-x="83" data-y="301" data-related="research ai" data-terms="рынок маркетинг завод производство стратегии">
+        <article class="case" id="work-market" data-node="Анализ конкурентов" data-cat="analysis" data-x="83" data-y="301" data-related="research ai" data-terms="рынок маркетинг завод производство стратегии">
           <div class="case-l">
             <span class="case-kind">Производственное предприятие</span>
             <h3>ИИ-помощник для анализа конкурентов</h3>
