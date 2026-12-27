@@ -47,7 +47,7 @@ const projects = [...document.querySelectorAll('#cases .case')].map(card=>{
 });
 
 const $ = selector => document.querySelector(selector);
-const roles = ['Бизнес-аналитик','Системный аналитик','Ассистент','Грантрайтер'];
+const roles = ['Бизнес-аналитик','Системный аналитик','Технический помощник','Грантрайтер'];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const typed = $('#typed');
 $('#professions').textContent = roles.join(', ');
@@ -225,16 +225,62 @@ function showContent(box,p){
   box.append(tags);
   if(p.links.length)box.append(links);
 }
-function openProject(p){
+function jobScroll(){
+  const body=el('div','','job-scroll');
+  body.tabIndex=0;
+  body.setAttribute('role','region');
+  body.setAttribute('aria-labelledby','name');
+  return body;
+}
+function openProject(p,job){
   const title=el('h2',p.title),info=$('#info');
   title.id='name';
-  info.replaceChildren(title);
-  showContent(info,p);
-  dialog.showModal();
+  dialog.classList.toggle('job-dialog',!!job);
+  if(job){
+    const back=el('button','К описанию работы','return-job');
+    back.prepend(icon('M20 12H4m7-7-7 7 7 7'));
+    const scroll=info.querySelector('.job-scroll').scrollTop;
+    back.onclick=()=>openJob(job,scroll);
+    const body=jobScroll();
+    body.append(title);
+    showContent(body,p);
+    info.replaceChildren(back,body);
+    back.focus({preventScroll:true});
+  }else{
+    info.replaceChildren(title);
+    showContent(info,p);
+    dialog.showModal();
+  }
   dialog.scrollTop=0;
 }
-for (const button of document.querySelectorAll('.open-work')){
-  button.addEventListener('click',()=>openProject(byId.get(button.dataset.work)));
+function openJob(card,restoreScroll=null){
+  const project=byId.get(card.querySelector('.open-job').dataset.work);
+  const title=el('h2',card.querySelector('h3').textContent);
+  title.id='name';
+  const body=jobScroll();
+  body.append(title,card.querySelector('.job-role').cloneNode(true),card.querySelector('template').content.cloneNode(true));
+  const actions=body.querySelector('.job-actions')||el('div','','job-actions');
+  const link=el('button','Смотреть проект','open-work');
+  link.dataset.work=project.id;
+  link.setAttribute('aria-label','Смотреть проект. '+project.title);
+  link.append(icon('M4 12h16m-7-7 7 7-7 7'));
+  link.onclick=()=>openProject(project,card);
+  actions.prepend(link);
+  dialog.classList.add('job-dialog');
+  $('#info').replaceChildren(card.querySelector('.period').cloneNode(true),body,actions);
+  if(!dialog.open)dialog.showModal();
+  if(restoreScroll!==null){
+    body.scrollTop=restoreScroll;
+    link.focus({preventScroll:true});
+  }
+}
+for(const card of document.querySelectorAll('#jobs .job')){
+  card.addEventListener('click',e=>{
+    if(e.target.closest('a'))return;
+    if(!e.target.closest('button') && !window.getSelection().isCollapsed)return;
+    card.querySelector('.open-job').focus({preventScroll:true});
+    openJob(card);
+  });
 }
 function bringGraphIntoView(){
   const place=$('#graph').getBoundingClientRect();
