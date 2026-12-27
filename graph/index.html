@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9fd">
+  <meta name="description" content="Кирилл Игнатьев. Бизнес-анализ, автоматизация и ИИ. Поиск по проектам, навыкам и инструментам.">
+  <title>Кирилл Игнатьев · Граф опыта</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 22L15 8L26 19' fill='none' stroke='%237752da' stroke-width='3'/%3E%3Ccircle cx='6' cy='22' r='5' fill='%231a9b91'/%3E%3Ccircle cx='15' cy='8' r='7' fill='%237752da'/%3E%3Ccircle cx='26' cy='19' r='4' fill='%23ed914b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="profile">
+      <div class="portrait"><img src="kirill.png" alt="Кирилл Игнатьев" width="1254" height="1254" fetchpriority="high"></div>
+      <div class="intro">
+        <h1>Привет, я Кирилл Игнатьев</h1>
+        <div class="role"><span id="typed" aria-hidden="true">Бизнес-аналитик</span><span class="sr" id="professions"></span></div>
+      </div>
+      <p class="hello">Открыт к предложениям, где нужно автоматизировать процессы, настраивать рабочую среду и приручать ИИ.</p>
+      <address>
+        <a href="https://t.me/Ignat_ki" target="_blank" rel="noopener" aria-label="Telegram @Ignat_ki"><svg viewBox="0 0 24 24"><path d="M21.5 3.5 2 11l7 3 3 7 9.5-17.5ZM9 14 21.5 3.5"/></svg>@Ignat_ki</a>
+        <a href="tel:+79968837063" aria-label="Позвонить +7 996 883-70-63"><svg viewBox="0 0 24 24"><path d="M6.7 2.8H4.4A1.9 1.9 0 0 0 2.5 5a18.7 18.7 0 0 0 16.4 16.5 1.9 1.9 0 0 0 2.2-1.9v-2.4a2 2 0 0 0-1.5-2l-3.1-.8a2 2 0 0 0-1.8.5l-1.4 1.4a15 15 0 0 1-5.7-5.7l1.5-1.4a2 2 0 0 0 .4-1.9l-.8-3a2 2 0 0 0-2-1.5Z"/></svg>+7 996 883-70-63</a>
+        <a href="mailto:kiroi-io1@yandex.com" aria-label="Почта kiroi-io1@yandex.com"><svg viewBox="0 0 24 24"><rect x="2.4" y="4.3" width="19.2" height="15.4" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>kiroi-io1@yandex.com</a>
+        <a href="https://vk.com/ignat_k" target="_blank" rel="noopener" aria-label="ВКонтакте ignat_k"><svg viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 5.5h3.8c.3 5.6 2.7 8.2 4.7 8.8V5.5h3.6v5c2-.2 4.1-2.7 4.8-5h3.6a10.6 10.6 0 0 1-4.4 6.3c2 .9 4.4 3.2 5.3 6.7h-3.9c-.8-2.2-2.6-4.3-5.4-4.6v4.6h-.6C5.4 18.5 1.4 14 1 5.5Z"/></svg>vk.com/ignat_k</a>
+      </address>
+    </div>
+  </header>
+  <main id="graph" aria-label="Граф опыта">
+    <div class="legend" aria-label="Обозначения">
+      <span class="project">Проекты</span><span class="skill">Навыки</span><span class="tool">Инструменты</span>
+    </div>
+    <div id="view" aria-label="Связи проектов, навыков и инструментов">
+      <div id="world"><svg id="edges" aria-hidden="true"></svg><div id="nodes"></div></div>
+    </div>
+    <div id="center">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.2 16.2 5.1 5.1"/></svg>
+        <input id="query" type="search" placeholder="Какой опыт вы ищете?" aria-label="Поиск по опыту" aria-controls="nodes" autocomplete="off" spellcheck="false" maxlength="100">
+        <kbd aria-hidden="true">/</kbd>
+        <button id="clear" aria-label="Очистить поиск" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </div>
+      <span role="status" id="status" class="sr"></span>
+      <div id="empty" hidden>Ничего не нашлось. Попробуйте «ИИ» или «гранты».</div>
+    </div>
+    <div class="controls">
+      <button id="plus" title="Приблизить" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+      <button id="minus" title="Отдалить" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+      <button id="fit" title="Вернуть исходный масштаб" aria-label="Вернуть исходный масштаб"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    </div>
+    <noscript>Для поиска по проектам включите JavaScript в браузере.</noscript>
+  </main>
+  <dialog aria-labelledby="name">
+    <button id="close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <div id="info"></div>
+  </dialog>
+</body>
+</html>
