@@ -78,8 +78,8 @@ dialog{margin:auto}
 #view.drag{cursor:grabbing}
 #world{transform-origin:50% 50%}
 #edges{overflow:visible;pointer-events:none}
-#edges path{stroke:#d3c7b5;stroke-width:1.3;transition:opacity .2s,stroke .2s}
-#edges .active{stroke:var(--red);stroke-width:1.85}
+#edges path{stroke:#c8b9a6;stroke-width:1.15;transition:opacity .18s,stroke .18s}
+#edges .active{stroke:var(--color,var(--red));stroke-width:1.85}
 #nodes{pointer-events:none}
 .node{position:absolute;display:grid;justify-items:center;align-content:start;width:max-content;transform:translate(-50%,-16px);pointer-events:auto;font-weight:500;line-height:1.2;font-size:clamp(12.5px,1vw,14px);letter-spacing:-.015em;transition:opacity .18s;max-width:146px;padding:0 4px 3px}
 .node.project{font-weight:605}
@@ -87,10 +87,14 @@ dialog{margin:auto}
 .node span{display:block;position:relative;min-width:40px;padding:0 3px;background:radial-gradient(ellipse,var(--paper) 42%,transparent 76%);text-shadow:0 0 4px var(--paper),0 0 4px var(--paper),0 0 4px var(--paper),0 0 6px var(--paper)}
 .node::before{content:"";display:block;width:var(--d);height:var(--d);background:var(--color);border-radius:50%;margin:calc(16px - var(--d)/2) 0 calc(var(--d)/2 + 5px);box-shadow:0 0 0 2px var(--paper);transition:transform .19s,box-shadow .19s}
 .node.project::before{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--red-wash)}
-.node.match::before,.node.hot::before{transform:scale(1.14);box-shadow:0 0 0 2px var(--paper),0 0 0 8px color-mix(in srgb,var(--color) 16%,transparent)}
-.node.hot,.node.match{color:color-mix(in srgb,var(--color) 70%,black)}
-.node.faded{opacity:.23}
-#edges path.faded{opacity:.23}
+.node.match::before,.node.hot::before{transform:scale(1.12);box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--color)}
+.node.match{color:color-mix(in srgb,var(--color) 70%,black)}
+.node.hot{z-index:2;--focus:var(--color)}
+.node.tool.hot{--focus:#81520b}
+.node.hot span{color:white;background:var(--focus);text-shadow:none;border-radius:3px;box-shadow:0 0 0 3px var(--focus),0 4px 10px #38201829}
+.node.moving{cursor:grabbing;z-index:3}
+.node.faded{opacity:.42}
+#edges path.faded{opacity:.16}
 #center{position:absolute;top:51%;left:50%;width:clamp(316px,28vw,406px);transform:translate(-50%,-50%);z-index:3}
 .search{display:flex;align-items:center;gap:13px;border:0;background:#fff;height:54px;border-radius:14px;color:var(--ink-2);padding:0 16px 0 20px;transition:border-color .15s,box-shadow .2s}
 .search>svg{width:23px;height:23px;color:var(--red);stroke-width:1.9}
@@ -137,6 +141,9 @@ dialog h2{font-size:31px;padding-right:24px}
 }
 @media(max-width:720px){
   #center{width:min(86%,390px)}
+  /* Пока палец двигает узел, оставляем подписи только у его связей. */
+  #view.pulling .node.faded{width:26px;height:32px;padding:0}
+  #view.pulling .node.faded span{position:absolute;opacity:0;pointer-events:none}
   .bar{padding:0 3%;height:50px;justify-content:center}
   .legend{width:min(100%,480px);justify-content:space-between;gap:0}
   .legend button{gap:4px;font-size:clamp(11.5px,3.2vw,14px);padding:12px 0}
@@ -285,9 +292,11 @@ input{caret-color:var(--red)}
 @supports not (grid-template-rows:subgrid){.job{display:flex;flex-direction:column;grid-row:auto}}
 .period{font:500 .76rem/1.45 var(--f-mono);color:var(--ink-2);display:flex;align-items:center;gap:10px}
 .period::before{content:'';width:8px;height:8px;flex:none;border-radius:50%;background:var(--ochre)}
-.job h3{margin-top:24px;font-size:clamp(1.34rem,1.8vw,1.58rem);line-height:1.14;text-wrap:pretty}
+.job h3{margin-top:17px;font-size:clamp(1.34rem,1.8vw,1.58rem);line-height:1.14;text-wrap:pretty}
 .job-role{color:var(--sea);font-size:.91rem;line-height:1.45;margin-top:8px;font-weight:500}
-.job-text{font-size:.95rem;line-height:1.55;margin:18px 0;color:var(--ink-2)}
+.job-text{font-size:.94rem;line-height:1.5;margin:18px 0 20px;color:var(--ink-2);text-wrap:pretty}
+.job-text p:first-child{color:var(--ink)}
+.job-text p+p{margin-top:12px}
 .related-project{display:block;margin-top:10px}
 .related-project a{color:var(--red);font-weight:500;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .job-link{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
@@ -307,8 +316,7 @@ input{caret-color:var(--red)}
   .career-controls button{width:42px;height:42px}
   #job-count{position:absolute;right:22px;top:39px;margin:0;font-size:.77rem}
   .job{padding:23px 21px 14px}
-  .job h3{margin-top:20px}
-  .job-text{margin-top:14px}
+  .job-text{margin:14px 0 16px}
   .job-link :is(button,a){min-height:44px}
 }
 @media(max-width:445px){

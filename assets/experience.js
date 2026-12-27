@@ -147,6 +147,7 @@ function highlight(item) {
     path.classList.toggle('active',on);
     path.classList.toggle('faded',!!item && !on);
   }
+  $('#edges').setAttribute('class',item?.kind || '');
 }
 function select(item) {
   if (item.kind==='project') return openProject(item);
@@ -161,9 +162,14 @@ for (const item of items) {
   b.append(el('span',item.name));
   if(item.kind==='project') b.setAttribute('aria-haspopup','dialog');
   else b.setAttribute('aria-label','Показать проекты по теме «'+item.name+'»');
-  b.addEventListener('click',()=>select(item));
-  b.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse' && !drag) highlight(item); });
-  b.addEventListener('pointerleave',()=>highlight(null));
+  b.addEventListener('click',e=>{
+    if(e.detail && ignoredClick===b){ignoredClick=null;return;}
+    select(item);
+  });
+  b.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='mouse' && !drag && !held && !releasedAt)highlight(item);
+  });
+  b.addEventListener('pointerleave',()=>{if(!held)highlight(null);});
   b.addEventListener('focus',()=>{if(b.matches(':focus-visible')) highlight(item);});
   b.addEventListener('blur',()=>highlight(null));
   buttons.set(item.id,b);
@@ -281,6 +287,7 @@ dialog.addEventListener('click',e=>{
 dialog.addEventListener('close',()=>highlight(null));
 
 let visible = items, matched = [], scale=1, dx=0, dy=0, drag;
+let rest=new Map(), lines=[], held=null, ignoredClick=null, releasedAt=null, movingFrame=0, rebound=null;
 function filter() {
   const text=normalize(query.value), words=tokens(text);
   $('#clear').hidden=!query.value;
@@ -349,12 +356,13 @@ document.addEventListener('keydown',e=>{
 
 // Стабильные позиции сохраняют расположение проектов после очистки поиска.
 function layout(){
+  resetMovement();
   const w=view.clientWidth,h=view.clientHeight,phone=w<=720;
   const center=$('#center').offsetTop;
   const positions=new Map();
   function place(item,x,y){
-    positions.set(item.id,{x,y});
-
+    const b=buttons.get(item.id);
+    positions.set(item.id,{x,y,rx:b.offsetWidth/2,ry:b.offsetHeight/2});
   }
   const compact=$('#graph').classList.contains('short');
   if(category!=='all'){
@@ -420,6 +428,8 @@ function layout(){
     for(const item of visible)place(item,w/2+(item.x-600)*width/1200,h/2+13+(item.y-280)*height/560);
   }
   separateLabels(positions,w,h);
+  rest=positions;
+  lines=[];
   for (const [id,point] of positions) {
     const b=buttons.get(id);
     b.style.left=point.x+'px';
@@ -444,31 +454,41 @@ function layout(){
     if(!a||!b||layer!==category||(shared&&category!=='project'&&!shared.some(id=>results.some(p=>p.id===id)))){path.setAttribute('display','none');continue;}
     path.removeAttribute('display');
     const bend=((from.charCodeAt(0)+to.charCodeAt(0))%2 ? 1 : -1)*(phone ? .098 : .035);
+    lines.push({from,to,path,bend});
+  }
+  drawLines(positions);
+}
+function drawLines(points){
+  for(const {path,from,to,bend} of lines){
+    const a=points.get(from),b=points.get(to);
     const mx=(a.x+b.x)/2+(b.y-a.y)*bend, my=(a.y+b.y)/2-(b.x-a.x)*bend;
     path.setAttribute('d','M'+a.x+' '+a.y+' Q'+mx+' '+my+' '+b.x+' '+b.y);
   }
 }
-// Подписи могут перенестись при смене шрифта, размера окна или фильтра.
-function separateLabels(points,w,h){
-  const area=view.getBoundingClientRect();
-  const fixed=['.bar','.controls','.search','#to-list'].map(selector=>{
+function obstacles(){
+  const area=world.getBoundingClientRect();
+  return ['.bar','.controls','.search','#to-list'].map(selector=>{
     const r=$(selector).getBoundingClientRect();
-    return {x:r.x-area.x+r.width/2,y:r.y-area.y+r.height/2,rx:r.width/2+6,ry:r.height/2+5,fixed:true};
+    return {x:(r.x-area.x+r.width/2)/scale,y:(r.y-area.y+r.height/2)/scale,rx:(r.width/2+6)/scale,ry:(r.height/2+5)/scale,fixed:true};
   });
-  const boxes=Array.from(points,([id,p])=>{
-    const b=buttons.get(id), half=b.offsetHeight/2;
-    return {p,x:p.x,y:p.y+half-16,rx:b.offsetWidth/2,ry:half};
-  });
+}
+// Подписи могут перенестись при смене шрифта, размера окна или фильтра.
+function separateLabels(points,w,h,fixed=obstacles()){
+  const pushing=fixed.some(b=>b.pin);
+  const boxes=Array.from(points.values(),p=>({p,x:p.x,y:p.y+p.ry-16,rx:p.rx,ry:p.ry}));
   const all=boxes.concat(fixed);
   for(let n=0;n<44;n++){
     let moved=false;
     boxes.forEach((a,i)=>{
       for(let j=i+1;j<all.length;j++){
         const b=all[j], dx=a.x-b.x,dy=a.y-b.y;
-        const xOverlap=a.rx+b.rx+(w>720?6:1)-Math.abs(dx);
-        const yOverlap=a.ry+b.ry+3-Math.abs(dy);
+        const xOverlap=a.rx+b.rx+(pushing?1:w>720?6:1)-Math.abs(dx);
+        const yOverlap=a.ry+b.ry+(pushing?1:3)-Math.abs(dy);
         if(xOverlap<=0||yOverlap<=0)continue;
-        const across=xOverlap<yOverlap && !b.fixed;
+        // Если подпись зажата у боковой границы, освобождаем место по вертикали.
+        const room=dx<0 ? a.x-a.rx-3 : w-a.x-a.rx-3;
+        const across=xOverlap<yOverlap && (!b.fixed||pushing||boxes.length===1)
+          && (!b.pin || room>=xOverlap+1);
         const k=across?'x':'y';
         const move=(Math.sign(across?dx:dy)||1)*((across?xOverlap:yOverlap)+.1);
         a[k]+=b.fixed?move:move/2;
@@ -482,7 +502,12 @@ function separateLabels(points,w,h){
     }
     if(!moved)break;
   }
-  // В плотных группах сдвигаем остаточные пересечения к ближайшему свободному краю.
+  // Полный поиск свободного места годится только для начальной раскладки.
+  // Во время перетаскивания он может переставить подпись на другой конец графа.
+  if(pushing){
+    for(const a of boxes){a.p.x=a.x;a.p.y=a.y-a.ry+16;}
+    return;
+  }
   const pad=w>720?5:1;
   for (const a of boxes){
     const others=all.filter(b=>a!==b);
@@ -507,6 +532,120 @@ function separateLabels(points,w,h){
   }
   for(const a of boxes){a.p.x=a.x;a.p.y=a.y-a.ry+16;}
 }
+
+// Двигаем только выбранный узел и его окружение. В покое кадры не запрашиваем.
+function showPositions(points){
+  for(const [id,p] of points){
+    const home=rest.get(id);
+    const shift=p.x===home.x&&p.y===home.y ? '' : (p.x-home.x)+'px '+(p.y-home.y)+'px';
+    const style=buttons.get(id).style;
+    if(shift||style.translate)style.translate=shift;
+  }
+  drawLines(points);
+}
+function pushApart(){
+  movingFrame=0;
+  const {id,x,y,w,h,fixed}=held, start=rest.get(id);
+  const pin={...start,x,y};
+  // Поле поиска, панель управления и границы графа остаются свободными.
+  separateLabels(new Map([[id,pin]]),w,h,fixed);
+  const points=new Map(), radius=w<=720?138:230;
+  const power=Math.min(1,Math.hypot(pin.x-start.x,pin.y-start.y)/55);
+  for(const [key,p] of rest){
+    if(key===id)continue;
+    const prev=held.points?.get(key)||p;
+    const vx=prev.x-pin.x,vy=prev.y-pin.y,d=Math.hypot(vx,vy)||1;
+    const push=power*radius*.45*Math.max(0,1-d/radius)**2;
+    const pullX=p.x+push*vx/d-prev.x,pullY=p.y+push*vy/d-prev.y;
+    const step=Math.min(1,8/(Math.hypot(pullX,pullY)||1));
+    const compact=w<=720 && buttons.get(key).classList.contains('faded');
+    points.set(key,{rx:compact?13:p.rx,ry:compact?16:p.ry,x:prev.x+pullX*step,y:prev.y+pullY*step});
+  }
+  separateLabels(points,w,h,[...fixed,{...pin,y:pin.y+pin.ry-16,fixed:true,pin:true}]);
+  points.set(id,pin);
+  held.points=points;
+  showPositions(points);
+}
+function resetMovement(){
+  view.classList.remove('pulling');
+  cancelAnimationFrame(movingFrame);
+  movingFrame=0;
+  if(held){
+    const {button,pointerId,active}=held;
+    held=null;
+    if(active)ignoredClick=button;
+    if(button.hasPointerCapture(pointerId))button.releasePointerCapture(pointerId);
+    button.classList.remove('moving');
+    highlight(null);
+  }
+  if(rebound)rebound.cancel();
+  rebound=null;
+  for(const button of buttons.values())button.style.removeProperty('translate');
+  drawLines(rest);
+}
+function finishMove(e){
+  if(!held || held.pointerId!==e.pointerId)return;
+  const {button,active,points}=held;
+  held=null;
+  if(!active)return;
+  ignoredClick=button;
+  if(e.pointerType==='mouse')releasedAt={x:e.clientX,y:e.clientY};
+  cancelAnimationFrame(movingFrame);
+  movingFrame=0;
+  button.classList.remove('moving');
+  view.classList.remove('pulling');
+  highlight(null);
+  if(!points || motion.matches || e.type!=='pointerup'){showPositions(rest);return;}
+  // Единая временная шкала для подписей, точек и обоих концов каждой линии.
+  rebound=world.animate([],{duration:250,easing:'cubic-bezier(0.23,1,0.32,1)',fill:'both'});
+  const frame=new Map();
+  function settle(){
+    const t=rebound.effect.getComputedTiming().progress;
+    if(t>=1 || motion.matches){resetMovement();return;}
+    for(const [id,p] of points){
+      const end=rest.get(id);
+      frame.set(id,{x:p.x+(end.x-p.x)*t,y:p.y+(end.y-p.y)*t});
+    }
+    showPositions(frame);
+    movingFrame=requestAnimationFrame(settle);
+  }
+  movingFrame=requestAnimationFrame(settle);
+}
+view.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary || e.button!==0)return;
+  const button=e.target.closest('.node');
+  if(rebound)resetMovement();
+  ignoredClick=null;
+  releasedAt=null;
+  if(!button)return;
+  const id=button.id.slice(5);
+  held={id,button,pointerId:e.pointerId,x0:e.clientX,y0:e.clientY,
+    w:view.clientWidth,h:view.clientHeight,fixed:obstacles(),active:false};
+  button.setPointerCapture(e.pointerId);
+});
+view.addEventListener('pointermove',e=>{
+  if(releasedAt && e.pointerType==='mouse' && Math.hypot(e.clientX-releasedAt.x,e.clientY-releasedAt.y)>2){
+    releasedAt=null;
+    const button=e.target.closest('.node');
+    if(button)highlight(byId.get(button.id.slice(5)));
+  }
+  if(!held || held.pointerId!==e.pointerId)return;
+  const vx=e.clientX-held.x0,vy=e.clientY-held.y0;
+  if(!held.active){
+    if(Math.hypot(vx,vy)<(e.pointerType==='touch'?9:5))return;
+    held.active=true;
+    held.button.classList.add('moving');
+    view.classList.add('pulling');
+    highlight(byId.get(held.id));
+  }
+  const start=rest.get(held.id);
+  held.x=start.x+vx/scale;
+  held.y=start.y+vy/scale;
+  if(!movingFrame)movingFrame=requestAnimationFrame(pushApart);
+});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(name,finishMove);
+window.addEventListener('blur',()=>{if(held||rebound)resetMovement();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && held)resetMovement();});
 function transform(){
   dx=clamp(dx,-view.clientWidth*scale*.42,view.clientWidth*scale*.42);
   dy=clamp(dy,-view.clientHeight*scale*.42,view.clientHeight*scale*.42);
@@ -516,7 +655,7 @@ function transform(){
   view.classList.toggle('zoom',scale>1);
 }
 function fit(){scale=1;dx=0;dy=0;transform();}
-function zoom(by){scale=clamp(scale+by,.85,2.2);transform();}
+function zoom(by){if(held||rebound)resetMovement();scale=clamp(scale+by,.85,2.2);transform();}
 $('#plus').onclick=()=>zoom(.2);
 $('#minus').onclick=()=>zoom(-.2);
 $('#fit').onclick=fit;
