@@ -1,4 +1,49 @@
 'use strict';
+(() => {
+// Проекты и их связи хранятся в карточках раздела #projects.
+const topics = [
+  ["bpmn","BPMN","tool",194,12,"бпмн схемы процессов диаграммы моделирование"],
+  ["data","DataLens","tool",33,155,"данные дашборды отчётность bi аналитика"],
+  ["crm","amoCRM","tool",1087,210,"амо срм амосрм crm amo crm"],
+  ["tg","Telegram","tool",834,38,"телеграм телеграмм боты бот чат"],
+  ["mail","Почта","tool",1178,92,"aruba email письма электронная почта"],
+  ["tilda","Tilda","tool",9,555,"тильда сайты сайт"],
+  ["maps","Карты","tool",217,345,"карта маршрут маршруты картография"],
+  ["sbis","СБИС","tool",932,239,"счета оплаты saby сбис"],
+  ["tenders","Тендеры","skill",35,38,"закупки закупкам менеджер по закупкам лоты коммерческие предложения"],
+  ["analysis","Бизнес-анализ","skill",335,64,"аналитик аналитика системный аналитик бизнес аналитик требования процессы процессов процессами"],
+  ["ai","ИИ","skill",501,178,"ai искусственный интеллект нейросети llm языковые модели"],
+  ["auto","Автоматизация","skill",762,143,"автоматизировать процессы интеграции процессов рабочую среду"],
+  ["assist","Работа с руководителями","skill",1149,386,"ассистент бизнес ассистент технический ассистент помощник руководителя"],
+  ["grant","Гранты","skill",881,403,"нко грантрайтер грантовые заявки финансирование смета бюджет"],
+  ["manage","Управление проектами","skill",522,456,"менеджер проектов проектный менеджер координация команды"],
+  ["research","Исследования","skill",175,194,"архивы краеведение исследование спроса источники"],
+  ["web","Разработка сайтов","skill",95,469,"сайты веб сайт вайбкодинг"],
+  ["tour","Туризм","skill",430,557,"экскурсии путешествия туристический маршрут"],
+  ["meet","Совещания","skill",664,24,"встречи поручения протоколы задач"],
+  ["analyst","Бизнес-аналитик","function",330,179,"анализ требований системный аналитик"],
+  ["pm","Менеджер проектов","function",551,371,"руководитель проектов координация"],
+  ["product","Менеджер продукта","function",381,11,"продакт product"],
+  ["automation","Специалист по автоматизации","function",950,3,"интеграции автоматизация процессов"],
+  ["helper","Ассистент","function",1175,493,"бизнес ассистент технический ассистент личный помощник"],
+  ["author","Грантрайтер","function",805,464,"заявки грантрайтинг"],
+  ["dev","Разработчик","function",331,540,"разработка прототипов сайтов"],
+  ["ops","Операционный менеджер","function",66,434,"операционная работа"],
+  ["researcher","Исследователь","function",54,202,"аналитик исследователь"]
+].map(([id,name,kind,x,y,terms])=>({id,name,kind,x,y,terms}));
+const projects = [...document.querySelectorAll('#cases .case')].map(card=>{
+  const [lead, result] = card.querySelectorAll('details p');
+  const {x,y,related,terms,cat}=card.dataset;
+  return {
+    id:card.id.slice(5),name:card.querySelector('h3').textContent,kind:'project',
+    role:card.querySelector('.case-role').textContent,
+    summary:card.querySelector('.brief').textContent,
+    lead:lead.textContent,result:result.textContent,terms,
+    x:Number(x),y:Number(y),related:related.split(' '),categories:cat.split(' '),
+    links:[...card.querySelectorAll('.links a')].map(a=>[a.textContent,a.href]),card
+  };
+});
+
 const $ = selector => document.querySelector(selector);
 const roles = ['Бизнес-аналитик','Системный аналитик','Технический ассистент','Грантрайтер','Менеджер по закупкам'];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -88,7 +133,7 @@ function highlight(item) {
 }
 function select(item) {
   if (item.kind==='project') return openProject(item);
-  category='all';
+  category='all';direction='all';
   query.value = item.name;
   filter();
   bringGraphIntoView();
@@ -109,7 +154,17 @@ for (const item of items) {
 }
 let category='all',expanded=false,results=[];
 const filters=[...document.querySelectorAll('[data-filter]')];
-const list=$('#experience-list');
+let direction='all';
+const chips=[...document.querySelectorAll('.chip')];
+for (const chip of chips) {
+  chip.addEventListener('click',()=>{
+    direction=chip.dataset.f;
+    expanded=false;
+    category='all';
+    query.value='';
+    filter();
+  });
+}
 function icon(d) {
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox','0 0 24 24');
@@ -151,43 +206,40 @@ function openProject(p){
 }
 function bringGraphIntoView(){
   const place=$('#graph').getBoundingClientRect();
-  if(place.top < -12 || place.bottom>innerHeight+30){
+  if(place.top < 60 || place.bottom>innerHeight+30){
     $('#graph').scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
   }
 }
 function drawList(){
   const searching=!!normalize(query.value);
-  const hits=workList.filter(p=>results.includes(p));
-  list.replaceChildren();
+  const hits=results.filter(p=>direction==='all'||p.categories.includes(direction));
+  for (const chip of chips) chip.setAttribute('aria-pressed',String(!searching && direction===chip.dataset.f));
   $('#selection').hidden=!searching;
-  $('#selection span').textContent='«'+query.value.trim()+'» · '+(hits.length?'Найдено: '+hits.length:'Нет совпадений');
-  const showAll=expanded||searching||category==='project';
-  for(const p of showAll?hits:hits.slice(0,3)){
-    const row=el('details','');
-    row.id='work-'+p.id;
-    const summary=el('summary',''), name=el('span','');
-    name.append(el('strong',p.name),el('small',p.period));
-    summary.append(name,el('span',p.summary,'summary'),el('span','','icon'));
-    const body=el('div','','description');
-    row.append(summary,body);
-    row.addEventListener('toggle',()=>{if(row.open&&!body.childElementCount)showContent(body,p);});
-    list.append(row);
+  const n=hits.length;
+  const unit=n===1?'проект':(n>1 && n<5)?'проекта':'проектов';
+  $('#selection span').textContent='«'+query.value.trim()+'» · '+(n?n+' '+unit:'Нет совпадений');
+  const showAll=expanded||searching||category==='project'||direction!=='all';
+  const display=showAll?hits:hits.slice(0,4);
+  for (const p of projects) {
+    p.card.hidden=!display.includes(p);
+    if(p.card.hidden) p.card.querySelector('details').open=false;
   }
   const more=$('#more');
-  more.hidden=searching||category==='project'||hits.length<=3;
+  more.hidden=searching||category==='project'||direction!=='all'||hits.length<=4;
   more.setAttribute('aria-expanded',String(showAll));
-  more.textContent=expanded?'Свернуть список':'Показать ещё '+(hits.length-3)+' проектов';
+  more.textContent=expanded?'Свернуть список':'Все проекты ('+hits.length+')';
   more.append(icon('m5 9 7 7 7-7'));
 }
 $('#more').onclick=()=>{
   expanded=!expanded;
   drawList();
-  if(expanded) list.children[3]?.querySelector('summary')?.focus({preventScroll:true});
-  else $('#experience').scrollIntoView({block:'start'});
+  if(expanded) results[4]?.card.querySelector('summary')?.focus({preventScroll:true});
+  else $('#projects').scrollIntoView({block:'start'});
 };
 $('#reset').onclick=()=>{clearSearch();bringGraphIntoView();};
 for(const button of filters){
   button.onclick=()=>{
+    direction='all';
     category=button.dataset.filter;
     query.value='';
     expanded=false;
@@ -224,8 +276,10 @@ function filter() {
     results=hits.filter(p=>visible.some(t=>p.related.includes(t.id)));
   }
   for(const btn of filters)btn.setAttribute('aria-pressed',String(btn.dataset.filter===category));
-  $('#graph').classList.toggle('short',visible.length<=17);
+  const count=visible.filter(i=>i.kind==='project').length;
+  $('#graph').classList.toggle('short',category!=='all'||(visible.length<=17&&count<=9&&visible.length-count<=9));
   $('#graph').classList.toggle('layer',category!=='all');
+  $('#graph').classList.toggle('many-projects',category==='project'&&visible.length>15);
   drawList();
   for(const item of items){
     const b=buttons.get(item.id);
@@ -241,14 +295,15 @@ function filter() {
   }
   $('#empty').hidden=visible.length!==0;
   $('#empty').textContent=hits.length&&!visible.length?'В этом разделе совпадений нет. Выберите «Все».':'Ничего не нашлось. Попробуйте «ИИ» или «гранты».';
+  $('#to-list').firstChild.textContent=text&&results.length?'К проектам ('+results.length+')':'К проектам';
   $('#status').textContent=results.length?'Найдено проектов: '+results.length:'Совпадений нет';
   highlight(null);
   fit();
   layout();
 }
-query.addEventListener('input',()=>{category='all';expanded=false;filter();});
+query.addEventListener('input',()=>{category='all';direction='all';expanded=false;filter();});
 function clearSearch() {
-  category='all';expanded=false;
+  category='all';direction='all';expanded=false;
   query.value='';
   filter();
   query.focus({preventScroll:true});
@@ -259,6 +314,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/' && document.activeElement!==query){e.preventDefault();query.focus();query.select();}
   if(e.key==='Escape' && (query.value||category!=='all')){e.preventDefault();clearSearch();}
   if(e.key==='Enter' && document.activeElement===query){
+    e.preventDefault();
     const hits=visible.filter(n=>n.kind==='project');
     if(hits.length===1)openProject(hits[0]);
     else if(hits.length)buttons.get(hits[0].id).focus();
@@ -274,11 +330,11 @@ function layout(){
     positions.set(item.id,{x,y});
 
   }
-  const compact=visible!==items && visible.length<=17 && visible.filter(i=>i.kind==='project').length<=9 && visible.filter(i=>i.kind!=='project').length<=9;
+  const compact=$('#graph').classList.contains('short');
   if(category!=='all'){
     // У одного типа все связи строятся по общим записям.
     const n=visible.length;
-    const count=Math.ceil(n/2);
+    const count=phone&&n>18?9:Math.ceil(n/2);
     function spread(group,side){
       const maxCols=phone?3:Math.min(6,Math.floor(w/162));
       const rows=Math.ceil(group.length/maxCols);
@@ -289,6 +345,12 @@ function layout(){
         const step=Math.min((w-10)/size,270);
         const x=w/2+step*(col-(size-1)/2)+Math.sin(i*2.7)*step*(phone ? .04 :.15);
         const level=rows===1 ? .56 : (row+.5)/rows;
+        if(phone && rows>1){
+          const yMin=side<0?81:center+69;
+          const yMax=side<0?center-85:h-95;
+          place(item,x,yMin+row*(yMax-yMin)/(rows-1)+Math.cos(i*2.7)*5);
+          return;
+        }
         const span=side<0?center-142:h-center-132;
         const y=center+side*((side<0?86:62)+level*span+(Math.cos(i*2.7)*(phone?5:rows===1?40:23)));
         place(item,x,y);
@@ -319,17 +381,17 @@ function layout(){
       'product','auto','automation','mail','bpd','tg','sbis','my','crm',
       'bel','fpgi','buddy','researcher','pm','assist','research','manage','helper',
       'walk','triumph','clean','maps','grant','it','tour','author','vector',
-      'portal','web','green','dev','alta','ops','tilda'];
+      'portal','web','green','dev','alta','ops','tilda','org','market','cv','study','cup'];
     for(const item of visible){
-      const i=slots.indexOf(item.id);
+      const i=visible===items?slots.indexOf(item.id):Math.floor(visible.indexOf(item)*48/visible.length);
       const row=Math.floor(i/3),col=i%3;
       const x=w*(xs[col]+Math.sin((i+1)*1.75)*.048);
-      const y=row<6?72+row*(center-143)/5:center+64+(row-6)*(h-center-146)/8;
+      const y=row<4?74+row*(center-150)/3:center+63+(row-4)*(h-center-146)/11;
       place(item,x,y+[0,-7,4][(i+row)%3]);
     }
   }else{
-    const width=Math.min(w*.85,1360),height=Math.min(h-120,700);
-    for(const item of visible)place(item,w/2+(item.x-600)*width/1200,h/2+6+(item.y-280)*height/560);
+    const width=Math.min(w*.84,1300),height=Math.min(h-141,700);
+    for(const item of visible)place(item,w/2+(item.x-600)*width/1200,h/2+13+(item.y-280)*height/560);
   }
   separateLabels(positions,w,h);
   for (const [id,point] of positions) {
@@ -363,7 +425,7 @@ function layout(){
 // Подписи могут перенестись при смене шрифта, размера окна или фильтра.
 function separateLabels(points,w,h){
   const area=view.getBoundingClientRect();
-  const fixed=['.bar','.controls','.search'].map(selector=>{
+  const fixed=['.bar','.controls','.search','#to-list'].map(selector=>{
     const r=$(selector).getBoundingClientRect();
     return {x:r.x-area.x+r.width/2,y:r.y-area.y+r.height/2,rx:r.width/2+6,ry:r.height/2+5,fixed:true};
   });
@@ -393,6 +455,29 @@ function separateLabels(points,w,h){
       a.y=clamp(a.y,a.ry+4,h-a.ry-4);
     }
     if(!moved)break;
+  }
+  // В плотных группах сдвигаем остаточные пересечения к ближайшему свободному краю.
+  const pad=w>720?5:1;
+  for (const a of boxes){
+    const others=all.filter(b=>a!==b);
+    const free=(x,y)=>others.every(b=>Math.abs(x-b.x)>=a.rx+b.rx+pad || Math.abs(y-b.y)>=a.ry+b.ry+2);
+    if(free(a.x,a.y)) continue;
+    const xs=[a.x],ys=[a.y];
+    for(const b of others){
+      const offsetX=b.rx+a.rx+pad+1,offsetY=b.ry+a.ry+3;
+      xs.push(b.x-offsetX,b.x+offsetX);
+      ys.push(b.y-offsetY,b.y+offsetY);
+    }
+    let distance=Infinity, nx=a.x, ny=a.y;
+    for(const x of xs){
+      if(x<a.rx+2 || x>w-a.rx-2)continue;
+      for(const y of ys){
+        if(y<a.ry+2 || y>h-a.ry-2)continue;
+        const d=(a.x-x)**2+(a.y-y)**2;
+        if(d<distance && free(x,y)){distance=d;nx=x;ny=y;}
+      }
+    }
+    a.x=nx;a.y=ny;
   }
   for(const a of boxes){a.p.x=a.x;a.p.y=a.y-a.ry+16;}
 }
@@ -424,3 +509,4 @@ view.addEventListener('lostpointercapture',()=>{drag=null;view.classList.remove(
 document.fonts.ready.then(layout);
 new ResizeObserver(()=>{fit();layout();}).observe(view);
 filter();
+})();
