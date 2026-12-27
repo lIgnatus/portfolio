@@ -11,7 +11,7 @@
   <script defer src="data.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body>
+<body id="top">
   <header>
     <div class="profile">
       <div class="portrait"><img src="kirill.png" alt="Кирилл Игнатьев" width="1254" height="1254" fetchpriority="high"></div>
@@ -29,8 +29,15 @@
     </div>
   </header>
   <main id="graph" aria-label="Граф опыта">
-    <div class="legend" aria-label="Обозначения">
-      <span class="project">Проекты</span><span class="skill">Навыки</span><span class="tool">Инструменты</span>
+    <div class="bar">
+      <div class="legend" role="group" aria-label="Что показать на графе">
+        <button data-filter="all" aria-pressed="true">Все</button>
+        <button data-filter="project" class="project" aria-pressed="false">Проекты</button>
+        <button data-filter="skill" class="skill" aria-pressed="false">Навыки</button>
+        <button data-filter="tool" class="tool" aria-pressed="false">Инструменты</button>
+        <button data-filter="function" class="function" aria-pressed="false">Роли</button>
+      </div>
+      <a href="#experience" id="to-list">К списку<svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </div>
     <div id="view" aria-label="Связи проектов, навыков и инструментов">
       <div id="world"><svg id="edges" aria-hidden="true"></svg><div id="nodes"></div></div>
@@ -52,6 +59,29 @@
     </div>
     <noscript>Для поиска по проектам включите JavaScript в браузере.</noscript>
   </main>
+  <section id="experience" class="lower" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">Опыт и проекты</h2>
+      <a href="#graph" id="back">К графу<svg viewBox="0 0 24 24"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a>
+    </div>
+    <div id="selection" hidden><span></span><button id="reset">Сбросить поиск</button></div>
+    <div id="experience-list"></div>
+    <button id="more" aria-expanded="false" aria-controls="experience-list"></button>
+  </section>
+  <section class="lower education" aria-labelledby="study-title">
+    <h2 id="study-title">Образование</h2>
+    <dl>
+      <div><dt>БГАУ</dt><dd>Государственное и муниципальное управление, профессиональная переподготовка</dd></div>
+      <div><dt>УКПЭД</dt><dd>Коммерция по отраслям</dd></div>
+      <div><dt>Мастерская управления «Сенеж»</dt><dd>Форум «Территория смыслов»</dd></div>
+    </dl>
+  </section>
+  <footer class="lower">
+    <a class="up" href="#top">Кирилл Игнатьев<svg viewBox="0 0 24 24"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a>
+    <a href="https://t.me/Ignat_ki" target="_blank" rel="noopener">Telegram</a>
+    <a href="mailto:kiroi-io1@yandex.com">kiroi-io1@yandex.com</a>
+    <a href="tel:+79968837063">+7 996 883-70-63</a>
+  </footer>
   <dialog aria-labelledby="name">
     <button id="close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     <div id="info"></div>
