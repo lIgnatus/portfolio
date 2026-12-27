@@ -310,6 +310,8 @@ input{caret-color:var(--red)}
 .job h3{margin-top:24px;font-size:clamp(1.34rem,1.8vw,1.58rem);line-height:1.14;text-wrap:pretty}
 .job-role{color:var(--sea);font-size:.91rem;line-height:1.45;margin-top:8px;font-weight:500}
 .job-text{font-size:.95rem;line-height:1.55;margin:18px 0;color:var(--ink-2)}
+.related-project{display:block;margin-top:10px}
+.related-project a{color:var(--red);font-weight:500;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .job-link{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
 .job-link :is(a,button){min-height:37px;display:inline-flex;align-items:center;gap:7px;color:var(--red);font-size:.89rem;font-weight:500}
 .job-link :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
