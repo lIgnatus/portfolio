@@ -166,36 +166,6 @@
   .hero-lead+.hero-lead{margin-top:13px;}
   .hero-lead b{color:var(--ink);font-weight:600;}
 
-  .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
-  .btn{
-    font-family:var(--f-mono);font-size:.84rem;
-    padding:14px 25px;border-radius:var(--r-s);
-    display:inline-flex;align-items:center;gap:9px;
-    border:1.5px solid transparent;transition:background .2s ease,color .2s ease,border-color .2s ease;
-  }
-  .btn-fill{background:var(--red);border-color:var(--red);color:#fff;}
-  .btn-fill:hover{background:var(--red-2);border-color:var(--red-2);}
-  .btn-line{border-color:var(--line-2);color:var(--ink);}
-  .btn-line:hover{border-color:var(--ink);background:var(--white);}
-
-  /* ---------- what i can do ---------- */
-  .dirs{display:grid;grid-template-columns:1fr;gap:18px;}
-  @media(min-width:760px){.dirs{grid-template-columns:repeat(3,1fr);}}
-  .dir{
-    background:var(--white);border:1.5px solid var(--line);
-    border-radius:var(--r-l);padding:30px 28px 32px;
-    display:flex;flex-direction:column;
-    transition:border-color .25s ease,transform .25s ease;
-  }
-  .dir:hover{border-color:var(--line-2);transform:translateY(-3px);}
-  .dir-arc{width:52px;height:26px;margin-bottom:20px;}
-  .dir-arc path{fill:none;stroke-width:3;stroke-linecap:round;}
-  .dir h3{font-size:1.2rem;margin-bottom:11px;}
-  .dir p{color:var(--ink-2);font-size:.95rem;line-height:1.6;}
-  .dir ul{margin-top:16px;display:flex;flex-direction:column;gap:7px;}
-  .dir li{font-size:.89rem;color:var(--ink-2);padding-left:17px;position:relative;line-height:1.5;}
-  .dir li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--ochre);}
-
   /* ---------- filters + cases ---------- */
   .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:32px;}
   .chip{
@@ -237,18 +207,7 @@
   .fact span{font-size:.77rem;color:var(--ink-3);}
   .cases-note{margin-top:22px;font-size:.85rem;color:var(--ink-3);max-width:660px;line-height:1.55;}
 
-  /* ---------- skills ---------- */
-  .skgrid{display:grid;grid-template-columns:1fr;gap:36px;}
-  @media(min-width:860px){.skgrid{grid-template-columns:1.15fr .85fr;gap:64px;}}
   .sk-h{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px;}
-  .cloud{display:flex;flex-wrap:wrap;gap:9px;}
-  .pill{
-    font-size:.92rem;padding:10px 17px;border-radius:100px;
-    border:1.5px solid var(--line-2);color:var(--ink-2);background:var(--white);
-    transition:border-color .2s ease,color .2s ease,background .2s ease;
-  }
-  .pill:hover{border-color:var(--red);color:var(--red);background:var(--red-wash);}
-  .pill.mono{font-family:var(--f-mono);font-size:.81rem;}
 
   /* ---------- awards / education ---------- */
   .two{display:grid;grid-template-columns:1fr;gap:52px;}
@@ -294,9 +253,10 @@
   .up{font-family:var(--f-mono);font-size:.81rem;color:var(--ink-2);}
   .up:hover{color:var(--red);}
 </style>
-<link rel="stylesheet" href="assets/experience.css" />
-<script src="assets/experience.js" defer></script>
-<noscript><style>.reveal{opacity:1;transform:none}#graph,.filters,#more,#back,.menu a[href="#graph"]{display:none}</style></noscript>
+<link rel="stylesheet" href="assets/experience.css?v=career1" />
+<script src="assets/experience.js?v=career1" defer></script>
+<script src="assets/career.js?v=career1" defer></script>
+<noscript><style>.reveal{opacity:1;transform:none}#graph,.filters,#more,#back,.career-controls,.open-work,.menu a[href="#graph"]{display:none}</style></noscript>
 </head>
 <body>
 <a href="#main" class="skip">Перейти к содержанию</a>
@@ -310,10 +270,9 @@
     <nav class="menu" id="menu">
       <a href="#graph">Граф опыта</a>
       <a href="#projects">Проекты</a>
-      <a href="#can">Что умею</a>
-      <a href="#skills">Навыки</a>
-      <a href="#awards">Награды</a>
-      <a href="#contact" class="write">Написать</a>
+      <a href="#career">Карьерный лист</a>
+      <a href="#awards">Награды и образование</a>
+      <a href="#contact" class="write">Контакты</a>
     </nav>
     <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
       <svg id="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -348,10 +307,6 @@
         <span class="status"><i aria-hidden="true"></i>Уфа или удалённо · Полная занятость</span>
         <h1>Привет, я Кирилл<em><span id="typed" aria-hidden="true">Бизнес-аналитик</span><span class="sr" id="professions"></span></em></h1>
         <p class="hero-lead">Открыт к предложениям, где нужно автоматизировать процессы, настраивать рабочую среду и приручать ИИ.</p>
-        <div class="acts">
-          <a href="https://t.me/Ignat_ki" class="btn btn-fill" target="_blank" rel="noopener">Написать в Telegram</a>
-          <a href="tel:+79968837063" class="btn btn-line">+7 996 883-70-63</a>
-        </div>
       </div>
     </div>
   </section>
@@ -407,49 +362,16 @@
       </div>
       <div id="selection" hidden><span></span><button id="reset">Сбросить поиск</button></div>
       <div class="cases" id="cases">
-        <article class="case" id="work-sat" data-cat="ba ai" data-x="186" data-y="112" data-related="analysis bpmn data tenders ai manage analyst pm" data-terms="сатэк сатек завод производство 1с диалектика лоты технические требования коммерческие предложения дашборд bpmn интервью сроки">
+        <article class="case" id="work-fpgi" data-node="ФПГИ Южного Урала" data-cat="ba ai grants" data-x="688" data-y="375" data-related="ai analysis grant manage analyst pm" data-terms="фонд южного урала сатэк отчёт проверка документов пилот нко">
           <div class="case-l">
-            <span class="case-kind">Бизнес-анализ · Закупки</span>
-            <h3>НПП «САТЭК»</h3>
-            <span class="case-role">Менеджер проектов · 2024–2026</span>
+            <span class="case-kind">ФПГИ Южного Урала · НПП «САТЭК»</span>
+            <h3>Проверка грантовых отчётов</h3>
+            <span class="case-role">Совместный пилот · 2026</span>
           </div>
           <div class="case-r">
-            <p class="brief">Собирал требования для программы, которая строит схемы процессов по интервью.</p>
+            <p class="brief">Помог собрать прототип, который связывает каждый платёж с договором, счётом и актом. Куратор видит, каких документов не хватает.</p>
             <details>
-              <summary>Подробнее<span class="sr"> о проекте «НПП «САТЭК»»</span></summary>
-              <p>Я расспрашивал сотрудников о том, как они работают, и согласовывал требования с заказчиком. Наша команда сделала программу, которая находит в расшифровке интервью участников процесса и их действия, затем строит схему в BPMN.</p>
-              <p>На одном проекте анализ стал занимать 20 человеко-часов вместо 50. Для завода мы также разработали систему разбора тендеров и оценки трудоёмкости по CAD-моделям. Для управленческих отчётов в DataLens объединили данные о выручке, задачах и загрузке команды.</p>
-              <div class="facts"><div class="fact"><b>50 → 20 ч</b><span>на анализ процессов</span></div></div>
-            </details>
-            <div class="links"><a href="https://dialektika.tech/#cases" target="_blank" rel="noopener noreferrer">Пример проекта для завода<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-          </div>
-        </article>
-        <article class="case" id="work-bpd" data-cat="ai" data-x="1012" data-y="45" data-related="mail tg auto ai automation" data-terms="доставка логистика бпд тарифы фотографии поддержка pdf">
-          <div class="case-l">
-            <span class="case-kind">Автоматизация поддержки</span>
-            <h3>BPD Express Italia</h3>
-            <span class="case-role">Автоматизация поддержки · 2026</span>
-          </div>
-          <div class="case-r">
-            <p class="brief">Настроил бота, который собирает данные о посылке и готовит ответ клиенту.</p>
-            <details>
-              <summary>Подробнее<span class="sr"> о проекте «BPD Express Italia»</span></summary>
-              <p>Клиент мог указать адрес в письме, а размеры посылки прислать позже на фотографии. Я связал почту службы доставки с Telegram и настроил бота, который собирает данные из переписки и вложений.</p>
-              <p>Бот подсказывает, что уточнить, и готовит ответ на языке клиента. Менеджер проверяет текст и подтверждает отправку.</p>
-            </details>
-            <div class="links"><a href="https://bpd-express.it/#hero-calculator" target="_blank" rel="noopener noreferrer">Калькулятор компании<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-          </div>
-        </article>
-        <article class="case" id="work-fpgi" data-cat="ba ai grants" data-x="688" data-y="375" data-related="ai analysis grant manage analyst pm" data-terms="фонд южного урала сатэк отчёт проверка документов пилот нко">
-          <div class="case-l">
-            <span class="case-kind">ИИ · Гранты</span>
-            <h3>ФПГИ Южного Урала</h3>
-            <span class="case-role">Пилот с НПП «САТЭК» · 2026</span>
-          </div>
-          <div class="case-r">
-            <p class="brief">Вместе с НПП «САТЭК» подготовил прототип для проверки грантовых отчётов.</p>
-            <details>
-              <summary>Подробнее<span class="sr"> о проекте «ФПГИ Южного Урала»</span></summary>
+              <summary>Подробнее<span class="sr">. Проверка грантовых отчётов</span></summary>
               <p>К одному отчёту о гранте могут приложить до 500 файлов. Я организовал встречи разработчиков с Фондом поддержки гражданских инициатив Южного Урала и выяснил, как кураторы проверяют документы.</p>
               <p>Описал, как связать платёж с договором, счётом и актом. Вместе с командой мы подготовили прототип. Решение о приёмке отчёта остаётся за куратором.</p>
               <div class="facts"><div class="fact"><b>До 500 файлов</b><span>в одном отчёте</span></div></div>
@@ -457,162 +379,163 @@
             <div class="links"><a href="https://lignatus.github.io/proverka-24-5-000110/" target="_blank" rel="noopener noreferrer">Открыть прототип<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/lIgnatus/proverka-24-5-000110" target="_blank" rel="noopener noreferrer">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-my" data-cat="ai" data-x="932" data-y="138" data-related="auto tg crm sbis automation" data-terms="продажи оплата подписки 10x интеграция банк argus seo аргус">
+        <article class="case" id="work-portal" data-node="Турпортал Альшея" data-cat="web" data-x="273" data-y="475" data-related="web tour maps codex" data-terms="путешествия альшеевский район альшей турпортал">
           <div class="case-l">
-            <span class="case-kind">Автоматизация продаж</span>
-            <h3>My10xSales</h3>
-            <span class="case-role">Счета и продления подписок · 2026</span>
+            <span class="case-kind">АНО РСЗИ Триумф</span>
+            <h3>Планировщик поездки по Альшеевскому району</h3>
+            <span class="case-role">Разработка планировщика</span>
           </div>
           <div class="case-r">
-            <p class="brief">Настроил выставление счетов в amoCRM и напоминания о продлении подписок.</p>
+            <p class="brief">Собрал прототип, который предлагает маршрут с учётом точки старта, выбранных мест и числа дней в поездке.</p>
             <details>
-              <summary>Подробнее<span class="sr"> о проекте «My10xSales»</span></summary>
-              <p>Я настроил выставление счетов из amoCRM и напоминания в Telegram. Менеджер указывает подписку и связывает её с чатом покупателя. Бот напоминает клиенту, когда нужно продлить подписку.</p>
-              <p>Сверку счетов с банковской выпиской я проверял на тестовых данных. В этой же команде участвовал в работе над Argus SEO.</p>
+              <summary>Подробнее<span class="sr">. Планировщик поездки по Альшеевскому району</span></summary>
+              <p>Продумал структуру сайта и собрал прототип планировщика поездки по Альшеевскому району.</p>
+              <p>Посетитель отмечает интересные места, указывает, откуда едет и сколько у него дней. По этим данным планировщик составляет маршрут.</p>
             </details>
-            <div class="links"><a href="https://my10xsales.ai/" target="_blank" rel="noopener noreferrer">Продукты My10xSales<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://argus.my10xsales.ai/" target="_blank" rel="noopener noreferrer">Argus SEO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <div class="links"><a href="https://lignatus.github.io/Alsheevsky_Tourist_Portal/" target="_blank" rel="noopener noreferrer">Составить маршрут<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-atlas" data-cat="ba ai team" data-x="502" data-y="99" data-related="analysis ai meet auto analyst product" data-terms="атлас трекер планирование сроки ассистент продукт">
+        <article class="case" id="work-bel" data-node="ЦД.Белорецк" data-cat="web ai" data-x="53" data-y="245" data-related="ai research researcher" data-terms="архивы граф знаний белорецк цифровой двойник волонтёр">
           <div class="case-l">
-            <span class="case-kind">Управление задачами</span>
-            <h3>АтласТрекер</h3>
-            <span class="case-role">Менеджер продукта · 2025</span>
-          </div>
-          <div class="case-r">
-            <p class="brief">Помог команде превратить записи совещаний в задачи со сроками.</p>
-            <details>
-              <summary>Подробнее<span class="sr"> о проекте «АтласТрекер»</span></summary>
-              <p>На одном совещании команда обсуждала от 12 до 40 вопросов. Я работал над двумя функциями трекера. Одна превращала записи встреч в задачи с ответственными. Другая предлагала срок с учётом загрузки сотрудника.</p>
-              <p>По оценке команды, число просроченных задач сократилось на 30–40%. Время самих встреч сократилось на 20–30%.</p>
-              <div class="facts"><div class="fact"><b>На 30–40%</b><span>меньше просроченных задач</span></div></div>
-            </details>
-
-          </div>
-        </article>
-        <article class="case" id="work-walk" data-cat="web ai" data-x="244" data-y="270" data-related="tour maps ai research product dev researcher" data-terms="гуляка продукт прототип стартап экономика уфа экскурсия">
-          <div class="case-l">
-            <span class="case-kind">Туризм · ИИ</span>
-            <h3>Гуляка</h3>
-            <span class="case-role">Основатель и разработчик · с 2026 года</span>
-          </div>
-          <div class="case-r">
-            <p class="brief">Собрал прототип сервиса для прогулок по Уфе.</p>
-            <details>
-              <summary>Подробнее<span class="sr"> о проекте «Гуляка»</span></summary>
-              <p>Разрабатываю сервис прогулок по Уфе. Человек выбирает места на карте, а рассказ о них зависит от того, что ему интересно, например архитектура или история людей.</p>
-              <p>Изучил поисковый спрос, рассчитал стоимость создания одной экскурсии и собрал прототип выбора мест на карте. С командой собираю и проверяю материалы об Уфе.</p>
-            </details>
-            <div class="links"><a href="https://drive.google.com/file/d/1_aa4rzO2ZyFsslC0qQW5vS7pQ7UvNaUB/view" target="_blank" rel="noopener noreferrer">Посмотреть видео о проекте<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-          </div>
-        </article>
-        <article class="case" id="work-bel" data-cat="web ai" data-x="53" data-y="245" data-related="ai research researcher" data-terms="архивы граф знаний белорецк цифровой двойник волонтёр">
-          <div class="case-l">
-            <span class="case-kind">Цифровое наследие</span>
-            <h3>ЦД.Белорецк</h3>
+            <span class="case-kind">ЦД.Белорецк</span>
+            <h3>Граф знаний Белорецка</h3>
             <span class="case-role">Аналитик-исследователь, волонтёр · 2026</span>
           </div>
           <div class="case-r">
-            <p class="brief">Связал в базе знаний сведения о зданиях, людях и событиях.</p>
+            <p class="brief">Проверял архивные источники и связывал в графе здания, события и людей. Теперь от дома на карте можно перейти к истории его жителей.</p>
             <details>
-              <summary>Подробнее<span class="sr"> о проекте «ЦД.Белорецк»</span></summary>
+              <summary>Подробнее<span class="sr">. Граф знаний Белорецка</span></summary>
               <p>Собирал краеведческие материалы и проверял источники для открытой базы знаний о Белорецке. Писал инструкции для ИИ, чтобы извлекать из архивных текстов сведения о людях, зданиях и событиях.</p>
               <p>Проверял записи и связывал их между собой. Так от здания можно перейти к человеку, который в нём жил.</p>
               <div class="facts"><div class="fact"><b>366 узлов</b><span>и 1 065 связей в графе города</span></div></div>
             </details>
-            <div class="links"><a href="https://beloretsk.dtwin.ru/" target="_blank" rel="noopener noreferrer">Граф Белорецка<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/St-Digital-Twin/278.DT.Belor_ironworks" target="_blank" rel="noopener noreferrer">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <div class="links"><a href="https://beloretsk.dtwin.ru/" target="_blank" rel="noopener noreferrer">Открыть граф<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/St-Digital-Twin/278.DT.Belor_ironworks" target="_blank" rel="noopener noreferrer">Материалы на GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-portal" data-cat="web" data-x="273" data-y="475" data-related="web tour maps dev" data-terms="путешествия альшеевский район альшей турпортал">
+        <article class="case" id="work-walk" data-node="Гуляка" data-cat="web ai" data-x="244" data-y="270" data-related="tour maps ai research product researcher claude" data-terms="гуляка продукт прототип стартап экономика уфа экскурсия">
           <div class="case-l">
-            <span class="case-kind">Туризм</span>
-            <h3>Турпортал Альшея</h3>
-            <span class="case-role">Разработка планировщика · АНО РСЗИ Триумф</span>
+            <span class="case-kind">Собственный проект</span>
+            <h3>«Гуляка». Прогулки по Уфе</h3>
+            <span class="case-role">Основатель и разработчик · с 2026 года</span>
           </div>
           <div class="case-r">
-            <p class="brief">Собрал планировщик поездки по Альшеевскому району.</p>
+            <p class="brief">Собрал прототип для выбора мест на карте и проверил, как менять рассказ об одном и том же здании в зависимости от интересов слушателя.</p>
             <details>
-              <summary>Подробнее<span class="sr"> о проекте «Турпортал Альшея»</span></summary>
-              <p>Продумал структуру сайта и собрал прототип планировщика поездки по Альшеевскому району.</p>
-              <p>Посетитель отмечает интересные места, указывает, откуда едет и сколько у него дней. По этим данным планировщик составляет маршрут.</p>
+              <summary>Подробнее<span class="sr">. «Гуляка». Прогулки по Уфе</span></summary>
+              <p>Разрабатываю сервис прогулок по Уфе. Человек выбирает места на карте, а рассказ о них зависит от того, что ему интересно, например архитектура или история людей.</p>
+              <p>Изучил поисковый спрос, рассчитал стоимость создания одной экскурсии и собрал прототип выбора мест на карте. С командой собираю и проверяю материалы об Уфе.</p>
             </details>
-            <div class="links"><a href="https://lignatus.github.io/Alsheevsky_Tourist_Portal/" target="_blank" rel="noopener noreferrer">Открыть планировщик<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <div class="links"><a href="https://drive.google.com/file/d/1_aa4rzO2ZyFsslC0qQW5vS7pQ7UvNaUB/view" target="_blank" rel="noopener noreferrer">Видео о проекте<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-alta" data-cat="web team" data-x="18" data-y="361" data-related="web tilda ops" data-terms="производство сертификация документы двери">
+        <article class="case" id="work-sat" data-node="НПП «САТЭК»" data-cat="ba ai" data-x="186" data-y="112" data-related="analysis bpmn data tenders ai manage analyst pm" data-terms="сатэк сатек завод производство 1с диалектика лоты технические требования коммерческие предложения дашборд bpmn интервью сроки">
           <div class="case-l">
-            <span class="case-kind">Производство</span>
-            <h3>Альта-Ремкон</h3>
+            <span class="case-kind">НПП «САТЭК»</span>
+            <h3>BPMN-схемы по интервью</h3>
+            <span class="case-role">Менеджер проектов · 2024–2026</span>
+          </div>
+          <div class="case-r">
+            <p class="brief">Собирал требования к программе, которая строит схему процесса по разговору с сотрудником. На одном проекте анализ занял 20 человеко-часов вместо 50.</p>
+            <details>
+              <summary>Подробнее<span class="sr">. BPMN-схемы по интервью</span></summary>
+              <p>Я расспрашивал сотрудников о том, как они работают, и согласовывал требования с заказчиком. Наша команда сделала программу, которая находит в расшифровке интервью участников процесса и их действия, затем строит схему в BPMN.</p>
+              <p>Для завода команда также разработала систему разбора тендеров и оценки трудоёмкости по CAD-моделям. Для управленческих отчётов в DataLens мы объединили данные о выручке, задачах и загрузке команды.</p>
+              <div class="facts"><div class="fact"><b>50 → 20 ч</b><span>на анализ процессов</span></div></div>
+            </details>
+            <div class="links"><a href="https://dialektika.tech/#cases" target="_blank" rel="noopener noreferrer">Другой проект команды для завода<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </div>
+        </article>
+        <article class="case" id="work-my" data-node="My10xSales" data-cat="ai" data-x="932" data-y="138" data-related="auto tg crm sbis automation codex" data-terms="продажи оплата подписки 10x интеграция банк argus seo аргус">
+          <div class="case-l">
+            <span class="case-kind">My10xSales</span>
+            <h3>Счета и продление подписок в amoCRM</h3>
+            <span class="case-role">Счета и продления подписок · 2026</span>
+          </div>
+          <div class="case-r">
+            <p class="brief">Настроил выставление счетов из amoCRM и напоминания в Telegram. Также участвовал в работе над сервисом Argus SEO.</p>
+            <details>
+              <summary>Подробнее<span class="sr">. Счета и продление подписок в amoCRM</span></summary>
+              <p>Я настроил выставление счетов из amoCRM и напоминания в Telegram. Менеджер указывает подписку и связывает её с чатом покупателя. Бот напоминает клиенту, когда нужно продлить подписку.</p>
+              <p>Определил, из каких полей карточки брать данные покупателя и дату следующего платежа. Сверку счетов с банковской выпиской проверял на тестовых данных.</p>
+            </details>
+            <div class="links"><a href="https://argus.my10xsales.ai/" target="_blank" rel="noopener noreferrer">Сервис Argus SEO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://argus.my10xsales.ai/#video" target="_blank" rel="noopener noreferrer">Демо Argus SEO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </div>
+        </article>
+        <article class="case" id="work-bpd" data-node="BPD Express Italia" data-cat="ai" data-x="1012" data-y="45" data-related="mail tg auto ai automation" data-terms="доставка логистика бпд тарифы фотографии поддержка pdf">
+          <div class="case-l">
+            <span class="case-kind">BPD Express Italia</span>
+            <h3>Почтовый бот для службы доставки</h3>
+            <span class="case-role">Автоматизация поддержки · 2026</span>
+          </div>
+          <div class="case-r">
+            <p class="brief">Связал почту с Telegram. Бот собирает сведения о посылке из писем и фотографий, готовит ответ на языке клиента и ждёт подтверждения менеджера.</p>
+            <details>
+              <summary>Подробнее<span class="sr">. Почтовый бот для службы доставки</span></summary>
+              <p>Клиент мог указать адрес в письме, а размеры посылки прислать позже на фотографии. Я связал почту службы доставки с Telegram и настроил бота, который собирает данные из переписки и вложений.</p>
+              <p>Бот подсказывает, что уточнить, и готовит ответ на языке клиента. Менеджер проверяет текст и подтверждает отправку.</p>
+            </details>
+            <div class="links"><a href="https://bpd-express.it/#hero-calculator" target="_blank" rel="noopener noreferrer">Калькулятор доставки BPD<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </div>
+        </article>
+        <article class="case" id="work-atlas" data-node="АтласТрекер" data-cat="ba ai team" data-x="502" data-y="99" data-related="analysis ai meet auto analyst product" data-terms="атлас трекер планирование сроки ассистент продукт">
+          <div class="case-l">
+            <span class="case-kind">АтласТрекер</span>
+            <h3>Задачи и сроки по итогам совещаний</h3>
+            <span class="case-role">Менеджер продукта · 2025</span>
+          </div>
+          <div class="case-r">
+            <p class="brief">Работал над двумя функциями трекера. Первая выделяет поручения из записи встречи, вторая рассчитывает срок с учётом загрузки исполнителя.</p>
+            <details>
+              <summary>Подробнее<span class="sr">. Задачи и сроки по итогам совещаний</span></summary>
+              <p>На одном совещании команда обсуждала от 12 до 40 вопросов. Я работал над двумя функциями трекера. Одна превращала записи встреч в задачи с ответственными. Другая предлагала срок с учётом загрузки сотрудника.</p>
+              <p>По оценке команды, число просроченных задач сократилось на 30–40%. Время самих встреч сократилось на 20–30%.</p>
+              <div class="facts"><div class="fact"><b>На 30–40%</b><span>меньше просроченных задач</span></div></div>
+            </details>
+          </div>
+        </article>
+        <article class="case" id="work-alta" data-node="Альта-Ремкон" data-cat="web team" data-x="18" data-y="361" data-related="web tilda ops" data-terms="производство сертификация документы двери">
+          <div class="case-l">
+            <span class="case-kind">ООО «Альта-Ремкон»</span>
+            <h3>Подбор и расчёт ПВХ-завес</h3>
             <span class="case-role">Операционный менеджер · 2026</span>
           </div>
           <div class="case-r">
-            <p class="brief">Переработал три страницы сайта производителя промышленных дверей.</p>
+            <p class="brief">Переработал страницы каталога в Tilda. Добавил подсказки по замерам и собрал заявки на завесы в одну форму.</p>
             <details>
-              <summary>Подробнее<span class="sr"> о проекте «Альта-Ремкон»</span></summary>
+              <summary>Подробнее<span class="sr">. Подбор и расчёт ПВХ-завес</span></summary>
               <p>У производителя промышленных дверей я переработал три страницы сайта в Тильде. Упростил выбор товара, добавил подсказки по замерам и собрал заявки на завесы в одну форму.</p>
               <p>Для сертификации «Сделано в России» подготовил описание силиконовых дверей, карточку компании и запрос на экспертное заключение.</p>
             </details>
-            <div class="links"><a href="https://alta-remcon.ru/" target="_blank" rel="noopener noreferrer">Сайт компании<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://alta-remcon.ru/pvh-zavesa" target="_blank" rel="noopener noreferrer">Страница завес<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <div class="links"><a href="https://alta-remcon.ru/pvh-zavesa" target="_blank" rel="noopener noreferrer">ПВХ-завесы<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://alta-remcon.ru/svarochnye-ekrany-i-shtory" target="_blank" rel="noopener noreferrer">Сварочные экраны<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-buddy" data-cat="team" data-x="1162" data-y="279" data-related="crm assist helper" data-terms="релокация переезд стартапы rbuddy">
+        <article class="case" id="work-triumph" data-node="АНО РСЗИ Триумф" data-cat="grants web" data-x="381" data-y="361" data-related="web grant manage tour research pm author" data-terms="туризм фестиваль управление нко альшеевский район кино">
           <div class="case-l">
-            <span class="case-kind">Сопровождение компаний</span>
-            <h3>R.Buddy</h3>
-            <span class="case-role">Бизнес-ассистент · 2024–2025</span>
+            <span class="case-kind">АНО РСЗИ Триумф</span>
+            <h3>Кинофестиваль «Земля Альшея»</h3>
+            <span class="case-role">Ментор и менеджер проектов · с 2025 года</span>
           </div>
           <div class="case-r">
-            <p class="brief">Сопровождал переезд стартапов и настроил учёт задач в amoCRM.</p>
+            <p class="brief">Опросил 101 человека, подготовил бюджет и письма поддержки. Подал заявку в Фонд Главы Республики Башкортостан.</p>
             <details>
-              <summary>Подробнее<span class="sr"> о проекте «R.Buddy»</span></summary>
-              <p>Сопровождал переезд стартапов в другие страны. Согласовывал сроки с клиентами и юристами, собирал документы и вёл календарь налоговой отчётности по проектам в Грузии.</p>
-              <p>В amoCRM настроил учёт задач. У каждой были ответственный, срок и статус. Для руководителей готовил сводки о работе команды.</p>
+              <summary>Подробнее<span class="sr">. Кинофестиваль «Земля Альшея»</span></summary>
+              <p>Для заявки на кинофестиваль «Земля Альшея» я опросил 101 человека, разобрал ответы, составил бюджет и собрал письма поддержки. Подал заявку в Фонд Главы Башкортостана.</p>
+              <p>Подготовил презентацию и материалы для видеозащиты. Для этой же команды разработал сайт АНО РСЗИ Триумф и помог собрать публичный отчёт за три года.</p>
+              <div class="facts"><div class="fact"><b>101 человек</b><span>участвовал в опросе</span></div></div>
             </details>
-            <div class="links"><a href="https://taplink.cc/r.buddy" target="_blank" rel="noopener noreferrer">Страница бюро<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+            <div class="links"><a href="https://lignatus.github.io/ANO-triumf-site/" target="_blank" rel="noopener noreferrer">Сайт АНО РСЗИ Триумф<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-it" data-cat="team grants" data-x="1058" data-y="517" data-related="assist grant helper" data-terms="инвестиции конкурсы школа образование itgirl">
+        <article class="case" id="work-green" data-node="Зелёное Давлеканово" data-cat="grants" data-x="688" data-y="519" data-related="grant manage author" data-terms="управление нко экология фпг грантрайтинг зелёный старт">
           <div class="case-l">
-            <span class="case-kind">Образование</span>
-            <h3>IT.GIRL</h3>
-            <span class="case-role">Ассистент основателя · 2024</span>
-          </div>
-          <div class="case-r">
-            <p class="brief">Подобрал европейские программы финансирования для онлайн-школы.</p>
-            <details>
-              <summary>Подробнее<span class="sr"> о проекте «IT.GIRL»</span></summary>
-              <p>Искал для онлайн-школы программы поддержки женского предпринимательства и образования в Европе. Проверял, кто может участвовать, на что можно потратить деньги и когда заканчивается приём.</p>
-              <p>Собрал подходящие программы в таблицу, чтобы основатель мог сравнить условия до подготовки заявки.</p>
-            </details>
-            <div class="links"><a href="https://itgirlschool.com/html" target="_blank" rel="noopener noreferrer">Страница школы<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-          </div>
-        </article>
-        <article class="case" id="work-clean" data-cat="team" data-x="993" data-y="341" data-related="assist meet helper" data-terms="удалённо отчётность документы визы поездки экология нко">
-          <div class="case-l">
-            <span class="case-kind">Документооборот</span>
-            <h3>Чистые игры</h3>
-            <span class="case-role">Личный ассистент · 2023</span>
-          </div>
-          <div class="case-r">
-            <p class="brief">Вёл календарь руководителя, документы и отчётность.</p>
-            <details>
-              <summary>Подробнее<span class="sr"> о проекте «Чистые игры»</span></summary>
-              <p>Работал из Уфы с командой в Петербурге. Вёл календарь руководителя. После встреч записывал договорённости и возвращался к исполнителям по открытым вопросам.</p>
-              <p>Собрал договоры, счета и акты в общем хранилище, подавал декларации и готовил документы для международных поездок.</p>
-            </details>
-            <div class="links"><a href="https://www.cleangames.org/games" target="_blank" rel="noopener noreferrer">Каталог игр<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-          </div>
-        </article>
-        <article class="case" id="work-green" data-cat="grants" data-x="688" data-y="519" data-related="grant manage author" data-terms="управление нко экология фпг грантрайтинг зелёный старт">
-          <div class="case-l">
-            <span class="case-kind">Гранты и управление НКО</span>
-            <h3>Зелёное Давлеканово</h3>
+            <span class="case-kind">АНО «Зелёное Давлеканово»</span>
+            <h3>«Зелёный старт Давлеканово»</h3>
             <span class="case-role">Основатель сообщества и директор АНО</span>
           </div>
           <div class="case-r">
-            <p class="brief">Собрал команду и подготовил заявку, по которой АНО получило 674 300 ₽.</p>
+            <p class="brief">Составил план и смету, написал заявку. Фонд президентских грантов выделил организации 674 300 ₽ на проект.</p>
             <details>
-              <summary>Подробнее<span class="sr"> о проекте «Зелёное Давлеканово»</span></summary>
+              <summary>Подробнее<span class="sr">. «Зелёный старт Давлеканово»</span></summary>
               <p>Начинал с экологических игр в родном городе. Собрал команду, договорился со школами и местными партнёрами о площадках и привлёк волонтёров.</p>
               <p>Для «Зелёного старта Давлеканово» я написал заявку, составил план и смету. АНО получило 674 300 ₽ от Фонда президентских грантов.</p>
               <div class="facts"><div class="fact"><b>674 300 ₽</b><span>Фонд президентских грантов</span></div></div>
@@ -620,118 +543,95 @@
             <div class="links"><a href="https://asilikul.ru/articles/obshchestvo/2026-08-10/zelyonyy-start-davlekanovo-otkryvaet-dorogu-v-buduschee-4776990" target="_blank" rel="noopener noreferrer">Репортаж о проекте<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-triumph" data-cat="grants web" data-x="381" data-y="361" data-related="web grant manage tour research pm author dev" data-terms="туризм фестиваль управление нко альшеевский район кино">
+        <article class="case" id="work-buddy" data-node="R.Buddy" data-cat="team" data-x="1162" data-y="279" data-related="crm assist helper" data-terms="релокация переезд стартапы rbuddy">
           <div class="case-l">
-            <span class="case-kind">Культура и туризм</span>
-            <h3>АНО РСЗИ Триумф</h3>
-            <span class="case-role">Ментор и менеджер проектов · с 2025 года</span>
+            <span class="case-kind">R.Buddy</span>
+            <h3>Учёт переезда стартапов в amoCRM</h3>
+            <span class="case-role">Бизнес-ассистент · 2024–2025</span>
           </div>
           <div class="case-r">
-            <p class="brief">Опросил 101 человека и подготовил заявку на кинофестиваль «Земля Альшея».</p>
+            <p class="brief">Настроил учёт задач для клиентов и юристов. Вёл календарь налоговой отчётности по проектам в Грузии.</p>
             <details>
-              <summary>Подробнее<span class="sr"> об АНО РСЗИ Триумф</span></summary>
-              <p>Для заявки на кинофестиваль «Земля Альшея» я опросил 101 человека, разобрал ответы, составил бюджет и собрал письма поддержки. Подал заявку в Фонд Главы Башкортостана.</p>
-              <p>Также разработал сайт АНО РСЗИ Триумф и помог подготовить публичный отчёт организации за три года.</p>
-              <div class="facts"><div class="fact"><b>101 человек</b><span>участвовал в опросе</span></div></div>
+              <summary>Подробнее<span class="sr">. Учёт переезда стартапов в amoCRM</span></summary>
+              <p>Сопровождал переезд стартапов в другие страны. Согласовывал сроки с клиентами и юристами, собирал документы и вёл календарь налоговой отчётности по проектам в Грузии.</p>
+              <p>В amoCRM настроил учёт задач. У каждой были ответственный, срок и статус. Для руководителей готовил сводки о работе команды.</p>
             </details>
-            <div class="links"><a href="https://lignatus.github.io/ANO-triumf-site/" target="_blank" rel="noopener noreferrer">Сайт организации<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </article>
-        <article class="case" id="work-org" data-cat="ba team" data-x="612" data-y="40" data-related="analysis bpmn" data-terms="организационная структура рост регламенты процессы сертификация">
+        <article class="case" id="work-clean" data-node="Чистые игры" data-cat="team" data-x="993" data-y="341" data-related="assist meet helper" data-terms="удалённо отчётность документы визы поездки экология нко">
           <div class="case-l">
-            <span class="case-kind">Бизнес-анализ</span>
-            <h3>Оргструктура</h3>
-            <span class="case-role">Бизнес-анализ · работа в команде</span>
+            <span class="case-kind">МОО «Чистые игры»</span>
+            <h3>Общий архив договоров и отчётности</h3>
+            <span class="case-role">Личный ассистент · 2023</span>
           </div>
           <div class="case-r">
-            <p class="brief">Помог команде описать процессы компании, которая выросла с 20 до 200 человек.</p>
+            <p class="brief">Собрал договоры, счета и акты в общем хранилище. Готовил декларации и документы для поездок команды.</p>
             <details>
-              <summary>Подробнее<span class="sr"> о проекте «Оргструктура»</span></summary>
+              <summary>Подробнее<span class="sr">. Общий архив договоров и отчётности</span></summary>
+              <p>Работал из Уфы с командой в Петербурге. Вёл календарь руководителя. После встреч записывал договорённости и возвращался к исполнителям по открытым вопросам.</p>
+              <p>Собрал договоры, счета и акты в общем хранилище, подавал декларации и готовил документы для международных поездок.</p>
+            </details>
+            <div class="links"><a href="https://www.cleangames.org/games" target="_blank" rel="noopener noreferrer">Каталог игр<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </div>
+        </article>
+        <article class="case" id="work-it" data-node="IT.GIRL" data-cat="team grants" data-x="1058" data-y="517" data-related="assist grant helper" data-terms="инвестиции конкурсы школа образование itgirl">
+          <div class="case-l">
+            <span class="case-kind">IT.GIRL</span>
+            <h3>Поиск финансирования для онлайн-школы</h3>
+            <span class="case-role">Ассистент основателя · 2024</span>
+          </div>
+          <div class="case-r">
+            <p class="brief">Сравнил условия европейских программ поддержки. Проверил требования к участникам, допустимые расходы и сроки подачи заявок.</p>
+            <details>
+              <summary>Подробнее<span class="sr">. Поиск финансирования для онлайн-школы</span></summary>
+              <p>Искал для онлайн-школы программы поддержки женского предпринимательства и образования в Европе. Проверял, кто может участвовать, на что можно потратить деньги и когда заканчивается приём.</p>
+              <p>Собрал подходящие программы в таблицу, чтобы основатель мог сравнить условия до подготовки заявки.</p>
+            </details>
+          </div>
+        </article>
+        <article class="case" id="work-org" data-node="Оргструктура" data-cat="ba team" data-x="612" data-y="40" data-related="analysis bpmn" data-terms="организационная структура рост регламенты процессы сертификация">
+          <div class="case-l">
+            <span class="case-kind">Компания в сфере сертификации</span>
+            <h3>Распределение работы между отделами</h3>
+            <span class="case-role">Работа в команде</span>
+          </div>
+          <div class="case-r">
+            <p class="brief">Когда компания выросла с 20 до 200 сотрудников, мы описали, кто отвечает за каждый этап и как передать задачу следующему отделу.</p>
+            <details>
+              <summary>Подробнее<span class="sr">. Распределение работы между отделами</span></summary>
               <p>Компания в сфере сертификации выросла с 20 до 200 сотрудников. Люди договаривались о работе устно, и при передаче задачи из одного отдела в другой часть информации терялась.</p>
               <p>Наша команда описала, кто за что отвечает, и подготовила схемы процессов в BPMN. Под эти процессы мы подобрали трекер задач и инструменты для общей базы знаний.</p>
             </details>
-
           </div>
         </article>
-        <article class="case" id="work-market" data-cat="ba ai" data-x="83" data-y="301" data-related="research ai" data-terms="рынок маркетинг завод производство стратегии">
+        <article class="case" id="work-market" data-node="Анализ конкурентов" data-cat="ba ai" data-x="83" data-y="301" data-related="research ai" data-terms="рынок маркетинг завод производство стратегии">
           <div class="case-l">
-            <span class="case-kind">Аналитика рынка</span>
-            <h3>Анализ конкурентов</h3>
+            <span class="case-kind">Производственное предприятие</span>
+            <h3>ИИ-помощник для анализа конкурентов</h3>
             <span class="case-role">Исследование рынка · работа в команде</span>
           </div>
           <div class="case-r">
-            <p class="brief">Собрали для отдела продаж данные о конкурентах и настроили ИИ-помощника.</p>
+            <p class="brief">Собрали данные из открытых источников и настроили помощника, который отвечает на вопросы отдела продаж о конкурентах.</p>
             <details>
-              <summary>Подробнее<span class="sr"> о проекте «Анализ конкурентов»</span></summary>
+              <summary>Подробнее<span class="sr">. ИИ-помощник для анализа конкурентов</span></summary>
               <p>Заводу нужно было понимать, как конкуренты продают продукцию и какие технологии используют. Мы собрали данные из открытых источников и сопоставили их с производственными процессами.</p>
               <p>На этих материалах команда настроила ИИ-помощника. Руководитель и отдел продаж могут задавать ему вопросы о конкурентах.</p>
             </details>
-
           </div>
         </article>
-        <article class="case" id="work-cv" data-cat="ai" data-x="605" data-y="176" data-related="auto ai" data-terms="кадры подбор hr документы конвертер pdf doc rtf">
+        <article class="case" id="work-cv" data-node="Обработка резюме" data-cat="ai" data-x="605" data-y="176" data-related="auto ai" data-terms="кадры подбор hr документы конвертер pdf doc rtf">
           <div class="case-l">
-            <span class="case-kind">Документы и ИИ</span>
-            <h3>Обработка резюме</h3>
+            <span class="case-kind">Подбор персонала</span>
+            <h3>Бот для оформления резюме</h3>
             <span class="case-role">Автоматизация документов · работа в команде</span>
           </div>
           <div class="case-r">
-            <p class="brief">Сделали бота, который переносит резюме из разных форматов в шаблон заказчика.</p>
+            <p class="brief">Сделали бота, который переносит сведения из PDF, DOC и RTF в шаблон заказчика. Сотрудникам больше не нужно перепечатывать резюме.</p>
             <details>
-              <summary>Подробнее<span class="sr"> о проекте «Обработка резюме»</span></summary>
+              <summary>Подробнее<span class="sr">. Бот для оформления резюме</span></summary>
               <p>Кадровой команде присылали резюме в разных форматах. Перед отправкой заказчику сотрудникам приходилось переносить данные в один шаблон.</p>
               <p>Мы сделали бота, который принимает ссылку или документ в PDF, DOC или RTF. Он находит в тексте нужные сведения и собирает резюме по шаблону заказчика.</p>
             </details>
-
-          </div>
-        </article>
-        <article class="case" id="work-study" data-cat="ai team" data-x="837" data-y="333" data-related="ai meet" data-terms="настройка интенсивы руководители нейросети обучение">
-          <div class="case-l">
-            <span class="case-kind">Обучение</span>
-            <h3>Обучение ИИ</h3>
-            <span class="case-role">Обучение руководителей · работа в команде</span>
-          </div>
-          <div class="case-r">
-            <p class="brief">Подготовили три интенсива по работе с ИИ для руководителей.</p>
-            <details>
-              <summary>Подробнее<span class="sr"> о проекте «Обучение ИИ»</span></summary>
-              <p>Мы подготовили для руководителей десятинедельную программу из трёх интенсивов. На занятиях участники настраивали рабочую среду и пробовали ИИ на своих документах и переписке.</p>
-              <p>Каждый участник составил свой план работы с ИИ. По оценке команды, на подготовку к совещаниям стало уходить на 40% меньше времени.</p>
-            </details>
-
-          </div>
-        </article>
-        <article class="case" id="work-cup" data-cat="grants" data-x="993" data-y="439" data-related="grant manage" data-terms="школы школьный кубок чистоты давлеканово микрогранты экология росмолодежь">
-          <div class="case-l">
-            <span class="case-kind">Гранты · Экология</span>
-            <h3>Школьный кубок</h3>
-            <span class="case-role">Школьный кубок чистоты · 2024</span>
-          </div>
-          <div class="case-r">
-            <p class="brief">Организовали пять экологических игр для школ Давлеканово.</p>
-            <details>
-              <summary>Подробнее<span class="sr"> о проекте «Школьный кубок»</span></summary>
-              <p>Мы организовали экологический турнир между школами Давлеканово. Участники соревновались и лично, и в составе школьных команд.</p>
-              <p>Провели пять игр на пяти городских площадках. На турнир получили 97 000 ₽ по программе «Росмолодёжь.Микрогранты» для физических лиц.</p>
-              <div class="facts"><div class="fact"><b>97 000 ₽</b><span>Росмолодёжь.Микрогранты</span></div></div>
-            </details>
-
-          </div>
-        </article>
-        <article class="case" id="work-vector" data-cat="grants" data-x="875" data-y="518" data-related="grant author" data-terms="пфки нко проекты урбанистика соль места парк школы">
-          <div class="case-l">
-            <span class="case-kind">Наставничество</span>
-            <h3>Вектор развития</h3>
-            <span class="case-role">Ментор · 2026</span>
-          </div>
-          <div class="case-r">
-            <p class="brief">Составил с командой план из 25 занятий для проекта «Соль места».</p>
-            <details>
-              <summary>Подробнее<span class="sr"> о проекте «Вектор развития»</span></summary>
-              <p>Помогал подготовить заявку «Соль места». По замыслу проекта школьники изучат парк в Красноусольском и предложат, как обустроить место для встреч.</p>
-              <p>Составил с командой план из 25 мероприятий, связал занятия со сметой и предложил, как оценить работы участников.</p>
-            </details>
-
           </div>
         </article>
       </div>
@@ -739,90 +639,124 @@
     </div>
   </section>
 
-  <!-- WHAT I CAN DO -->
-  <section class="band band-paper" id="can">
+  <!-- CAREER -->
+  <section class="band band-paper" id="career" aria-labelledby="career-title" aria-roledescription="Карусель">
     <div class="wrap">
-      <div class="band-head reveal">
-        <p class="label">Что умею</p>
-        <h2>Как я работаю</h2>
-      </div>
-      <div class="dirs">
-        <article class="dir reveal">
-          <svg class="dir-arc" viewBox="0 0 52 26" aria-hidden="true"><path d="M2 24 A24 24 0 0 1 50 24" stroke="#16428A"/></svg>
-          <h3>Бизнес-анализ</h3>
-          <p>Разговариваю с сотрудниками, прохожу с ними весь процесс и выясняю, на каком этапе теряется время.</p>
-          <ul>
-            <li>Рисую схемы процессов в BPMN</li>
-            <li>Согласую требования с заказчиком</li>
-            <li>Собираю отчёты для руководителей</li>
-          </ul>
-        </article>
-        <article class="dir reveal">
-          <svg class="dir-arc" viewBox="0 0 52 26" aria-hidden="true"><path d="M2 24 A24 24 0 0 1 50 24" stroke="#C9902F"/></svg>
-          <h3>Автоматизация и ИИ</h3>
-          <p>Беру повторяющуюся задачу и проверяю на реальных примерах, какую часть работы можно поручить программе.</p>
-          <ul>
-            <li>Связываю почту, CRM и Telegram</li>
-            <li>Настраиваю ботов для работы с документами</li>
-            <li>Собираю базы знаний</li>
-          </ul>
-        </article>
-        <article class="dir reveal">
-          <svg class="dir-arc" viewBox="0 0 52 26" aria-hidden="true"><path d="M2 24 A24 24 0 0 1 50 24" stroke="#B8342B"/></svg>
-          <h3>Гранты и управление НКО</h3>
-          <p>Собираю команду, договариваюсь с партнёрами и рассчитываю, сколько стоит каждое мероприятие.</p>
-          <ul>
-            <li>Готовлю заявки и сметы</li>
-            <li>Координирую работу волонтёров</li>
-            <li>Проверяю документы и сдаю отчёты</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="band band-paper" id="skills">
-    <div class="wrap">
-      <div class="band-head reveal">
-        <p class="label">Навыки</p>
-        <h2>Компетенции и инструменты</h2>
-      </div>
-      <div class="skgrid">
-        <div class="reveal">
-          <p class="sk-h">Компетенции</p>
-          <div class="cloud">
-            <span class="pill">Грантовые заявки</span>
-            <span class="pill">Тендерная документация</span>
-            <span class="pill">Управление проектами</span>
-            <span class="pill">Финансовое планирование</span>
-            <span class="pill">Описание бизнес-процессов</span>
-            <span class="pill">Анализ требований</span>
-            <span class="pill">Координация команды</span>
-            <span class="pill">Анализ данных</span>
-            <span class="pill">Работа с языковыми моделями</span>
-            <span class="pill">Структурирование данных</span>
-          </div>
+      <div class="career-head">
+        <div class="band-head">
+          <p class="label">Опыт работы</p>
+          <h2 id="career-title">Карьерный лист</h2>
         </div>
-        <div class="reveal" style="transition-delay:.08s">
-          <p class="sk-h">Инструменты</p>
-          <div class="cloud">
-            <span class="pill mono">amoCRM</span>
-            <span class="pill mono">BPMN</span>
-            <span class="pill mono">DataLens</span>
-            <span class="pill mono">СБИС</span>
-            <span class="pill mono">Tilda</span>
-            <span class="pill mono">Trello</span>
-            <span class="pill mono">Google Docs</span>
-            <span class="pill mono">Excel</span>
-            <span class="pill mono">Cursor</span>
-            <span class="pill mono">Claude</span>
-            <span class="pill mono">Telegram</span>
-            <span class="pill mono">Git / GitHub</span>
-            <span class="pill mono">Obsidian</span>
-          </div>
+        <div class="career-controls">
+          <span id="job-count" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" aria-controls="jobs" id="prev-job" aria-label="Предыдущее место работы" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <button type="button" aria-controls="jobs" id="next-job" aria-label="Следующее место работы">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
         </div>
       </div>
+      <ol class="jobs" id="jobs" tabindex="0" aria-label="Места работы и совместные проекты">
+          <li class="job">
+            <p class="period">2026</p>
+            <h3>НПП «САТЭК» и ФПГИ Южного Урала</h3>
+            <p class="job-role">Совместный пилот</p>
+            <p class="job-text">Организовал встречи с кураторами фонда и описал порядок проверки отчётов для разработчиков.</p>
+            <div class="job-link"><button class="open-work" data-work="fpgi" aria-haspopup="dialog" aria-label="Открыть проект. Проверка грантовых отчётов">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+          </li>
+          <li class="job">
+            <p class="period">2026</p>
+            <h3>My10xSales</h3>
+            <p class="job-role">Автоматизация продаж</p>
+            <p class="job-text">Настроил выставление счетов из amoCRM и напоминания о продлении подписок в Telegram.</p>
+            <div class="job-link"><button class="open-work" data-work="my" aria-haspopup="dialog" aria-label="Открыть проект. Счета и продление подписок в amoCRM">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+          </li>
+          <li class="job">
+            <p class="period">2026</p>
+            <h3>BPD Express Italia</h3>
+            <p class="job-role">Автоматизация поддержки</p>
+            <p class="job-text">Связал почту с Telegram. Настроил сбор данных о посылке и согласование ответов с менеджером.</p>
+            <div class="job-link"><button class="open-work" data-work="bpd" aria-haspopup="dialog" aria-label="Открыть проект. Почтовый бот для службы доставки">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+          </li>
+          <li class="job">
+            <p class="period">2026</p>
+            <h3>ООО «Альта-Ремкон»</h3>
+            <p class="job-role">Операционный менеджер</p>
+            <p class="job-text">Переработал три страницы сайта и подготовил документы для сертификации «Сделано в России».</p>
+            <div class="job-link"><button class="open-work" data-work="alta" aria-haspopup="dialog" aria-label="Открыть проект. Подбор и расчёт ПВХ-завес">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+          </li>
+          <li class="job">
+            <p class="period">С июня 2026</p>
+            <h3>Гуляка</h3>
+            <p class="job-role">Основатель и разработчик</p>
+            <p class="job-text">Изучил спрос на экскурсии по Уфе, рассчитал стоимость одной прогулки и собрал прототип.</p>
+            <div class="job-link"><button class="open-work" data-work="walk" aria-haspopup="dialog" aria-label="Открыть проект. «Гуляка». Прогулки по Уфе">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+          </li>
+          <li class="job">
+            <p class="period">2026</p>
+            <h3>ЦД.Белорецк</h3>
+            <p class="job-role">Аналитик-исследователь, волонтёр</p>
+            <p class="job-text">Собирал материалы об истории города, проверял источники и связывал записи в графе знаний.</p>
+            <div class="job-link"><button class="open-work" data-work="bel" aria-haspopup="dialog" aria-label="Открыть проект. Граф знаний Белорецка">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+          </li>
+          <li class="job">
+            <p class="period">2026</p>
+            <h3>АНО «Вектор развития»</h3>
+            <p class="job-role">Ментор</p>
+            <p class="job-text">Помог подготовить заявку «Соль места». Вместе с командой составил план из 25 мероприятий и связал его со сметой.</p>
+            <div class="job-link"><a href="https://docs.google.com/forms/d/e/1FAIpQLSddpDXxUagvMWRkFas04zZShuMUqnLA76bF8fcJpWH1towDcQ/viewform" target="_blank" rel="noopener noreferrer">Опрос «Соль места»<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </li>
+          <li class="job">
+            <p class="period">С ноября 2025</p>
+            <h3>АНО РСЗИ Триумф</h3>
+            <p class="job-role">Ментор и менеджер проектов</p>
+            <p class="job-text">Подготовил заявку на кинофестиваль, разработал сайт организации и планировщик поездки по Альшеевскому району.</p>
+            <div class="job-link"><button class="open-work" data-work="triumph" aria-haspopup="dialog" aria-label="Открыть проект. Кинофестиваль «Земля Альшея»">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+          </li>
+          <li class="job">
+            <p class="period">Апрель – ноябрь 2025</p>
+            <h3>АтласТрекер</h3>
+            <p class="job-role">Менеджер продукта</p>
+            <p class="job-text">Работал над разбором совещаний и расчётом сроков задач с учётом загрузки команды.</p>
+            <div class="job-link"><button class="open-work" data-work="atlas" aria-haspopup="dialog" aria-label="Открыть проект. Задачи и сроки по итогам совещаний">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+          </li>
+          <li class="job">
+            <p class="period">Июль 2024 – январь 2025</p>
+            <h3>R.Buddy</h3>
+            <p class="job-role">Бизнес-ассистент руководителей</p>
+            <p class="job-text">Координировал переезд стартапов. Работал с клиентами и юристами, вёл отчётность и задачи в amoCRM.</p>
+            <div class="job-link"><a href="https://taplink.cc/r.buddy" target="_blank" rel="noopener noreferrer">Страница бюро<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </li>
+          <li class="job">
+            <p class="period">Февраль 2024 – май 2026</p>
+            <h3>НПП «САТЭК»</h3>
+            <p class="job-role">Менеджер проектов</p>
+            <p class="job-text">Собирал требования заказчиков, ставил задачи разработчикам и проверял результаты вместе с командой.</p>
+            <div class="job-link"><button class="open-work" data-work="sat" aria-haspopup="dialog" aria-label="Открыть проект. BPMN-схемы по интервью">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+          </li>
+          <li class="job">
+            <p class="period">Февраль – май 2024</p>
+            <h3>IT.GIRL</h3>
+            <p class="job-role">Ассистент основателя</p>
+            <p class="job-text">Подбирал для онлайн-школы программы поддержки образования и женского предпринимательства в Европе.</p>
+            <div class="job-link"><a href="https://itgirlschool.com/html" target="_blank" rel="noopener noreferrer">Курс школы<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </li>
+          <li class="job">
+            <p class="period">Февраль – ноябрь 2023</p>
+            <h3>МОО «Чистые игры»</h3>
+            <p class="job-role">Личный ассистент руководителя</p>
+            <p class="job-text">Вёл календарь руководителя, следил за поручениями после встреч и собирал документы для отчётности.</p>
+            <div class="job-link"><button class="open-work" data-work="clean" aria-haspopup="dialog" aria-label="Открыть проект. Общий архив договоров и отчётности">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+          </li>
+          <li class="job">
+            <p class="period">С июня 2022</p>
+            <h3>Зелёное Давлеканово</h3>
+            <p class="job-role">Основатель сообщества и директор АНО</p>
+            <p class="job-text">Собрал команду и договорился о совместной работе со школами. В феврале 2024 года мы зарегистрировали АНО.</p>
+            <div class="job-link"><button class="open-work" data-work="green" aria-haspopup="dialog" aria-label="Открыть проект. «Зелёный старт Давлеканово»">Смотреть проект <span aria-hidden="true">↗</span></button></div>
+          </li>
+      </ol>
     </div>
   </section>
 
@@ -849,8 +783,7 @@
           <div class="row">
             <div class="row-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M10 21v-6h4v6"/></svg></div>
             <div>
-              <div class="row-t">И. о. молодёжного министра ЖКХ Республики Башкортостан</div>
-              <div class="row-d">Назначен 27 февраля 2026 года</div>
+              <div class="row-t">И. о. молодёжного министра ЖКХ Республики Башкортостан в 2026 году</div>
             </div>
           </div>
 
@@ -904,9 +837,8 @@
 <!-- CONTACT -->
 <section class="band talk" id="contact">
   <div class="wrap talk-in reveal">
-    <p class="label">Контакты</p>
-    <h2>Давайте обсудим работу</h2>
-    <p class="talk-sub">Удобнее всего в Telegram. Пришлю резюме и расскажу подробнее о проектах.</p>
+    <h2>Как со мной связаться</h2>
+    <p class="talk-sub">Пришлите ссылку на вакансию или напишите, кого ищете в команду. Я расскажу, какие похожие задачи уже решал.</p>
 
     <div class="ways">
       <a class="way" href="https://t.me/Ignat_ki" target="_blank" rel="noopener">

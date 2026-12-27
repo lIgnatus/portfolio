@@ -10,6 +10,8 @@ const topics = [
   ["tilda","Tilda","tool",9,555,"тильда сайты сайт"],
   ["maps","Карты","tool",217,345,"карта маршрут маршруты картография"],
   ["sbis","СБИС","tool",932,239,"счета оплаты saby сбис"],
+  ["codex","Codex","tool",232,555,"кодекс openai codex разработка программирование"],
+  ["claude","Claude Code","tool",350,237,"клод клауд код cloude code anthropic программирование"],
   ["tenders","Тендеры","skill",35,38,"закупки закупкам менеджер по закупкам лоты коммерческие предложения"],
   ["analysis","Бизнес-анализ","skill",335,64,"аналитик аналитика системный аналитик бизнес аналитик требования процессы процессов процессами"],
   ["ai","ИИ","skill",501,178,"ai искусственный интеллект нейросети llm языковые модели"],
@@ -27,7 +29,6 @@ const topics = [
   ["automation","Специалист по автоматизации","function",950,3,"интеграции автоматизация процессов"],
   ["helper","Ассистент","function",1175,493,"бизнес ассистент технический ассистент личный помощник"],
   ["author","Грантрайтер","function",805,464,"заявки грантрайтинг"],
-  ["dev","Разработчик","function",331,540,"разработка прототипов сайтов"],
   ["ops","Операционный менеджер","function",66,434,"операционная работа"],
   ["researcher","Исследователь","function",54,202,"аналитик исследователь"]
 ].map(([id,name,kind,x,y,terms])=>({id,name,kind,x,y,terms}));
@@ -35,7 +36,8 @@ const projects = [...document.querySelectorAll('#cases .case')].map(card=>{
   const [lead, result] = card.querySelectorAll('details p');
   const {x,y,related,terms,cat}=card.dataset;
   return {
-    id:card.id.slice(5),name:card.querySelector('h3').textContent,kind:'project',
+    id:card.id.slice(5),name:card.dataset.node,title:card.querySelector('h3').textContent,kind:'project',
+    org:card.querySelector('.case-kind').textContent,
     role:card.querySelector('.case-role').textContent,
     summary:card.querySelector('.brief').textContent,
     lead:lead.textContent,result:result.textContent,terms,
@@ -45,7 +47,7 @@ const projects = [...document.querySelectorAll('#cases .case')].map(card=>{
 });
 
 const $ = selector => document.querySelector(selector);
-const roles = ['Бизнес-аналитик','Системный аналитик','Технический ассистент','Грантрайтер','Менеджер по закупкам'];
+const roles = ['Бизнес-аналитик','Системный аналитик','Ассистент','Грантрайтер'];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const typed = $('#typed');
 $('#professions').textContent = roles.join(', ');
@@ -54,22 +56,27 @@ function typeRoles() {
   clearTimeout(timer);
   typed.textContent = roles[role];
   typed.classList.remove('typing');
-  if (motion.matches || document.hidden) return;
+  if (document.hidden) return;
+  if (motion.matches) {
+    // Без мигающего курсора и движения букв, но все четыре профессии остаются видны по очереди.
+    timer = setTimeout(()=>{role=(role+1)%roles.length;typeRoles();}, 5000);
+    return;
+  }
   function tick(erasing) {
     const n = typed.textContent.length;
     typed.classList.add('typing');
     if (erasing && n) {
       typed.textContent = roles[role].slice(0, n - 1);
-      timer = setTimeout(()=>tick(true), 42);
+      timer = setTimeout(()=>tick(true), 52);
     } else if (erasing) {
       role = (role + 1) % roles.length;
-      timer = setTimeout(()=>tick(false), 160);
+      timer = setTimeout(()=>tick(false), 210);
     } else if (n < roles[role].length) {
       typed.textContent = roles[role].slice(0,n+1);
-      timer = setTimeout(()=>tick(false), 70);
+      timer = setTimeout(()=>tick(false), 82);
     } else typeRoles();
   }
-  timer = setTimeout(()=>tick(true), 2550);
+  timer = setTimeout(()=>tick(true), 2000);
 }
 motion.addEventListener('change',typeRoles);
 document.addEventListener('visibilitychange',typeRoles);
@@ -93,7 +100,7 @@ for (const topic of topics) {
   topic.words = tokens(topic.name+' '+topic.terms);
 }
 for (const p of projects) {
-  p.words = tokens([p.name,p.role,p.lead,p.result,p.terms,p.summary].join(' '));
+  p.words = tokens([p.name,p.title,p.org,p.role,p.lead,p.result,p.terms,p.summary].join(' '));
   p.allWords = [...p.words,...p.related.flatMap(id=>byId.get(id).words)];
   for (const id of p.related) {
     const path = document.createElementNS('http://www.w3.org/2000/svg','path');
@@ -175,7 +182,9 @@ function icon(d) {
   return svg;
 }
 function showContent(box,p){
-  box.append(el('p',p.role,'subtitle'),el('p',p.lead),el('p',p.result));
+  box.append(el('p',p.org+' · '+p.role,'subtitle'),el('p',p.lead),el('p',p.result));
+  const facts=p.card.querySelector('.facts');
+  if(facts)box.append(facts.cloneNode(true));
   const tags=el('div','','tags'), links=el('div','','links');
   for(const id of p.related){
     const tag=el('button',byId.get(id).name);
@@ -197,12 +206,15 @@ function showContent(box,p){
   if(p.links.length)box.append(links);
 }
 function openProject(p){
-  const title=el('h2',p.name),info=$('#info');
+  const title=el('h2',p.title),info=$('#info');
   title.id='name';
   info.replaceChildren(title);
   showContent(info,p);
   dialog.showModal();
   dialog.scrollTop=0;
+}
+for (const button of document.querySelectorAll('.open-work')){
+  button.addEventListener('click',()=>openProject(byId.get(button.dataset.work)));
 }
 function bringGraphIntoView(){
   const place=$('#graph').getBoundingClientRect();
@@ -380,13 +392,13 @@ function layout(){
     const slots=['bpmn','sat','data','tenders','analysis','analyst','ai','atlas','meet',
       'product','auto','automation','mail','bpd','tg','sbis','my','crm',
       'bel','fpgi','buddy','researcher','pm','assist','research','manage','helper',
-      'walk','triumph','clean','maps','grant','it','tour','author','vector',
-      'portal','web','green','dev','alta','ops','tilda','org','market','cv','study','cup'];
+      'walk','triumph','clean','maps','grant','it','tour','author','green',
+      'portal','web','claude','codex','alta','ops','tilda','org','market','cv'];
     for(const item of visible){
-      const i=visible===items?slots.indexOf(item.id):Math.floor(visible.indexOf(item)*48/visible.length);
+      const i=visible===items?slots.indexOf(item.id):Math.floor(visible.indexOf(item)*slots.length/visible.length);
       const row=Math.floor(i/3),col=i%3;
       const x=w*(xs[col]+Math.sin((i+1)*1.75)*.048);
-      const y=row<4?74+row*(center-150)/3:center+63+(row-4)*(h-center-146)/11;
+      const y=row<4?74+row*(center-150)/3:center+63+(row-4)*(h-center-146)/(Math.ceil(slots.length/3)-5);
       place(item,x,y+[0,-7,4][(i+row)%3]);
     }
   }else{
