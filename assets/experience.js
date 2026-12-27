@@ -181,11 +181,15 @@ let direction='all';
 const chips=[...document.querySelectorAll('.chip')];
 for (const chip of chips) {
   chip.addEventListener('click',()=>{
+    const top=chip.getBoundingClientRect().top;
     direction=chip.dataset.f;
-    expanded=false;
+    expanded=direction==='all';
     category='all';
     query.value='';
     filter();
+    // При сбросе поиска граф над списком может вырасти на целый экран.
+    const shift=chip.getBoundingClientRect().top-top;
+    if(Math.abs(shift)>1) window.scrollBy({top:shift,behavior:'instant'});
   });
 }
 function icon(d) {
@@ -534,7 +538,8 @@ view.addEventListener('pointermove',e=>{
   dx=e.clientX-drag.x;dy=e.clientY-drag.y;transform();
 });
 view.addEventListener('lostpointercapture',()=>{drag=null;view.classList.remove('drag');});
-document.fonts.ready.then(layout);
+// Шрифты загружаются отдельно. После их подстановки подписи меняют ширину.
+document.fonts.addEventListener('loadingdone',layout);
 new ResizeObserver(()=>{fit();layout();}).observe(view);
 filter();
 })();

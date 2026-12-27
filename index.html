@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23FCFAF6'/%3E%3Cpath d='M8 74 A54 54 0 0 1 92 34' fill='none' stroke='%2316428A' stroke-width='7'/%3E%3Ccircle cx='50' cy='44' r='15' fill='%23B8342B'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Spectral:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Spectral:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" />
 <style>
   :root{
     --paper:#FCFAF6;
@@ -34,7 +34,7 @@
     --f-body:'Golos Text','Helvetica Neue',Arial,sans-serif;
     --f-mono:'JetBrains Mono',ui-monospace,monospace;
     --wrap:1180px;
-    --r-l:15px;
+    --r-l:24px;
     --r-m:14px;
     --r-s:8px;
   }
@@ -91,21 +91,22 @@
   /* ---------- nav ---------- */
   .top{
     position:sticky;top:0;z-index:120;
-    background:var(--paper);
+    background:rgba(252,250,246,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);
   }
   .top-in{display:flex;align-items:center;justify-content:space-between;height:70px;}
-  .mark{display:flex;align-items:center;gap:11px;font-family:var(--f-display);font-weight:700;font-size:1.085rem;}
+  .mark{display:flex;align-items:center;gap:11px;font-family:var(--f-display);font-weight:700;font-size:1.02rem;}
   .mark svg{width:26px;height:26px;flex-shrink:0;}
   .menu{display:flex;align-items:center;gap:30px;}
   .menu a{font-size:.93rem;color:var(--ink-2);transition:color .2s ease;}
   .menu a:hover{color:var(--red);}
   .menu .write{
-    font-weight:500;font-size:.9rem;
-    background:var(--ink);border-radius:var(--r-s);padding:9px 19px;
-    color:var(--paper);transition:background .2s ease;
+    font-family:var(--f-mono);font-size:.79rem;letter-spacing:.02em;
+    border:1.5px solid var(--ink);border-radius:var(--r-s);padding:9px 17px;
+    color:var(--ink);transition:background .2s ease,color .2s ease;
   }
-  .menu .write:hover{background:var(--red);color:var(--paper);}
+  .menu .write:hover{background:var(--ink);color:var(--paper);}
   .burger{display:none;padding:8px;}
   .burger svg{width:24px;height:24px;}
   @media(max-width:899px){
@@ -119,13 +120,74 @@
     }
     .menu.open{opacity:1;transform:none;pointer-events:auto;}
     .menu a{width:100%;padding:15px 0;border-bottom:1px solid var(--line);font-size:1.02rem;}
-    .menu .write{border:none;padding:15px 0;background:none;color:var(--ink);}
+    .menu .write{border:none;padding:15px 0;}
     .menu .write:hover{background:none;color:var(--red);}
     .burger{display:block;}
   }
 
   /* ---------- hero ---------- */
-  .hero{position:relative;overflow:hidden;}
+  .hero{position:relative;padding:46px 0 66px;overflow:hidden;}
+  @media(min-width:900px){.hero{padding:76px 0 92px;}}
+  .hero-sky{position:absolute;left:50%;top:-6%;transform:translateX(-50%);width:min(1500px,168%);height:auto;z-index:0;pointer-events:none;}
+  .hero-sky circle{fill:none;}
+  .hero-sky .ring{stroke:var(--line);stroke-width:1.2;}
+  .hero-sky .ring-2{stroke:var(--sea);stroke-width:1.2;opacity:.16;}
+  .hero-sky .ring-3{stroke:var(--red);stroke-width:1.4;opacity:.14;}
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:38px;align-items:center;}
+  @media(min-width:900px){.hero-in{grid-template-columns:300px 1fr;gap:68px;}}
+
+  .por{position:relative;width:clamp(190px,52vw,290px);margin:0 auto;}
+  @media(min-width:900px){.por{margin:0;width:100%;}}
+  .por-disc{position:relative;border-radius:50%;overflow:hidden;aspect-ratio:1;border:3px solid var(--ink);background:var(--paper-2);}
+  .por-disc img{width:100%;height:100%;object-fit:cover;}
+  .por-orbit{position:absolute;inset:-13px;border-radius:50%;border:1.5px solid var(--ochre);opacity:.55;pointer-events:none;}
+  .por-orbit-2{position:absolute;inset:-26px;border-radius:50%;border:1.5px dashed var(--sea);opacity:.28;pointer-events:none;}
+
+  .status{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--green);background:rgba(47,125,82,.09);
+    border:1.5px solid rgba(47,125,82,.28);border-radius:100px;
+    padding:7px 15px;margin-bottom:22px;
+  }
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;}
+
+  .hero h1{font-size:clamp(2rem,5.2vw,3.4rem);}
+  .hero h1 em{font-style:italic;color:var(--red);}
+  .hero-lead{margin-top:22px;font-size:1.09rem;line-height:1.68;color:var(--ink-2);max-width:620px;}
+
+  /* ---------- filters + cases ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:32px;}
+  .chip{
+    font-family:var(--f-mono);font-size:.79rem;
+    padding:9px 17px;border-radius:100px;
+    border:1.5px solid var(--line-2);color:var(--ink-2);
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .chip:hover{border-color:var(--ink);color:var(--ink);}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+
+  .cases{display:flex;flex-direction:column;gap:16px;}
+  .case{
+    background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-l);
+    padding:28px 26px;display:grid;grid-template-columns:1fr;gap:20px;
+    transition:border-color .25s ease,box-shadow .25s ease;
+  }
+  .case:hover{border-color:var(--line-2);box-shadow:0 10px 30px -18px rgba(30,27,24,.4);}
+  @media(min-width:900px){.case{grid-template-columns:290px 1fr;gap:46px;padding:40px 44px;}}
+  .case[hidden]{display:none;}
+  .case-l{display:flex;flex-direction:column;gap:11px;}
+  .case-kind{
+    font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+    font-weight:600;color:var(--sea);
+  }
+  .case-l h3{font-size:1.2rem;line-height:1.25;}
+  .case-role{
+    font-size:.78rem;color:var(--ink-3);font-family:var(--f-mono);
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .case-role::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-3);flex-shrink:0;}
+  .case-r p{color:var(--ink-2);font-size:1rem;line-height:1.68;}
   .facts{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);}
   .fact{display:flex;flex-direction:column;gap:2px;}
   .fact b{font-family:var(--f-display);font-weight:700;font-size:1.12rem;color:var(--red);letter-spacing:-0.01em;}
@@ -178,8 +240,8 @@
   .up{font-family:var(--f-mono);font-size:.81rem;color:var(--ink-2);}
   .up:hover{color:var(--red);}
 </style>
-<link rel="stylesheet" href="assets/experience.css?v=career2" />
-<script src="assets/experience.js?v=slash1" defer></script>
+<link rel="stylesheet" href="assets/experience.css?v=cards3" />
+<script src="assets/experience.js?v=cards3" defer></script>
 <script src="assets/career.js?v=career1" defer></script>
 <noscript><style>#graph,.filters,#more,#back,.career-controls,.open-work,.menu a[href="#graph"]{display:none}</style></noscript>
 </head>
@@ -210,6 +272,13 @@
 
   <!-- HERO -->
   <section class="hero" id="about">
+    <svg class="hero-sky" viewBox="0 0 1400 700" aria-hidden="true">
+      <circle class="ring" cx="700" cy="700" r="640"/>
+      <circle class="ring-2" cx="700" cy="700" r="520"/>
+      <circle class="ring-3" cx="700" cy="700" r="400"/>
+      <circle class="ring" cx="700" cy="700" r="285"/>
+    </svg>
+
     <div class="wrap hero-in">
       <div class="portrait">
         <div class="por">
@@ -222,9 +291,9 @@
       </div>
 
       <div class="intro">
+        <span class="status"><i aria-hidden="true"></i>Уфа или удалённо · Полная занятость</span>
         <h1>Привет, я Кирилл<em><span id="typed" aria-hidden="true">Бизнес-аналитик</span><span class="slash" aria-hidden="true">/</span><span class="sr" id="professions"></span></em></h1>
         <p class="hero-lead">Открыт к предложениям, где нужно автоматизировать процессы, настраивать рабочую среду и приручать ИИ.</p>
-        <span class="status"><i aria-hidden="true"></i>Уфа или удалённо · Полная занятость</span>
       </div>
     </div>
   </section>
