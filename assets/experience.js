@@ -60,13 +60,6 @@ function typeRoles() {
   typed.classList.remove('typing');
   if (document.hidden || !onscreen) return;
 
-  if (motion.matches) {
-    timer = setTimeout(() => {
-      role = (role + 1) % roles.length;
-      typeRoles();
-    }, 5000);
-    return;
-  }
   function erase() {
     typed.classList.add('typing');
     typed.textContent = typed.textContent.slice(0, -1);
@@ -84,7 +77,8 @@ function typeRoles() {
     if (n === next.length) typeRoles();
     else timer = setTimeout(writeLetter, next[n - 1] === ' ' ? 123 : 79);
   }
-  timer = setTimeout(erase, 1960);
+  // При уменьшении движения оставляем больше времени на чтение и не мигаем курсором.
+  timer = setTimeout(erase, motion.matches ? 2500 : 1960);
 }
 motion.addEventListener('change',typeRoles);
 document.addEventListener('visibilitychange',typeRoles);
