@@ -1,13 +1,13 @@
 'use strict';
 (() => {
   const rail = document.getElementById('jobs');
-  const cards = [...rail.children];
+  const all = [...rail.children]; let cards=all;
   const prev = document.getElementById('prev-job');
   const next = document.getElementById('next-job');
   const count = document.getElementById('job-count');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const perPage = () => Number(getComputedStyle(rail).getPropertyValue('--per'));
-  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const perPage = () => Math.min(cards.length,Number(getComputedStyle(rail).getPropertyValue('--per')));
+  const step = () => cards.length<2 ? rail.clientWidth : cards[1].offsetLeft - cards[0].offsetLeft;
   const limit = () => cards.length - perPage();
   let active = 0;
   let destination = null;
@@ -51,5 +51,15 @@
   rail.addEventListener('scroll',sync,{passive:true});
   rail.addEventListener('scrollend',() => {destination = null;sync();});
   new ResizeObserver(() => go(active,true)).observe(rail);
+  const years=document.querySelectorAll('.years button');
+  for(const button of years) {
+    button.addEventListener('click',()=>{
+      const year=button.dataset.year;
+      for(const other of years)other.setAttribute('aria-pressed',String(other===button));
+      for(const card of all)card.hidden=!!year&&!card.dataset.years.split(' ').includes(year);
+      cards=all.filter(card=>!card.hidden);
+      go(0,true);
+    });
+  }
   display(0);
 })();

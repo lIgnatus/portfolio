@@ -176,22 +176,25 @@ for (const item of items) {
   $('#nodes').append(b);
 }
 let category='all',expanded=false,results=[];
+const narrow=matchMedia('(max-width:720px)');
+let showWhole=false;
+const graph=$('#graph'), whole=$('#whole-graph');
 const filters=[...document.querySelectorAll('[data-filter]')];
 let direction='all';
 const chips=[...document.querySelectorAll('.chip')];
 for (const chip of chips) {
   chip.addEventListener('click',()=>{
-    const top=chip.getBoundingClientRect().top;
+    const anchor=narrow.matches?$('#direction'):chip;const top=anchor.getBoundingClientRect().top;
     direction=chip.dataset.f;
     expanded=direction==='all';
     category='all';
-    query.value='';
     filter();
     // При сбросе поиска граф над списком может вырасти на целый экран.
-    const shift=chip.getBoundingClientRect().top-top;
+    const shift=anchor.getBoundingClientRect().top-top;
     if(Math.abs(shift)>1) window.scrollBy({top:shift,behavior:'instant'});
   });
 }
+$('#direction').onchange=()=>chips.find(c=>c.dataset.f===$('#direction').value).click();
 function icon(d) {
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox','0 0 24 24');
@@ -203,6 +206,12 @@ function icon(d) {
 }
 function showContent(box,p){
   box.append(el('p',p.org+' · '+p.role,'subtitle'),el('p',p.lead),el('p',p.result));
+  const image=p.card.querySelector('.sample');
+  if(image){
+    const sample=image.cloneNode(true);
+    sample.querySelector('img')?.setAttribute('loading','eager');
+    box.append(sample);
+  }
   const facts=p.card.querySelector('.facts');
   if(facts)box.append(facts.cloneNode(true));
   const tags=el('div','','tags'), links=el('div','','links');
@@ -224,6 +233,8 @@ function showContent(box,p){
   }
   box.append(tags);
   if(p.links.length)box.append(links);
+  const other=p.card.querySelector('.other-work');
+  if(other)box.append(other.cloneNode(true));
 }
 function jobScroll(){
   const body=el('div','','job-scroll');
@@ -247,9 +258,14 @@ function openProject(p,job){
     info.replaceChildren(back,body);
     back.focus({preventScroll:true});
   }else{
-    info.replaceChildren(title);
-    showContent(info,p);
+    const chosen=byId.get(p.id);
+    const constellation=el('div','','constellation');
+    const page=jobScroll();
+    page.append(title);showContent(page,p);
+    info.replaceChildren(constellation,page);
+    dialog.classList.add('map-dialog');
     dialog.showModal();
+    showNetwork(chosen,constellation);
   }
   dialog.scrollTop=0;
 }
@@ -266,6 +282,7 @@ function openJob(card,restoreScroll=null){
   link.append(icon('M4 12h16m-7-7 7 7-7 7'));
   link.onclick=()=>openProject(project,card);
   actions.prepend(link);
+  dialog.classList.remove('map-dialog');
   dialog.classList.add('job-dialog');
   $('#info').replaceChildren(card.querySelector('.period').cloneNode(true),body,actions);
   if(!dialog.open)dialog.showModal();
@@ -289,13 +306,15 @@ function bringGraphIntoView(){
   }
 }
 function drawList(){
+  $('#direction').value=direction;
   const searching=!!normalize(query.value);
   const hits=results.filter(p=>direction==='all'||p.direction===direction);
-  for (const chip of chips) chip.setAttribute('aria-pressed',String(!searching && direction===chip.dataset.f));
-  $('#selection').hidden=!searching;
+  for (const chip of chips) chip.setAttribute('aria-pressed',String(direction===chip.dataset.f));
+  $('#selection').hidden=!searching && !!hits.length;
   const n=hits.length;
   const unit=n===1?'проект':(n>1 && n<5)?'проекта':'проектов';
   $('#selection span').textContent='«'+query.value.trim()+'» · '+(n?n+' '+unit:'Нет совпадений');
+  if(!hits.length)$('#selection span').textContent=(searching?'«'+query.value.trim()+'» · ':'')+'Нет проектов по выбранным условиям';
   const showAll=expanded||searching||category==='project'||direction!=='all';
   const display=showAll?hits:hits.slice(0,4);
   for (const p of projects) {
@@ -319,18 +338,17 @@ for(const button of filters){
   button.onclick=()=>{
     direction='all';
     category=button.dataset.filter;
-    query.value='';
     expanded=false;
     filter();
   };
 }
 $('#close').onclick=()=>dialog.close();
 dialog.addEventListener('click',e=>{
-  if(e.target!==dialog)return;
+  if(e.target!==dialog && e.target!==$('#info'))return;
   const r=dialog.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
 });
-dialog.addEventListener('close',()=>highlight(null));
+dialog.addEventListener('close',()=>{dialog.classList.remove('map-dialog');highlight(null);});
 
 let visible = items, matched = [], scale=1, dx=0, dy=0, drag;
 let rest=new Map(), lines=[], held=null, ignoredClick=null, releasedAt=null, movingFrame=0, rebound=null;
@@ -339,13 +357,14 @@ function filter() {
   $('#clear').hidden=!query.value;
   $('kbd').hidden=!!query.value;
   const matches=(tokens,w)=>tokens.some(t=>t.startsWith(w));
-  const exact=topics.find(t=>normalize(t.name)===text);
-  const hits=projects.filter(p=>exact?p.related.includes(exact.id):words.every(w=>matches(p.allWords,w)));
+  const exact=topics.find(t=>normalize(t.name)===(text==='внедрение ии'?'ии':text));
+  const hits=projects.filter(p=>(direction==='all'||p.direction===direction) &&
+    (exact?p.related.includes(exact.id):words.every(w=>matches(p.allWords,w))));
   matched=exact?[exact]:topics.filter(t=>words.some(w=>(words.length===1||w.length>2||w==='ии'||w==='ai') && matches(t.words,w)) && hits.some(p=>p.related.includes(t.id)));
   const relevant=matched.length ? matched : topics.filter(t=>hits.some(p=>p.related.includes(t.id)));
   results=hits;
   if(category==='all'){
-    visible=text?[...hits,...relevant]:items;
+    visible=(text||direction!=='all')?[...hits,...relevant]:items;
   }else if(category==='project'){
     visible=hits;
   }else{
@@ -354,9 +373,37 @@ function filter() {
     visible=direct.length?direct:options;
     results=hits.filter(p=>visible.some(t=>p.related.includes(t.id)));
   }
+
+  const startView=visible===items && narrow.matches;
+  whole.hidden=!startView;
+  whole.textContent=showWhole?'Свернуть граф':'Весь граф · '+items.length;
+  whole.setAttribute('aria-expanded',String(showWhole));
+  graph.classList.toggle('overview', startView && !showWhole);
+  graph.classList.toggle('unfolded',startView && showWhole);
+  if(startView && !showWhole){
+    visible=['bpmn','sat','analysis','atlas','ai','fpgi','tg','bpd','mail','my','auto','crm','walk','maps','bel'].map(k=>byId.get(k));
+  }
   for(const btn of filters)btn.setAttribute('aria-pressed',String(btn.dataset.filter===category));
   const count=visible.filter(i=>i.kind==='project').length;
-  $('#graph').classList.toggle('short',category!=='all'||(visible.length<=17&&count<=9&&visible.length-count<=9));
+  const short=category!=='all'||(!startView && visible.length<=17 && count<=9 && visible.length-count<=9);
+  graph.classList.toggle('short',short);
+  graph.classList.toggle('no-hits',!visible.length);
+  const number=results.length,label=number===1?'проект':number>=2&&number<=4?'проекта':'проектов';
+  const active=!!text||category!=='all'||direction!=='all';
+  $('#matches').hidden=!active||!number;
+  $('#matches').textContent=number+' '+label+' ↓';
+  $('.suggestions').hidden=active;
+  graph.classList.toggle('has-query',active);
+  $('#query').placeholder=direction==='all'?'Какой опыт вы ищете?':'Поиск в направлении';
+  const columns=narrow.matches?3:Math.max(3,Math.floor(view.clientWidth/164));
+  const rowsA=Math.ceil((visible.length-count)/columns), rowsB=Math.ceil(count/columns);
+  if(category==='all' && active){
+    const rowGap=narrow.matches?74:86;
+    const top=120+Math.max(1,rowsA)*rowGap;
+    const bottom=120+Math.max(1,rowsB)*rowGap;
+    graph.style.setProperty('--query-height',Math.max(narrow.matches?440:490,top+bottom)+'px');
+    graph.style.setProperty('--query-center',top/(top+bottom)*100+'%');
+  }
   $('#graph').classList.toggle('layer',category!=='all');
   $('#graph').classList.toggle('many-projects',category==='project'&&visible.length>15);
   drawList();
@@ -374,13 +421,24 @@ function filter() {
   }
   $('#empty').hidden=visible.length!==0;
   $('#empty').textContent=hits.length&&!visible.length?'В этом разделе совпадений нет. Выберите «Все».':'Ничего не нашлось. Попробуйте «ИИ» или «гранты».';
-  $('#to-list').firstChild.textContent=text&&results.length?'К проектам ('+results.length+')':'К проектам';
+  $('#to-list').firstChild.textContent=number?'К проектам ('+number+')':'К списку проектов';
+  if(!number)$('#empty').textContent='Совпадений нет. Измените запрос или сбросьте фильтры.';
+  if(!number){
+    const reset=el('button','Сбросить фильтры');
+    reset.onclick=clearSearch;
+    $('#empty').append(reset);
+  }
   $('#status').textContent=results.length?'Найдено проектов: '+results.length:'Совпадений нет';
   highlight(null);
   fit();
   layout();
 }
-query.addEventListener('input',()=>{category='all';direction='all';expanded=false;filter();});
+query.addEventListener('input',()=>{expanded=false;filter();});
+narrow.addEventListener('change',filter);
+whole.onclick=()=>{showWhole=!showWhole;filter();if(!showWhole)bringGraphIntoView()};
+for(const suggestion of document.querySelectorAll('[data-term]')){
+  suggestion.onclick=()=>{query.value=suggestion.dataset.term;expanded=false;filter();bringGraphIntoView()};
+}
 function clearSearch() {
   category='all';direction='all';expanded=false;
   query.value='';
@@ -389,9 +447,9 @@ function clearSearch() {
 }
 $('#clear').onclick=clearSearch;
 document.addEventListener('keydown',e=>{
-  if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.key==='/' && document.activeElement!==query){e.preventDefault();query.focus();query.select();}
-  if(e.key==='Escape' && (query.value||category!=='all')){e.preventDefault();clearSearch();}
+  if(e.key==='Escape' && (query.value||category!=='all'||direction!=='all')){e.preventDefault();clearSearch();}
   if(e.key==='Enter' && document.activeElement===query){
     e.preventDefault();
     const hits=visible.filter(n=>n.kind==='project');
@@ -438,18 +496,25 @@ function layout(){
     }
     spread(visible.slice(0,count),-1);
     spread(visible.slice(count),1);
-  }else if(compact){
+  }else if(graph.classList.contains('overview')){
+    const rows=[78,148,346,420,498];
+    visible.forEach((item,i)=>{
+      const x=w*([.166,.5,.834][i%3]+Math.sin((i+2)*1.6)*.038);
+      const y=rows[Math.floor(i/3)]+[4,-5,2,6,0,-6][i%6];
+      place(item,x,y);
+    });
+  }else if(compact || graph.classList.contains('has-query')){
     const matches=visible.filter(t=>t.kind==='project'),others=visible.filter(t=>t.kind!=='project');
     function rows(group,dir) {
       const cols=phone?3:Math.min(6,Math.floor(w/164));
       const count=Math.ceil(group.length/cols);
-      const step=Math.min(85,(h*.43-110)/Math.max(count-1,1));
+      const step=Math.min(85,((dir<0?center:h-center)-175)/Math.max(count-1,1));
       group.forEach((item,i)=>{
         const row=Math.floor(i/cols),col=i%cols;
         const size=Math.min(cols,group.length-row*cols);
         const gap=Math.min(w/(size+.08),phone?184:290);
         const x=w/2+gap*(col-(size-1)/2);
-        const y=center+dir*((phone?94:126)+row*step+(col%2?7:0));
+        const y=center+dir*((phone?94:109)+row*step+(col%2?7:0));
         place(item,x,y);
       });
     }
@@ -513,7 +578,7 @@ function drawLines(points){
 }
 function obstacles(){
   const area=world.getBoundingClientRect();
-  return ['.bar','.controls','.search','#to-list'].map(selector=>{
+  return ['.bar','.controls','#center','#to-list','#whole-graph'].filter(s=>!$(s).hidden).map(selector=>{
     const r=$(selector).getBoundingClientRect();
     return {x:(r.x-area.x+r.width/2)/scale,y:(r.y-area.y+r.height/2)/scale,rx:(r.width/2+6)/scale,ry:(r.height/2+5)/scale,fixed:true};
   });
@@ -721,4 +786,99 @@ view.addEventListener('lostpointercapture',()=>{drag=null;view.classList.remove(
 document.fonts.addEventListener('loadingdone',layout);
 new ResizeObserver(()=>{fit();layout();}).observe(view);
 filter();
+
+// The project opens with its own local map. Labels navigate back to the full search.
+function showNetwork(item,host){
+  const scene=el('div','','scene');
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 1000 1000');svg.setAttribute('preserveAspectRatio','none');
+  svg.setAttribute('aria-hidden','true');
+  scene.append(svg);
+  const pos=[[18,18],[50,10],[82,18],[84,44],[82,73],[50,80],[18,73],[16,44]];
+  const n=item.related.length;
+  const slots={2:[0,4],3:[1,4,6],4:[0,2,4,6],5:[0,2,3,5,7],6:[0,2,3,4,6,7],7:[0,2,3,4,5,6,7]};
+  function add(topic,x,y,center){
+    const b=el(center?'div':'button','', 'satellite '+topic.kind);
+    b.append(el('span',topic.name));
+    b.style.left=x+'%';b.style.top=y+'%';
+    if(!center){
+      const line=document.createElementNS(svg.namespaceURI,'line');
+      for(const [key,val] of Object.entries({x1:500,y1:440,x2:x*10,y2:y*10,'vector-effect':'non-scaling-stroke'}))line.setAttribute(key,val);
+      line.setAttribute('class',topic.kind);
+      svg.append(line);
+      b.addEventListener('focus',()=>line.classList.add('bright'));
+      b.addEventListener('blur',()=>line.classList.remove('bright'));
+      b.onmouseenter=()=>line.classList.add('bright');
+      b.onmouseleave=()=>line.classList.remove('bright');
+      b.onclick=()=>{dialog.close();select(topic)};
+    }
+    scene.append(b);
+  }
+  item.related.forEach((id,i)=>add(byId.get(id),...pos[slots[n]?.[i]??i]));
+  add(item,50,44,true);
+  host.append(scene);
+  if(!motion.matches){
+    const a=buttons.get(item.id).getBoundingClientRect(),b=host.getBoundingClientRect();
+    const x=(a.x+a.width/2-b.x-b.width/2)*.22, y=(a.y+16-b.y-b.height*.44)*.22;
+    scene.animate([{transform:'translate('+x+'px,'+y+'px) scale(.63)',opacity:.16},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
+  }
+}
+const media=$('#media-dialog');
+const enlarge=el('button','Увеличить','media-scale');
+const lens=$('.zoom-media');
+media.append(enlarge);
+function expandImage(on){
+  lens.classList.toggle('larger',on);
+  enlarge.textContent=on?'Уместить целиком':'Увеличить';
+  lens.scrollTo(0,0);
+}
+enlarge.onclick=lens.onclick=()=>expandImage(!lens.classList.contains('larger'));
+document.addEventListener('click',e=>{
+  const sample=e.target.closest('.sample');
+  if(!sample)return;
+  const picture=sample.firstElementChild.cloneNode(true);
+  if(picture.tagName==='IMG')picture.loading='eager';
+  expandImage(false);
+  lens.replaceChildren(picture);
+  $('#media-dialog p').textContent=sample.dataset.caption;
+  media.showModal();
+});
+media.addEventListener('click',e=>{
+  if(e.target!==media)return;
+  const r=media.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)media.close();
+});
+let noticeTimer;
+function notify(s){
+  const n=$('.notice');
+  n.textContent=s;n.hidden=false;
+  clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{n.hidden=true},2600);
+}
+for(const button of document.querySelectorAll('.copy-case')){
+  button.onclick=async()=>{
+    const url=(location.origin+location.pathname)+'#'+button.closest('.case').id;
+    const wasCopied=()=>notify('Ссылка на проект скопирована');
+    try{await navigator.clipboard.writeText(url);wasCopied()}
+    catch{
+      const tmp=el('textarea',url);tmp.style.cssText='position:fixed;left:-1000px;top:0';
+      document.body.append(tmp);tmp.select();
+      let done=false;
+      try{done=document.execCommand('copy')}catch{}
+      tmp.remove();button.focus({preventScroll:true});
+      if(done)wasCopied();else prompt('Ссылка на проект',url);
+    }
+  };
+}
+async function goToWork(hash){
+  const p=projects.find(p=>'#'+p.card.id===hash);
+  if(!p)return;
+  direction='all';category='all';query.value='';expanded=true;filter();
+  p.card.querySelector('details').open=true;
+  await document.fonts.ready;
+  requestAnimationFrame(()=>p.card.scrollIntoView({block:'start',behavior:'instant'}));
+}
+window.addEventListener('hashchange',()=>goToWork(location.hash));
+goToWork(location.hash);
+document.fonts.ready.then(()=>layout());
+
 })();

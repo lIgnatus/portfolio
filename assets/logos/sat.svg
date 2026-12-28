@@ -1,0 +1,17 @@
+<svg width="1452" height="276" viewBox="0 0 1452 276" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1241" y="11.0002" width="254" height="56" rx="26" transform="rotate(90 1241 11.0002)" fill="black"/>
+    <rect x="1274.17" y="137.965" width="195.112" height="56" rx="26" transform="rotate(-45 1274.17 137.965)" fill="black"/>
+    <rect x="1412.14" y="275.734" width="195.053" height="56" rx="26" transform="rotate(-135 1412.14 275.734)" fill="black"/>
+    <rect x="892" y="10" width="254" height="56" rx="26" fill="black"/>
+    <path d="M892 135C892 120.641 903.641 109 918 109H1120C1134.36 109 1146 120.641 1146 135V139C1146 153.359 1134.36 165 1120 165H918C903.641 165 892 153.359 892 139V135Z" fill="black"/>
+    <rect x="892" y="208" width="254" height="56" rx="26" fill="black"/>
+    <rect x="600" y="11" width="254" height="56" rx="26" fill="black"/>
+    <rect x="698" y="265" width="243" height="56" rx="26" transform="rotate(-90 698 265)" fill="black"/>
+    <rect x="892" y="254" width="243" height="56" rx="26" transform="rotate(-90 892 254)" fill="black"/>
+    <rect x="293" y="210.417" width="297" height="53.6303" rx="26" fill="black"/>
+    <rect width="284.955" height="55.7849" rx="26" transform="matrix(0.516296 0.85641 -0.875135 0.483879 452.658 1)" fill="black"/>
+    <rect width="284.955" height="55.5977" rx="26" transform="matrix(0.516296 -0.85641 0.875135 0.483879 283 245.681)" fill="black"/>
+    <rect y="10" width="254" height="56" rx="26" fill="black"/>
+    <rect y="208" width="254" height="56" rx="26" fill="black"/>
+    <path d="M26 256C11.6406 256 -5.08827e-07 244.359 -1.1365e-06 230L-9.57279e-06 37C-1.02005e-05 22.6406 11.6406 11 26 11L30 11C44.3594 11 56 22.6406 56 37L56 230C56 244.359 44.3594 256 30 256L26 256Z" fill="black"/>
+</svg>
